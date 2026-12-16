@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptoir Local · Customer research for local businesses</title>
+<meta name="claude:search" content="English version of the website of a customer research agency for Quebec small businesses. One-page site: services, sample report, method, commitments, contact. Sober consulting style in navy and amber.">
+<meta name="description" content="Surveys, sales analysis and public data for Quebec small businesses. Understand your customers and decide with facts.">
+<link rel="alternate" hreflang="fr-CA" href="https://comptoirlocal.ca/">
+<link rel="alternate" hreflang="en-CA" href="https://comptoirlocal.ca/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+  --marine:#1B2E4B; --ambre:#E39B2D; --ambre-texte:#9A5B00; --encre:#16202E;
+  --gris:#5A6473; --creme:#F4F1EA; --neutre:#C9CED6; --ligne:#E2E5EA; --blanc:#FFFFFF;
+  --titre:'Source Serif 4',Georgia,serif; --texte:'Source Sans 3',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--texte);color:var(--encre);background:var(--blanc);font-size:18px;line-height:1.55}
+a{color:var(--marine)} a:hover{color:var(--encre)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--titre);margin:0;letter-spacing:-.01em;line-height:1.15}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:22px}
+p{margin:0}
+.sur{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ambre-texte)}
+.btn{display:inline-block;background:var(--marine);color:var(--blanc);padding:15px 26px;font-weight:600;text-decoration:none;border-radius:2px}
+.btn:hover{background:var(--encre);color:var(--blanc)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+/* en-tête */
+header{background:var(--creme)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--encre)}
+.logo i{width:14px;height:14px;background:var(--ambre);display:block}
+.logo span{font-family:var(--titre);font-weight:700;font-size:24px}
+.menu{display:flex;gap:28px;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--encre);font-weight:600;font-size:16px}
+.menu a:hover{color:var(--ambre-texte)}
+.hero{padding:64px 0 96px;display:flex;flex-direction:column;gap:24px;max-width:820px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.07}
+.hero p{font-size:21px;color:var(--gris);max-width:660px}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.actions span{color:var(--gris)}
+/* sections */
+section{padding:88px 0}
+.tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
+.tete p{color:var(--gris);font-size:19px}
+.grille3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.carte{border:1px solid var(--ligne);padding:30px;display:flex;flex-direction:column;gap:12px;background:var(--blanc)}
+.carte .num{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ambre-texte)}
+.carte p{color:var(--gris)}
+.carte ul{margin:4px 0 0;padding-left:20px;color:var(--encre)}
+.carte li{margin:4px 0}
+.prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
+.creme{background:var(--creme)}
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:e;list-style:none;padding:0;margin:0}
+.etapes li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:3px solid var(--marine)}
+.etapes li::before{counter-increment:e;content:counter(e);font-family:var(--titre);font-size:34px;font-weight:700;color:var(--marine);line-height:1}
+.etapes strong{font-size:19px}
+.etapes span{color:var(--gris)}
+/* exemple */
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
+.retenir{background:var(--marine);color:var(--blanc);padding:34px;display:flex;flex-direction:column;gap:14px}
+.retenir .lab{font-size:13px;font-weight:700;letter-spacing:.1em}
+.retenir .chiffre{font-family:var(--titre);font-size:88px;font-weight:700;line-height:1;color:var(--ambre)}
+.retenir .phrase{font-size:22px;font-weight:600;line-height:1.35}
+.retenir .reco{color:#D6DCE6;font-size:17px}
+.barres{display:flex;flex-direction:column;gap:14px}
+.barre{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center;font-size:16px}
+.barre .fond{height:22px;background:var(--creme)} .barre .val{height:22px;background:var(--neutre)}
+.barre.fort{font-weight:700} .barre.fort .val{background:var(--marine)}
+.barre b,.barre span:last-child{text-align:right}
+.note{font-size:14px;color:var(--gris)}
+/* IA */
+.ia{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.ia > div{padding:30px;display:flex;flex-direction:column;gap:12px}
+.ia .seul{border:1px solid var(--ligne);background:var(--blanc)}
+.ia .avec{background:var(--marine);color:var(--blanc)}
+.ia .avec .sur{color:var(--ambre)}
+.ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
+/* engagements */
+.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.engag div{display:flex;flex-direction:column;gap:8px}
+.engag strong{font-size:19px}
+.engag span{color:var(--gris)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
+.bio div{display:flex;flex-direction:column;gap:10px}
+.bio strong{font-family:var(--titre);font-size:22px}
+@media (max-width:600px){.bio{grid-template-columns:1fr}}
+.form{background:var(--blanc);border:1px solid var(--ligne);min-height:560px;display:flex;align-items:center;justify-content:center;color:var(--gris);padding:24px;text-align:center}
+.form iframe{width:100%;height:1400px;border:0;display:block}
+.form-ok{padding:0;min-height:0}
+@media (max-width:600px){.form iframe{height:85vh}}
+/* contact */
+.contact{background:var(--marine);color:var(--blanc);text-align:left}
+.contact .tete p{color:#D6DCE6}
+.contact .sur{color:var(--ambre)}
+.contact a.mail{font-family:var(--titre);font-size:clamp(26px,3.6vw,40px);color:var(--blanc);font-weight:700}
+.contact a.mail:hover{color:var(--ambre)}
+footer{padding:28px 0;font-size:15px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:600px){ body{font-size:17px} section{padding:64px 0} .barre{grid-template-columns:120px 1fr 44px;font-size:15px} .retenir .chiffre{font-size:68px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="logo" href="./"><i></i><span>Comptoir Local</span></a>
+      <div class="menu">
+        <a href="#services">Services</a>
+        <a href="#methode">Method</a>
+        <a href="#apropos">About</a>
+        <a href="#contact">Contact</a>
+        <a href="../index.html" lang="fr" hreflang="fr">Français</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <span class="sur">Customer research for local businesses</span>
+      <h1>Understand your customers. Decide with facts.</h1>
+      <p>Surveys, sales analysis and public data for Quebec small businesses. A clear process and a report that gets straight to the point.</p>
+      <div class="actions">
+        <a class="btn" href="#projet">Tell us about your project</a>
+        <span>bonjour@comptoirlocal.ca</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="services">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">Services</span>
+      <h2>Three ways we can help</h2>
+      <p>Packages with a defined scope, so you know from the start what you get, when, and at what price.</p>
+    </div>
+    <div class="grille3">
+      <article class="carte">
+        <span class="num">01</span>
+        <h3>Understand your customers</h3>
+        <p>Who your customers are, what they buy, when they come back and who you are losing.</p>
+        <ul>
+          <li>Analysis of your sales and customer records</li>
+          <li>Profile of the market around you (census data)</li>
+          <li>Optional: a survey to build customer profiles</li>
+        </ul>
+        <p class="prix">Fixed price, on request</p>
+      </article>
+      <article class="carte">
+        <span class="num">02</span>
+        <h3>Measure satisfaction</h3>
+        <p>A well-built survey, a clear score and the pain points to fix first.</p>
+        <ul>
+          <li>Questionnaire, data collection and analysis</li>
+          <li>Satisfaction and recommendation scores</li>
+          <li>Optional: a tracker repeated over time</li>
+        </ul>
+        <p class="prix">Fixed price, on request</p>
+      </article>
+      <article class="carte">
+        <span class="num">03</span>
+        <h3>Test an idea</h3>
+        <p>Validate a product, a service or a change before you invest.</p>
+        <ul>
+          <li>Interviews with real customers</li>
+          <li>Or a hybrid format: interviews and a survey</li>
+          <li>A clear recommendation: go ahead, adjust or drop it</li>
+        </ul>
+        <p class="prix">Fixed price, on request</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="creme" id="exemple">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">What you get</span>
+      <h2>A report you can read in ten minutes</h2>
+      <p>The key points first, then the details. Every finding comes with a concrete recommendation.</p>
+    </div>
+    <div class="deux">
+      <div class="retenir">
+        <span class="lab">KEY TAKEAWAY</span>
+        <span class="chiffre">58%</span>
+        <p class="phrase">of dissatisfied customers mention wait times at lunch.</p>
+        <p class="reco">Recommendation: open a second till from 11:30 a.m. to 1 p.m.</p>
+      </div>
+      <div class="barres" role="img" aria-label="Chart: wait time 58%, staff welcome 31%, price 22%, menu choice 18%, cleanliness 9%">
+        <h3>Wait time is the top pain point</h3>
+        <p class="note">Share of dissatisfied customers mentioning each pain point (n = 84)</p>
+        <div class="barre fort"><span>Wait time</span><div class="fond"><div class="val" style="width:97%"></div></div><span>58%</span></div>
+        <div class="barre"><span>Staff welcome</span><div class="fond"><div class="val" style="width:52%"></div></div><span>31%</span></div>
+        <div class="barre"><span>Price</span><div class="fond"><div class="val" style="width:37%"></div></div><span>22%</span></div>
+        <div class="barre"><span>Menu choice</span><div class="fond"><div class="val" style="width:30%"></div></div><span>18%</span></div>
+        <div class="barre"><span>Cleanliness</span><div class="fond"><div class="val" style="width:15%"></div></div><span>9%</span></div>
+        <p class="note">Fictional example: Café Boréal, a café-bakery with two locations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">Method</span>
+      <h2>A clear process, from first call to final report</h2>
+    </div>
+    <ol class="etapes">
+      <li><strong>A short form</strong><span>Ten questions, <a href="#projet">right here</a>, to pin down your need and the decision you face.</span></li>
+      <li><strong>A 30-minute call</strong><span>Free and with no commitment, to clarify the project.</span></li>
+      <li><strong>A one-page proposal</strong><span>Within 48 hours: scope, timeline and fixed price.</span></li>
+      <li><strong>Data collection and analysis</strong><span>You share the survey with your customers; we do the rest.</span></li>
+      <li><strong>Report and presentation</strong><span>Findings, recommendations and a meeting to discuss them.</span></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Usual turnaround: 4 to 7 weeks depending on the package.</p>
+  </div>
+</section>
+
+<section class="creme" id="ia">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">Why a specialist</span>
+      <h2>AI writes a good first draft. A specialist turns it into a decision.</h2>
+      <p>We use AI to work faster and cost you less. But framing, method and interpretation remain expert work.</p>
+    </div>
+    <div class="ia">
+      <div class="seul">
+        <span class="sur">On your own with an AI assistant</span>
+        <ul>
+          <li>A generic questionnaire that asks questions “just in case”</li>
+          <li>Results that are hard to interpret, with no thresholds or comparisons</li>
+          <li>Customer data sometimes pasted into an online tool</li>
+        </ul>
+      </div>
+      <div class="avec">
+        <span class="sur">With Comptoir Local</span>
+        <ul>
+          <li>Every question serves the decision you need to make</li>
+          <li>Checked results, with groups large enough to be reliable</li>
+          <li>Your data processed locally and anonymized before any analysis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engagements">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">Our commitments</span>
+      <h2>Your customers stay your customers</h2>
+    </div>
+    <div class="engag">
+      <div><strong>No email addresses</strong><span>You send the survey link yourself. We never receive your customers’ contact details.</span></div>
+      <div><strong>Anonymized data</strong><span>Names and identifiers are removed before analysis. An approach designed with Quebec’s Law 25 in mind.</span></div>
+      <div><strong>Fixed price</strong><span>The proposal price never changes without your written approval.</span></div>
+      <div><strong>In French or English</strong><span>Questionnaires and reports in your customers’ language.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="creme" id="apropos">
+  <div class="wrap deux">
+    <div class="tete" style="margin-bottom:0">
+      <span class="sur">About</span>
+      <h2>Research sized for small businesses</h2>
+      <p>Comptoir Local brings the methods of large research teams within reach of Quebec shops and small businesses, with a simple process and prices known up front.</p>
+    </div>
+    <div class="bio">
+      <!-- PHOTO : <img class="photo" src="guillaume.jpg" alt="Guillaume Bergerot"> -->
+      <div>
+        <strong>Guillaume Bergerot</strong>
+        <span class="note">Founder · M.Sc. HEC Montréal, marketing and consumer behaviour</span>
+        <p>For more than 10 years, I have worked in market research, customer analytics and user research: large-scale surveys (tens of thousands of responses), interviews, focus groups and other qualitative methods.</p>
+        <p>I founded Comptoir Local to bring these methods to local small businesses at a cost that works for them. My goal: help you understand what your customers like, what bothers them, and what would make them come back more often or buy more.</p>
+        <p>You keep baking bread or changing tires. I take care of the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projet">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">First step</span>
+      <h2>Tell us about your project</h2>
+      <p>Ten questions, about 5 minutes. We reply within two business days to set up a free, no-commitment 30-minute call.</p>
+    </div>
+    <!-- Replace the content of .form with the Microsoft Forms embed code (EN): <iframe src="https://forms.office.com/..." ...></iframe> -->
+    <p class="note" style="margin-bottom:12px">Your information is used only to respond to your request. <a href="privacy.html">Privacy policy</a></p>
+    <div class="form form-ok"><iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUQk1KOVhIM0JIVVZUTEJXSUdFN1MwOUw2UC4u&amp;embed=true" title="Form: tell us about your project" loading="lazy" allowfullscreen></iframe></div>
+    <p class="note" style="margin-top:12px">Form not showing? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUQk1KOVhIM0JIVVZUTEJXSUdFN1MwOUw2UC4u" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="tete">
+      <span class="sur">Contact</span>
+      <h2>Prefer to write?</h2>
+      <p>Write us a few lines about your business and the decision you face. We reply within two business days.</p>
+    </div>
+    <a class="mail" href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Comptoir Local · Customer research for local businesses</span>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+</footer>
+</body>
+</html>
