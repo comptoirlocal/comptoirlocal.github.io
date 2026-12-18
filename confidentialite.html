@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Comptoir Local</title>
+<meta name="description" content="Politique de confidentialité · Comptoir Local">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+  --marine:#1B2E4B; --ambre:#E39B2D; --ambre-texte:#9A5B00; --encre:#16202E;
+  --gris:#5A6473; --creme:#F4F1EA; --neutre:#C9CED6; --ligne:#E2E5EA; --blanc:#FFFFFF;
+  --titre:'Source Serif 4',Georgia,serif; --texte:'Source Sans 3',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--texte);color:var(--encre);background:var(--blanc);font-size:18px;line-height:1.55}
+a{color:var(--marine)} a:hover{color:var(--encre)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--titre);margin:0;letter-spacing:-.01em;line-height:1.15}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:22px}
+p{margin:0}
+.sur{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ambre-texte)}
+.btn{display:inline-block;background:var(--marine);color:var(--blanc);padding:15px 26px;font-weight:600;text-decoration:none;border-radius:2px}
+.btn:hover{background:var(--encre);color:var(--blanc)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+/* en-tête */
+header{background:var(--creme)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--encre)}
+.logo i{width:14px;height:14px;background:var(--ambre);display:block}
+.logo span{font-family:var(--titre);font-weight:700;font-size:24px}
+.menu{display:flex;gap:28px;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--encre);font-weight:600;font-size:16px}
+.menu a:hover{color:var(--ambre-texte)}
+.hero{padding:64px 0 96px;display:flex;flex-direction:column;gap:24px;max-width:820px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.07}
+.hero p{font-size:21px;color:var(--gris);max-width:660px}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.actions span{color:var(--gris)}
+/* sections */
+section{padding:88px 0}
+.tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
+.tete p{color:var(--gris);font-size:19px}
+.grille3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.carte{border:1px solid var(--ligne);padding:30px;display:flex;flex-direction:column;gap:12px;background:var(--blanc)}
+.carte .num{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ambre-texte)}
+.carte p{color:var(--gris)}
+.carte ul{margin:4px 0 0;padding-left:20px;color:var(--encre)}
+.carte li{margin:4px 0}
+.prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
+.creme{background:var(--creme)}
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:e;list-style:none;padding:0;margin:0}
+.etapes li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:3px solid var(--marine)}
+.etapes li::before{counter-increment:e;content:counter(e);font-family:var(--titre);font-size:34px;font-weight:700;color:var(--marine);line-height:1}
+.etapes strong{font-size:19px}
+.etapes span{color:var(--gris)}
+/* exemple */
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
+.retenir{background:var(--marine);color:var(--blanc);padding:34px;display:flex;flex-direction:column;gap:14px}
+.retenir .lab{font-size:13px;font-weight:700;letter-spacing:.1em}
+.retenir .chiffre{font-family:var(--titre);font-size:88px;font-weight:700;line-height:1;color:var(--ambre)}
+.retenir .phrase{font-size:22px;font-weight:600;line-height:1.35}
+.retenir .reco{color:#D6DCE6;font-size:17px}
+.barres{display:flex;flex-direction:column;gap:14px}
+.barre{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center;font-size:16px}
+.barre .fond{height:22px;background:var(--creme)} .barre .val{height:22px;background:var(--neutre)}
+.barre.fort{font-weight:700} .barre.fort .val{background:var(--marine)}
+.barre b,.barre span:last-child{text-align:right}
+.note{font-size:14px;color:var(--gris)}
+/* IA */
+.ia{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.ia > div{padding:30px;display:flex;flex-direction:column;gap:12px}
+.ia .seul{border:1px solid var(--ligne);background:var(--blanc)}
+.ia .avec{background:var(--marine);color:var(--blanc)}
+.ia .avec .sur{color:var(--ambre)}
+.ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
+/* engagements */
+.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.engag div{display:flex;flex-direction:column;gap:8px}
+.engag strong{font-size:19px}
+.engag span{color:var(--gris)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
+.bio div{display:flex;flex-direction:column;gap:10px}
+.bio strong{font-family:var(--titre);font-size:22px}
+@media (max-width:600px){.bio{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--marine);color:var(--blanc);text-align:left}
+.contact .tete p{color:#D6DCE6}
+.contact .sur{color:var(--ambre)}
+.contact a.mail{font-family:var(--titre);font-size:clamp(26px,3.6vw,40px);color:var(--blanc);font-weight:700}
+.contact a.mail:hover{color:var(--ambre)}
+footer{padding:28px 0;font-size:15px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:600px){ body{font-size:17px} section{padding:64px 0} .barre{grid-template-columns:120px 1fr 44px;font-size:15px} .retenir .chiffre{font-size:68px} }
+.legal{max-width:760px;padding:56px 0 80px}
+.legal h1{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.legal h2{font-size:22px;margin:32px 0 8px}
+.legal h3{font-size:19px;margin:20px 0 6px}
+.legal p,.legal li{color:var(--encre)} .legal ul{padding-left:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Navigation principale">
+      <a class="logo" href="index.html#"><i></i><span>Comptoir Local</span></a>
+      <div class="menu">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#methode">Méthode</a>
+        <a href="index.html#apropos">À propos</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="en/privacy.html" lang="en" hreflang="en">English</a>
+      </div>
+    </nav></div></header>
+<main><div class="wrap legal">
+<h1>Politique de confidentialité</h1>
+<p class="note">Mise à jour le 18 décembre 2026</p>
+<h2>Qui sommes-nous</h2>
+<p>Comptoir Local est une entreprise individuelle établie au Québec, exploitée par Guillaume Bergerot. Elle réalise des sondages et des études pour des petites et moyennes entreprises.</p>
+<h2>Responsable de la protection des renseignements personnels</h2>
+<p>Guillaume Bergerot, <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. Il est la seule personne qui a accès aux renseignements décrits ici.</p>
+<h2>Nos deux rôles</h2>
+<p>Pour nos propres activités (demandes reçues, clients d'affaires, facturation), nous décidons de l'usage des renseignements et en sommes responsables. Pour les études, nous traitons les renseignements des clients d'un commerce pour le compte de ce commerce, selon ses instructions et l'annexe de traitement jointe au mandat ; le commerce reste responsable de ces renseignements.</p>
+<h2>Renseignements que nous recevons, selon qui vous êtes</h2>
+<h3>Vous nous écrivez au sujet d'un projet</h3>
+<p>Votre nom, votre courriel et ce que vous nous écrivez, pour répondre à votre demande et préparer une proposition. Le site n'a pas de formulaire : vous nous écrivez par courriel. Votre message est effacé 12 mois après notre dernier échange si aucun mandat n'est signé.</p>
+<h3>Vous êtes un client d'affaires</h3>
+<p>Le nom, la fonction, le courriel et le téléphone des personnes-ressources, et les données de facturation, pour gérer le mandat et facturer. Les dossiers de facturation sont gardés 6 ans, comme l'exigent les règles fiscales.</p>
+<h3>Vous êtes client d'un commerce qui nous confie une étude de ses ventes</h3>
+<p>Le commerce nous transmet l'historique de vos achats lié à votre numéro de client, avec, s'il les a, les 3 premiers caractères de votre code postal et votre année de naissance. Il prépare ses fichiers avec un outil que nous lui fournissons, qui retire les noms, courriels, téléphones, adresses et notes sur son propre ordinateur. Nous ne recevons donc ni votre nom ni vos coordonnées, et nos outils refusent un fichier qui en contient. Seul le commerce peut savoir quel numéro est le vôtre.</p>
+<h3>Vous répondez à un sondage</h3>
+<p>Vos réponses, liées à un code. Le commerce envoie lui-même le lien du sondage : nous ne recevons pas sa liste d'envoi. Si l'étude relie vos réponses à vos achats, la page d'accueil du sondage le dit avant que vous répondiez. Les sondages sont hébergés par LimeSurvey Cloud.</p>
+<h3>Vous participez à une entrevue</h3>
+<p>Le nom, le courriel et le téléphone que vous donnez pour réserver, et l'enregistrement de l'entrevue. L'enregistrement est effacé dès que la transcription est vérifiée. Pour l'analyse, les noms sont retirés de la transcription.</p>
+<h3>Vous travaillez pour un commerce qui nous confie un sondage</h3>
+<p>Le commerce peut nous donner les prénoms et noms de ses employés, seulement pour les retirer des commentaires écrits des répondants avant l'analyse.</p>
+<h3>Vous visitez ce site</h3>
+<p>Le site n'utilise ni témoins (cookies) publicitaires ni outil de mesure d'audience. Il est hébergé par GitHub Pages (États-Unis), qui peut journaliser l'adresse IP des visiteurs pour des raisons de sécurité. Les polices de caractères sont servies par Google Fonts.</p>
+<h2>Ce que le commerce reçoit de nous</h2>
+<p>Un rapport de résultats regroupés : chaque groupe compte au moins 30 personnes. Les citations sont reprises sans nom ni détail qui permette de reconnaître la personne. Le commerce ne reçoit jamais vos réponses une à une, ni une liste de clients.</p>
+<h2>Utilisation</h2>
+<p>Uniquement pour répondre aux demandes, réaliser l'étude demandée par le commerce et lui en présenter des résultats regroupés. Jamais pour de la publicité, jamais revendus, jamais réutilisés pour un autre client.</p>
+<h2>Outils et lieux d'hébergement</h2>
+<ul>
+<li>Microsoft 365 (courriel, dépôt des fichiers, prise de rendez-vous et entrevues en ligne) : Canada</li>
+<li>LimeSurvey Cloud (sondages, quand une étude en comporte) : Canada, selon le fournisseur</li>
+<li>Zoho (facturation)</li><!-- Pays du centre de données à ajouter une fois vérifié (geste G-16 de C08). -->
+<li>Claude, d'Anthropic (aide à l'analyse et à la rédaction) : États-Unis. Nous n'y versons aucune donnée individuelle : ni nom, ni coordonnée, ni ligne par client ou par répondant, ni réponse écrite, ni transcription. Seuls des résultats regroupés (groupes d'au moins 30 personnes) et les intitulés de colonnes des fichiers y sont versés. Le réglage qui permettrait d'entraîner les modèles avec ces conversations est désactivé. La mémoire entre les conversations est désactivée, et chaque mandat a son propre espace, supprimé à la fin du mandat.</li>
+</ul>
+<p>Les fichiers des études sont analysés sur l'ordinateur de Comptoir Local, avec des programmes qui ne les envoient nulle part.</p>
+<h2>Conservation</h2>
+<p>Les fichiers et les réponses que nous traitons pour un commerce sont détruits au plus tard 30 jours après la remise du rapport final, et le commerce reçoit un certificat de destruction. Le rapport, qui ne contient que des résultats regroupés, est gardé 3 ans. Les demandes reçues sans mandat signé sont effacées 12 mois après le dernier échange ; les dossiers de facturation sont gardés 6 ans, comme l'exigent les règles fiscales.</p>
+<h2>Sécurité</h2>
+<p>Une seule personne, Guillaume Bergerot, a accès aux renseignements. Les fichiers de données ne doivent jamais nous être envoyés par courriel : le commerce les dépose dans un dossier réservé à son mandat. Tous nos comptes en ligne sont protégés par une double authentification. Les fichiers des études sont traités dans une session Windows réservée à ce travail, sans droits d'administrateur, dans un dossier qui n'est synchronisé avec aucun service en ligne ; le poste se verrouille après 5 minutes d'inactivité et reçoit les mises à jour de sécurité.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l'accès à vos renseignements, leur rectification ou leur suppression, une copie dans un format courant, ou retirer votre consentement, en écrivant à <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. Vous recevez un accusé de réception sous 5 jours ouvrables et une réponse dans les 30 jours. Si votre demande vise une étude faite pour un commerce, nous la lui transmettons sous 5 jours ouvrables et l'aidons à y répondre ; vous pouvez aussi vous adresser directement à lui. Si vous êtes client d'un commerce qui nous a confié l'analyse de ses ventes, adressez-vous d'abord à lui : lui seul peut retrouver votre numéro de client.</p>
+<h2>Plaintes</h2>
+<p>Écrivez à <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. Votre plainte est traitée comme une demande : accusé de réception sous 5 jours ouvrables, réponse dans les 30 jours. Vous pouvez aussi vous adresser à la Commission d'accès à l'information du Québec.</p>
+<h2>Incidents</h2>
+<p>En cas d'incident touchant des renseignements, nous prévenons sans délai le commerce concerné et l'aidons à aviser, si le risque de préjudice est sérieux, la Commission d'accès à l'information et les personnes touchées. Pour nos propres renseignements, nous le faisons nous-mêmes. Chaque incident est inscrit à un registre.</p>
+<h2>Modifications</h2>
+<p>Toute mise à jour est datée en tête de cette page.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Comptoir Local · Recherche client pour les entreprises d'ici</span>
+    <span>Québec</span>
+  </div>
+</footer>
+</body>
+</html>

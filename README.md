@@ -1,6 +1,8 @@
 # comptoirlocal.ca
 
-Site web statique de Comptoir Local, publié avec GitHub Pages depuis `main`.
+Site web statique de Comptoir Local, publié avec GitHub Pages.
 
-- `main` : page « en construction » (temporaire).
-- `site-complet` : le site complet (FR/EN, formulaires, politique de confidentialité). Pour le remettre en ligne, fusionner `site-complet` dans `main`.
+- `index.html` : accueil (français)
+- `en/index.html` : version anglaise
+- `confidentialite.html`, `en/privacy.html` : politique de confidentialité
+- `CNAME` : domaine personnalisé
