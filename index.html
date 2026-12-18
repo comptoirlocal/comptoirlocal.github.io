@@ -83,7 +83,7 @@ section{padding:88px 0}
 .ia .avec .sur{color:var(--ambre)}
 .ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
 /* engagements */
-.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
 .engag div{display:flex;flex-direction:column;gap:8px}
 .engag strong{font-size:19px}
 .engag span{color:var(--gris)}
@@ -92,10 +92,6 @@ section{padding:88px 0}
 .bio div{display:flex;flex-direction:column;gap:10px}
 .bio strong{font-family:var(--titre);font-size:22px}
 @media (max-width:600px){.bio{grid-template-columns:1fr}}
-.form{background:var(--blanc);border:1px solid var(--ligne);min-height:560px;display:flex;align-items:center;justify-content:center;color:var(--gris);padding:24px;text-align:center}
-.form iframe{width:100%;height:1400px;border:0;display:block}
-.form-ok{padding:0;min-height:0}
-@media (max-width:600px){.form iframe{height:85vh}}
 /* contact */
 .contact{background:var(--marine);color:var(--blanc);text-align:left}
 .contact .tete p{color:#D6DCE6}
@@ -126,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1>Comprenez vos clients. Décidez avec des faits.</h1>
       <p>Sondages, analyse de vos ventes et données publiques, pour les PME du Québec. Un processus clair et un rapport qui va droit à l'essentiel.</p>
       <div class="actions">
-        <a class="btn" href="#projet">Décrire votre projet</a>
+        <a class="btn" href="#contact">Décrire votre projet</a>
         <span>bonjour@comptoirlocal.ca</span>
       </div>
     </div>
@@ -212,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Un processus clair, du premier appel au rapport</h2>
     </div>
     <ol class="etapes">
-      <li><strong>Un court formulaire</strong><span>Dix questions, <a href="#projet">ici même</a>, pour cerner votre besoin et la décision à prendre.</span></li>
+      <li><strong>Un courriel</strong><span>Quelques lignes <a href="#contact">à bonjour@comptoirlocal.ca</a> sur votre besoin et la décision à prendre.</span></li>
       <li><strong>Un appel de 30 minutes</strong><span>Gratuit et sans engagement, pour préciser le projet.</span></li>
       <li><strong>Une proposition d'une page</strong><span>Sous 48 heures : contenu, échéancier et prix fixe.</span></li>
       <li><strong>Collecte et analyse</strong><span>Vous diffusez le sondage à vos clients ; nous faisons le reste.</span></li>
@@ -255,8 +251,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Vos clients restent vos clients</h2>
     </div>
     <div class="engag">
-      <div><strong>Vous envoyez le sondage</strong><span>Le lien du sondage part de chez vous : nous n'avons pas besoin de votre liste d'envoi. Pour l'analyse de vos ventes, nous recevons en revanche votre fichier clients.</span></div>
-      <div><strong>Noms retirés avant l'analyse</strong><span>Nous retirons les noms et les coordonnées des fichiers avant de les analyser. Ces fichiers sont pseudonymisés, pas anonymes : seuls les résultats regroupés le sont.</span></div>
+      <div><strong>Vous envoyez le sondage</strong><span>Le lien du sondage part de chez vous : nous ne recevons pas votre liste d'envoi.</span></div>
+      <div><strong>Aucune coordonnée de vos clients</strong><span>Pour l'analyse de vos ventes, vous préparez vos fichiers avec un outil fourni, qui retire sur votre ordinateur les noms, courriels, téléphones et adresses. Nous recevons des numéros de clients : ces fichiers sont pseudonymisés, pas anonymes.</span></div>
+      <div><strong>Des résultats regroupés</strong><span>Vous recevez un rapport sur des groupes d'au moins 30 personnes, jamais une liste de clients ni une réponse individuelle.</span></div>
       <div><strong>Prix fixe</strong><span>Le prix de la proposition ne change pas sans votre accord écrit.</span></div>
       <div><strong>En français ou en anglais</strong><span>Une langue incluse ; la deuxième langue est offerte en option.</span></div>
     </div>
@@ -283,28 +280,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="projet">
-  <div class="wrap">
-    <div class="tete">
-      <span class="sur">Premier pas</span>
-      <h2>Décrivez votre projet</h2>
-      <p>Dix questions, environ 5 minutes. Nous vous répondons sous deux jours ouvrables pour fixer un appel de 30 minutes, gratuit et sans engagement.</p>
-    </div>
-    <!-- Remplacer le contenu de .form par le code d'intégration Microsoft Forms (FR) : <iframe src="https://forms.office.com/..." ...></iframe> -->
-    <p class="note" style="margin-bottom:12px">Vos renseignements servent uniquement à répondre à votre demande. <a href="confidentialite.html">Politique de confidentialité</a></p>
-    <div class="form form-ok"><iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUOEo1SVoxRDZUNE1CWEJFVVNZN0pYVzNFQS4u&amp;embed=true" title="Formulaire : décrire votre projet" loading="lazy" allowfullscreen></iframe></div>
-    <p class="note" style="margin-top:12px">Le formulaire ne s'affiche pas ? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUOEo1SVoxRDZUNE1CWEJFVVNZN0pYVzNFQS4u" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>.</p>
-  </div>
-</section>
-
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="tete">
-      <span class="sur">Contact</span>
-      <h2>Vous préférez écrire ?</h2>
-      <p>Écrivez-nous quelques lignes sur votre entreprise et la décision à prendre. Nous répondons sous deux jours ouvrables.</p>
+      <span class="sur">Premier pas</span>
+      <h2>Parlez-nous de votre projet</h2>
+      <p>Écrivez-nous à <strong>bonjour@comptoirlocal.ca</strong> en quelques lignes : votre commerce, la décision que vous voulez prendre, et ce que vous savez déjà de vos clients (sans nommer personne). Nous répondons en 2 jours ouvrables.</p>
     </div>
     <a class="mail" href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>
+    <p class="note" style="margin-top:20px;color:#D6DCE6"><em>Votre message sert seulement à répondre à votre demande et à préparer une proposition. Il est conservé dans notre messagerie Microsoft 365 et effacé 12 mois après notre dernier échange si aucun mandat n'est signé. Pour en savoir plus, ou pour le faire effacer plus tôt : <a href="confidentialite.html" style="color:#FFFFFF">politique de confidentialité</a>.</em></p>
   </div>
 </section>
 </main>

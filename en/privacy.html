@@ -89,10 +89,6 @@ section{padding:88px 0}
 .bio div{display:flex;flex-direction:column;gap:10px}
 .bio strong{font-family:var(--titre);font-size:22px}
 @media (max-width:600px){.bio{grid-template-columns:1fr}}
-.form{background:var(--blanc);border:1px solid var(--ligne);min-height:560px;display:flex;align-items:center;justify-content:center;color:var(--gris);padding:24px;text-align:center}
-.form iframe{width:100%;height:1400px;border:0;display:block}
-.form-ok{padding:0;min-height:0}
-@media (max-width:600px){.form iframe{height:85vh}}
 /* contact */
 .contact{background:var(--marine);color:var(--blanc);text-align:left}
 .contact .tete p{color:#D6DCE6}
@@ -105,6 +101,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .legal{max-width:760px;padding:56px 0 80px}
 .legal h1{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
 .legal h2{font-size:22px;margin:32px 0 8px}
+.legal h3{font-size:19px;margin:20px 0 6px}
 .legal p,.legal li{color:var(--encre)} .legal ul{padding-left:22px}
 </style>
 </head>
@@ -121,36 +118,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </nav></div></header>
 <main><div class="wrap legal">
 <h1>Privacy policy</h1>
-<p class="note">Updated December 17, 2026</p>
+<p class="note">Updated December 18, 2026</p>
 <h2>Who we are</h2>
 <p>Comptoir Local is a sole proprietorship based in Quebec, operated by Guillaume Bergerot. It conducts surveys and studies for small and medium-sized businesses.</p>
 <h2>Person in charge of the protection of personal information</h2>
-<p>Guillaume Bergerot, <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>.</p>
-<h2>Information we receive</h2>
-<ul>
-<li><strong>Website visitors</strong> who fill in the “Tell us about your project” form: name, email, phone (optional) and project description, to respond to their request. The form is hosted by Microsoft Forms, which may store answers in the United States.</li>
-<li><strong>Our business clients</strong>: name, title, email and phone of contact persons, and billing data, to manage the engagement and invoice.</li>
-<li><strong>Survey respondents and interview participants</strong>: their answers, linked to a code. Depending on the study, we also receive information that identifies a person: the customer file our client sends us to link answers to purchases, the name and email given to book an interview, and the interview recording.</li>
-</ul>
+<p>Guillaume Bergerot, <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. He is the only person with access to the information described here.</p>
+<h2>Our two roles</h2>
+<p>For our own activities (requests we receive, business clients, invoicing), we decide how information is used and are responsible for it. For studies, we process the information of a business’s customers on behalf of that business, according to its instructions and the data processing schedule attached to the engagement; the business remains responsible for that information.</p>
+<h2>Information we receive, depending on who you are</h2>
+<h3>You write to us about a project</h3>
+<p>Your name, your email and what you write to us, to answer your request and prepare a proposal. The site has no form: you write to us by email. Your message is deleted 12 months after our last exchange if no engagement is signed.</p>
+<h3>You are a business client</h3>
+<p>The name, title, email and phone of contact persons, and billing data, to manage the engagement and invoice. Billing records are kept for 6 years, as tax rules require.</p>
+<h3>You are a customer of a business that asks us to study its sales</h3>
+<p>The business sends us your purchase history linked to your customer number, with, if it has them, the first 3 characters of your postal code and your year of birth. It prepares its files with a tool we provide, which removes names, emails, phone numbers, addresses and notes on its own computer. We therefore receive neither your name nor your contact details, and our tools reject a file that contains them. Only the business can tell which number is yours.</p>
+<h3>You answer a survey</h3>
+<p>Your answers, linked to a code. The business sends the survey link itself: we do not receive its mailing list. If the study links your answers to your purchases, the survey’s welcome page says so before you answer. Surveys are hosted by LimeSurvey Cloud.</p>
+<h3>You take part in an interview</h3>
+<p>The name, email and phone you give to book, and the interview recording. The recording is deleted as soon as the transcript has been checked. For the analysis, names are removed from the transcript.</p>
+<h3>You work for a business that asks us to run a survey</h3>
+<p>The business may give us its employees’ first and last names, only so that we can remove them from respondents’ written comments before the analysis.</p>
+<h3>You visit this site</h3>
 <p>This site uses no advertising cookies and no analytics tool. It is hosted by GitHub Pages (United States), which may log visitors’ IP addresses for security purposes. Fonts are served by Google Fonts.</p>
+<h2>What the business receives from us</h2>
+<p>A report of aggregated results: each group has at least 30 people. Quotes are used without a name or any detail that would identify the person. The business never receives your answers one by one, nor a list of customers.</p>
 <h2>Use</h2>
-<p>Only to respond to requests, carry out the study requested by the client and present aggregated results. Never for advertising, never sold, never reused for another client.</p>
+<p>Only to respond to requests, carry out the study requested by the business and present aggregated results to it. Never for advertising, never sold, never reused for another client.</p>
 <h2>Tools and hosting locations</h2>
 <ul>
-<li>LimeSurvey Cloud (surveys): Canada</li>
-<li>Microsoft 365 (email, storage): Canada</li>
-<li>Microsoft Forms (website form): answers may be stored in the United States</li>
-<li>Claude, by Anthropic (analysis support): United States. Receives survey answers and interview transcripts with names and contact details removed, as well as aggregated results. These answers and transcripts are pseudonymized, not anonymous.</li>
+<li>Microsoft 365 (email, file drop-off, appointment booking and online interviews): Canada</li>
+<li>LimeSurvey Cloud (surveys, when a study includes one): Canada, according to the provider</li>
+<li>Zoho (invoicing)</li><!-- Add the data centre country once verified (C08, step G-16). -->
+<li>Claude, by Anthropic (analysis and writing support): United States. We put no individual data into it: no name, no contact details, no row per customer or respondent, no written answer, no transcript. Only aggregated results (groups of at least 30 people) and the column headings of files go into it. The setting that would allow models to be trained on these conversations is turned off.</li>
 </ul>
-<p>Options allowing AI models to be trained on our data are turned off.</p>
+<p>Study files are analyzed on Comptoir Local’s computer, with programs that send them nowhere.</p>
 <h2>Retention</h2>
-<p>Survey answers are deleted 6 months after the final report is delivered. Form requests that do not lead to an engagement are deleted after 12 months. Billing data is kept for 6 years, as tax rules require.</p>
+<p>Files and answers we process for a business are destroyed no later than 30 days after the final report is delivered, and the business receives a certificate of destruction. The report, which contains only aggregated results, is kept for 3 years. Requests received without a signed engagement are deleted 12 months after the last exchange; billing records are kept for 6 years, as tax rules require.</p>
 <h2>Security</h2>
-<p>Access limited to one person.</p>
+<p>Only one person, Guillaume Bergerot, has access to the information. Data files must never be sent to us by email: the business drops them in a folder reserved for its engagement.</p>
 <h2>Your rights</h2>
-<p>You may request access to your information, its correction or deletion, or withdraw your consent, by writing to <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. If you answered a survey, you may also contact the business that sent it to you. We reply within 30 days. You may also file a complaint with the Commission d’accès à l’information du Québec.</p>
+<p>You may request access to your information, its correction or deletion, a copy in a commonly used format, or withdraw your consent, by writing to <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. You receive an acknowledgment within 5 business days and a reply within 30 days. If your request concerns a study done for a business, we forward it to that business within 5 business days and help it reply; you may also contact the business directly. If you are a customer of a business that asked us to analyze its sales, contact the business first: only it can find your customer number.</p>
+<h2>Complaints</h2>
+<p>Write to <a href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>. Your complaint is handled like a request: acknowledgment within 5 business days, reply within 30 days. You may also contact the Commission d’accès à l’information du Québec.</p>
 <h2>Incidents</h2>
-<p>If an incident affects your information, we notify the client concerned and, where there is a risk of serious injury, the Commission d’accès à l’information and the people affected.</p>
+<p>If an incident affects personal information, we notify the business concerned without delay and help it notify, where there is a risk of serious injury, the Commission d’accès à l’information and the people affected. For our own information, we do so ourselves. Every incident is recorded in a register.</p>
 <h2>Changes</h2>
 <p>Any update is dated at the top of this page.</p>
 </div></main>

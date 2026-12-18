@@ -83,7 +83,7 @@ section{padding:88px 0}
 .ia .avec .sur{color:var(--ambre)}
 .ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
 /* engagements */
-.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
 .engag div{display:flex;flex-direction:column;gap:8px}
 .engag strong{font-size:19px}
 .engag span{color:var(--gris)}
@@ -92,10 +92,6 @@ section{padding:88px 0}
 .bio div{display:flex;flex-direction:column;gap:10px}
 .bio strong{font-family:var(--titre);font-size:22px}
 @media (max-width:600px){.bio{grid-template-columns:1fr}}
-.form{background:var(--blanc);border:1px solid var(--ligne);min-height:560px;display:flex;align-items:center;justify-content:center;color:var(--gris);padding:24px;text-align:center}
-.form iframe{width:100%;height:1400px;border:0;display:block}
-.form-ok{padding:0;min-height:0}
-@media (max-width:600px){.form iframe{height:85vh}}
 /* contact */
 .contact{background:var(--marine);color:var(--blanc);text-align:left}
 .contact .tete p{color:#D6DCE6}
@@ -126,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1>Understand your customers. Decide with facts.</h1>
       <p>Surveys, sales analysis and public data for Quebec small businesses. A clear process and a report that gets straight to the point.</p>
       <div class="actions">
-        <a class="btn" href="#projet">Tell us about your project</a>
+        <a class="btn" href="#contact">Tell us about your project</a>
         <span>bonjour@comptoirlocal.ca</span>
       </div>
     </div>
@@ -212,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>A clear process, from first call to final report</h2>
     </div>
     <ol class="etapes">
-      <li><strong>A short form</strong><span>Ten questions, <a href="#projet">right here</a>, to pin down your need and the decision you face.</span></li>
+      <li><strong>An email</strong><span>A few lines <a href="#contact">to bonjour@comptoirlocal.ca</a> about your need and the decision you face.</span></li>
       <li><strong>A 30-minute call</strong><span>Free and with no commitment, to clarify the project.</span></li>
       <li><strong>A one-page proposal</strong><span>Within 48 hours: scope, timeline and fixed price.</span></li>
       <li><strong>Data collection and analysis</strong><span>You share the survey with your customers; we do the rest.</span></li>
@@ -255,8 +251,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Your customers stay your customers</h2>
     </div>
     <div class="engag">
-      <div><strong>You send the survey</strong><span>The survey link goes out from you: we don’t need your mailing list. For the analysis of your sales, however, we do receive your customer file.</span></div>
-      <div><strong>Names removed before analysis</strong><span>We remove names and contact details from files before analyzing them. These files are pseudonymized, not anonymous: only the aggregated results are.</span></div>
+      <div><strong>You send the survey</strong><span>The survey link goes out from you: we don’t receive your mailing list.</span></div>
+      <div><strong>No contact details of your customers</strong><span>For the analysis of your sales, you prepare your files with a tool we provide, which removes names, emails, phone numbers and addresses on your own computer. We receive customer numbers: these files are pseudonymized, not anonymous.</span></div>
+      <div><strong>Aggregated results</strong><span>You receive a report on groups of at least 30 people, never a customer list or an individual answer.</span></div>
       <div><strong>Fixed price</strong><span>The proposal price never changes without your written approval.</span></div>
       <div><strong>In French or English</strong><span>One language included; a second language is available as an option.</span></div>
     </div>
@@ -283,28 +280,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="projet">
+<section class="contact" id="contact">
   <div class="wrap">
     <div class="tete">
       <span class="sur">First step</span>
       <h2>Tell us about your project</h2>
-      <p>Ten questions, about 5 minutes. We reply within two business days to set up a free, no-commitment 30-minute call.</p>
-    </div>
-    <!-- Replace the content of .form with the Microsoft Forms embed code (EN): <iframe src="https://forms.office.com/..." ...></iframe> -->
-    <p class="note" style="margin-bottom:12px">Your information is used only to respond to your request. <a href="privacy.html">Privacy policy</a></p>
-    <div class="form form-ok"><iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUQk1KOVhIM0JIVVZUTEJXSUdFN1MwOUw2UC4u&amp;embed=true" title="Form: tell us about your project" loading="lazy" allowfullscreen></iframe></div>
-    <p class="note" style="margin-top:12px">Form not showing? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CcrL2Axjq0ywal9ec1JmJqbZb5RqMUVNu9_K0bDeyLJUQk1KOVhIM0JIVVZUTEJXSUdFN1MwOUw2UC4u" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="tete">
-      <span class="sur">Contact</span>
-      <h2>Prefer to write?</h2>
-      <p>Write us a few lines about your business and the decision you face. We reply within two business days.</p>
+      <p>Write to <strong>bonjour@comptoirlocal.ca</strong> in a few lines: your business, the decision you want to make, and what you already know about your customers (without naming anyone). We reply within 2 business days.</p>
     </div>
     <a class="mail" href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>
+    <p class="note" style="margin-top:20px;color:#D6DCE6"><em>Your message is used only to answer your request and prepare a proposal. It is kept in our Microsoft 365 mailbox and deleted 12 months after our last exchange if no engagement is signed. To learn more, or to have it deleted sooner: <a href="privacy.html" style="color:#FFFFFF">privacy policy</a>.</em></p>
   </div>
 </section>
 </main>
