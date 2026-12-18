@@ -98,6 +98,8 @@ section{padding:88px 0}
 .contact .sur{color:var(--ambre)}
 .contact a.mail{font-family:var(--titre);font-size:clamp(26px,3.6vw,40px);color:var(--blanc);font-weight:700}
 .contact a.mail:hover{color:var(--ambre)}
+.contact .intro-q{color:#D6DCE6;margin:0 0 8px}
+.contact ol.questions{color:var(--blanc);margin:0 0 24px;padding-left:1.4em;line-height:1.7;max-width:720px}
 footer{padding:28px 0;font-size:15px;color:var(--gris)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:600px){ body{font-size:17px} section{padding:64px 0} .barre{grid-template-columns:120px 1fr 44px;font-size:15px} .retenir .chiffre{font-size:68px} }
@@ -285,9 +287,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="tete">
       <span class="sur">First step</span>
       <h2>Tell us about your project</h2>
-      <p>Write to <strong>bonjour@comptoirlocal.ca</strong> in a few lines: your business, the decision you want to make, and what you already know about your customers (without naming anyone). We reply within 2 business days.</p>
+      <p>Write to <strong>bonjour@comptoirlocal.ca</strong>, without naming any of your customers. We reply within 2 business days.</p>
     </div>
-    <a class="mail" href="mailto:bonjour@comptoirlocal.ca">bonjour@comptoirlocal.ca</a>
+    <p class="intro-q">Answer these five questions in a few words. The link below opens an email with the questions already written in:</p>
+    <ol class="questions">
+      <li>Your business (type, city, number of locations)</li>
+      <li>The decision you want to make</li>
+      <li>When you need the answer</li>
+      <li>The data you already have (point-of-sale system, customer list, past surveys)</li>
+      <li>Your approximate budget (optional)</li>
+    </ol>
+    <a class="mail" href="mailto:bonjour@comptoirlocal.ca?subject=My%20project%20with%20Comptoir%20Local&amp;body=Hello%2C%0A%0A1.%20My%20business%20%28type%2C%20city%2C%20number%20of%20locations%29%3A%0A%0A2.%20The%20decision%20I%20want%20to%20make%3A%0A%0A3.%20When%20I%20need%20the%20answer%3A%0A%0A4.%20The%20data%20I%20already%20have%20%28point-of-sale%20system%2C%20customer%20list%2C%20past%20surveys%29%3A%0A%0A5.%20My%20approximate%20budget%20%28optional%29%3A%0A%0APlease%20do%20not%20name%20any%20of%20your%20customers.%0A">bonjour@comptoirlocal.ca</a>
     <p class="note" style="margin-top:20px;color:#D6DCE6"><em>Your message is used only to answer your request and prepare a proposal. It is kept in our Microsoft 365 mailbox and deleted 12 months after our last exchange if no engagement is signed. To learn more, or to have it deleted sooner: <a href="privacy.html" style="color:#FFFFFF">privacy policy</a>.</em></p>
   </div>
 </section>
