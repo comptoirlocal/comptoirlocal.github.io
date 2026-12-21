@@ -60,7 +60,13 @@ header.vedette .hero{padding-bottom:180px}
 #services .corps .inclus li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--ambre);border-bottom:2px solid var(--ambre);transform:rotate(-45deg)}
 #services .corps .option{margin:0;background:var(--creme);padding:10px 14px;font-size:15px;line-height:1.4;color:var(--encre)}
 #services .corps .option b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte);margin-bottom:2px}
-#services .corps .btn{margin-top:auto;text-align:center;font-size:16px;padding:12px 18px}
+#services .carte{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+#services .corps{display:contents}
+#services .corps .accroche{padding:22px 26px 12px}
+#services .corps .inclus{padding:0 26px;align-self:start}
+#services .corps .option{margin:12px 26px 0}
+#services .corps .btn{margin:20px 26px 26px;align-self:end}
+#services .corps .btn{text-align:center;font-size:16px;padding:12px 18px}
 /* exemple : un paquet de pages par forfait */
 .pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
 .pq{display:flex;flex-direction:column;gap:10px}
