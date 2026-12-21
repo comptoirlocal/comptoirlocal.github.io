@@ -54,6 +54,12 @@ header.vedette .hero{padding-bottom:180px}
 #services .haut .prix{margin:0;padding:0;border:0;color:#D6DCE6;font-weight:400;font-size:16px}
 #services .haut .prix b{color:var(--blanc);font-weight:700}
 #services .corps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+#services .corps .accroche{margin:0;color:var(--encre);font-size:17px;line-height:1.45}
+#services .corps .inclus{list-style:none;margin:0;padding:0}
+#services .corps .inclus li{margin:0;padding:9px 0 9px 24px;border-top:1px solid var(--ligne);position:relative;font-size:16px;line-height:1.4}
+#services .corps .inclus li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--ambre);border-bottom:2px solid var(--ambre);transform:rotate(-45deg)}
+#services .corps .option{margin:0;background:var(--creme);padding:10px 14px;font-size:15px;line-height:1.4;color:var(--encre)}
+#services .corps .option b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte);margin-bottom:2px}
 #services .corps .btn{margin-top:auto;text-align:center;font-size:16px;padding:12px 18px}
 /* exemple : un paquet de pages par forfait */
 .pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
@@ -170,36 +176,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <article class="carte">
         <div class="haut"><span class="num">01</span><h3>Understand your customers</h3><p class="prix">Fixed price, from <b>$2,900 CAD</b></p></div>
         <div class="corps">
-        <p>Who your customers are, what they buy, when they come back and who you are losing.</p>
-        <ul>
-          <li>Analysis of your sales and customer records</li>
-          <li>Profile of the market around you (census data)</li>
-          <li>Optional: a survey to build customer profiles</li>
-        </ul>
+        <p class="accroche">Who your customers are, what they buy and who you are losing.</p>
+        <ul class="inclus"><li>Analysis of your sales</li><li>Profile of the market around you</li></ul>
+        <p class="option"><b>Optional</b>A survey to build customer profiles</p>
         <a class="btn" href="#contact">Discuss this package</a>
         </div>
       </article>
       <article class="carte">
         <div class="haut"><span class="num">02</span><h3>Measure satisfaction</h3><p class="prix">Fixed price, from <b>$3,600 CAD</b></p></div>
         <div class="corps">
-        <p>A well-built survey, a clear score and the pain points to fix first.</p>
-        <ul>
-          <li>Questionnaire, data collection and analysis</li>
-          <li>Satisfaction and recommendation scores</li>
-          <li>Afterwards, if you wish: the same survey once a year, to see what has changed ($2,400 CAD per survey, no commitment for the following years)</li>
-        </ul>
+        <p class="accroche">A clear score and the pain points to fix first.</p>
+        <ul class="inclus"><li>Questionnaire, data collection and analysis</li><li>Satisfaction and recommendation scores</li></ul>
+        <p class="option"><b>Optional</b>The same survey every year: $2,400 CAD, no commitment</p>
         <a class="btn" href="#contact">Discuss this package</a>
         </div>
       </article>
       <article class="carte">
         <div class="haut"><span class="num">03</span><h3>Test an idea</h3><p class="prix">Fixed price, from <b>$4,400 CAD</b></p></div>
         <div class="corps">
-        <p>Validate a product, a service or a change before you invest.</p>
-        <ul>
-          <li>Six one-on-one video interviews with your customers</li>
-          <li>A recommendation: go further, adjust first, or don’t go further as it stands</li>
-          <li>Or, if you can reach enough customers: a survey judged against a decision rule set in advance, followed by five interviews to understand why ($5,900 CAD)</li>
-        </ul>
+        <p class="accroche">Validate an idea before you invest.</p>
+        <ul class="inclus"><li>Six video interviews with your customers</li><li>A recommendation: go further, adjust or stop there</li></ul>
+        <p class="option"><b>Alternative</b>A survey with a decision rule and five interviews, if you can reach enough customers: $5,900 CAD</p>
         <a class="btn" href="#contact">Discuss this package</a>
         </div>
       </article>
