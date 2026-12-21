@@ -4,174 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comptoir Local · Customer research for local businesses</title>
-<meta name="claude:search" content="English version of the website of a customer research agency for Quebec small businesses. One-page site: services, sample report, method, commitments, contact. Sober consulting style in navy and amber.">
+<meta name="claude:search" content="English version of the website of a customer research agency for Quebec small businesses. One-page site: services, sample report, method, commitments, contact. Navy and amber, with a till receipt in the header that sums up a report.">
 <meta name="description" content="Surveys, sales analysis and public data for Quebec small businesses. Understand your customers and decide with facts.">
+<meta name="theme-color" content="#1B2E4B">
 <link rel="alternate" hreflang="fr-CA" href="https://comptoirlocal.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://comptoirlocal.ca/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231B2E4B'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23E39B2D'/%3E%3C/svg%3E">
+<link rel="preload" href="../polices/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../polices/polices.css">
 <style>
 :root{color-scheme:light;
-  --marine:#1B2E4B; --ambre:#E39B2D; --ambre-texte:#9A5B00; --encre:#16202E;
-  --gris:#5A6473; --creme:#F4F1EA; --neutre:#C9CED6; --ligne:#E2E5EA; --blanc:#FFFFFF;
+  --marine:#1B2E4B; --nuit:#132238; --ambre:#E39B2D; --ambre-texte:#9A5B00; --encre:#16202E;
+  --gris:#5A6473; --creme:#F4F1EA; --papier:#FDFCF8; --neutre:#C9CED6; --ligne:#E2E5EA; --blanc:#FFFFFF; --pale:#CBD3DF;
   --titre:'Source Serif 4',Georgia,serif; --texte:'Source Sans 3',system-ui,sans-serif;
+  --caisse:ui-monospace,'Cascadia Mono','Segoe UI Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--texte);color:var(--encre);background:var(--blanc);font-size:18px;line-height:1.55}
 a{color:var(--marine)} a:hover{color:var(--encre)}
-.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:var(--titre);margin:0;letter-spacing:-.01em;line-height:1.15}
-h2{font-size:clamp(28px,3.4vw,38px)}
-h3{font-size:22px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--titre);font-weight:600;margin:0;letter-spacing:-.012em;line-height:1.14}
+h2{font-size:clamp(29px,3.5vw,42px)}
+h3{font-size:24px}
 p{margin:0}
-.sur{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ambre-texte)}
-.btn{display:inline-block;background:var(--marine);color:var(--blanc);padding:15px 26px;font-weight:600;text-decoration:none;border-radius:2px}
-.btn:hover{background:var(--encre);color:var(--blanc)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
-/* en-tête */
-header{background:var(--creme)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--encre)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-block;background:var(--marine);color:var(--blanc);padding:15px 26px;font-weight:700;text-decoration:none;border-radius:4px;border:2px solid var(--marine)}
+.btn:hover{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
+.btn-ambre{background:var(--ambre);border-color:var(--ambre);color:var(--encre)}
+.btn-ambre:hover{background:#F0AE48;border-color:#F0AE48;color:var(--encre)}
+.btn-ligne{background:transparent;color:var(--marine)}
+.btn-ligne:hover{background:var(--marine);border-color:var(--marine);color:var(--blanc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+.sombre a:focus-visible{outline-color:var(--blanc)}
+
+/* haut de page : marine, avec le reçu */
+.haut{background:var(--marine);color:var(--blanc)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanc)}
+.logo:hover{color:var(--blanc)}
 .logo i{width:14px;height:14px;background:var(--ambre);display:block}
 .logo span{font-family:var(--titre);font-weight:700;font-size:24px}
-.menu{display:flex;gap:28px;flex-wrap:wrap}
-.menu a{text-decoration:none;color:var(--encre);font-weight:600;font-size:16px}
-.menu a:hover{color:var(--ambre-texte)}
-.hero{padding:64px 0 96px;display:flex;flex-direction:column;gap:24px;max-width:820px}
-.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.07}
-.hero p{font-size:21px;color:var(--gris);max-width:660px}
-.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.actions span{color:var(--gris)}
-/* services : cartes qui remontent dans le haut de page */
-header.vedette .hero{padding-bottom:180px}
-#services{padding-top:0;background:linear-gradient(var(--creme) 0 130px,var(--blanc) 130px)}
-#services .wrap{margin-top:-130px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#services .carte{padding:0;border:0;border-top:5px solid var(--ambre);box-shadow:0 10px 30px rgba(27,46,75,.14);gap:0}
-#services .haut{background:var(--marine);color:var(--blanc);padding:22px 26px;display:flex;flex-direction:column;gap:6px}
-#services .haut .num{color:var(--ambre)}
-#services .haut .prix{margin:0;padding:0;border:0;color:#D6DCE6;font-weight:400;font-size:16px}
-#services .haut .prix b{color:var(--blanc);font-weight:700}
-#services .corps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
-#services .corps .accroche{margin:0;color:var(--encre);font-size:17px;line-height:1.45}
-#services .corps .inclus{list-style:none;margin:0;padding:0}
-#services .corps .inclus li{margin:0;padding:9px 0 9px 24px;border-top:1px solid var(--ligne);position:relative;font-size:16px;line-height:1.4}
-#services .corps .inclus li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--ambre);border-bottom:2px solid var(--ambre);transform:rotate(-45deg)}
-#services .corps .option{margin:0;background:var(--creme);padding:10px 14px;font-size:15px;line-height:1.4;color:var(--encre)}
-#services .corps .option b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte);margin-bottom:2px}
-#services .carte{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
-#services .corps{display:contents}
-#services .corps .accroche{padding:22px 26px 12px}
-#services .corps .inclus{padding:0 26px;align-self:start}
-#services .corps .option{margin:12px 26px 0}
-#services .corps .btn{margin:20px 26px 26px;align-self:end}
-#services .corps .btn{text-align:center;font-size:16px;padding:12px 18px}
+.menu{display:flex;gap:28px}
+.menu a{text-decoration:none;color:var(--pale);font-weight:600;font-size:16px}
+.menu a:hover{color:var(--ambre)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start;padding:52px 0 200px}
+.hero-texte{display:flex;flex-direction:column;gap:22px;padding-top:26px}
+.slogan{color:var(--ambre);font-weight:600;font-size:18px}
+.hero h1{font-size:clamp(38px,4.9vw,62px);line-height:1.06}
+.hero h1 span{display:block;text-wrap:balance}
+.chapo{font-size:21px;color:var(--pale);max-width:600px}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.actions span{color:var(--pale)}
+
+/* le reçu : un rapport résumé comme un reçu de caisse */
+.ticket{margin:0;width:340px}
+.fente{height:14px;border-radius:7px;background:#0B1626;box-shadow:inset 0 3px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.09)}
+.sortie{margin:-7px 16px 0;clip-path:inset(0 -60px -80px -60px)}
+.ombre{filter:drop-shadow(0 16px 22px rgba(4,10,22,.45));animation:impression 1.5s steps(15,end) .35s both}
+@keyframes impression{from{transform:translateY(-101%)}to{transform:none}}
+.papier{background:linear-gradient(rgba(11,22,38,.2),rgba(11,22,38,0) 16px),var(--papier);color:var(--encre);font-family:var(--caisse);font-size:13.5px;line-height:1.5;padding:30px 22px 34px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.papier p{text-align:center}
+.t-nom{font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
+.t-trait{border:0;border-top:1.5px dashed #9AA3AF;margin:14px 0}
+.t-rub{font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.papier dl{margin:0}
+.papier dl div{display:flex;align-items:baseline;gap:6px;padding:2px 6px;margin:0 -6px}
+.papier dt{flex:1;white-space:nowrap;overflow:hidden}
+.papier dt::after{content:" . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";color:#9AA3AF}
+.papier dd{margin:0;font-weight:700;white-space:nowrap}
+.papier dl .surligne{background:linear-gradient(101deg,transparent 1%,rgba(227,155,45,.58) 3% 97%,transparent 99%)}
+.papier dl .surligne dt::after{color:var(--encre)}
+.papier .t-geste{text-align:left}
+.t-fin{font-size:12px;color:var(--gris);letter-spacing:.04em}
+
+/* forfaits : les cartes remontent dans le haut de page */
+.forfaits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:-140px;padding-bottom:96px}
+.forfait{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;background:var(--blanc);border-top:4px solid var(--ambre);border-radius:6px;padding:26px 28px 28px;box-shadow:0 14px 34px rgba(11,22,38,.17)}
+.forfait .accroche{margin-top:8px;font-size:17px;line-height:1.45;color:var(--gris)}
+.forfait .prix{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:18px;font-size:15px;color:var(--gris)}
+.forfait .prix::after{content:"";order:1;flex:1;min-width:12px;border-bottom:2px dotted var(--neutre);transform:translateY(-4px)}
+.forfait .prix b{order:2;font-family:var(--titre);font-weight:600;font-size:32px;line-height:1;color:var(--marine);white-space:nowrap}
+.forfait .inclus{list-style:none;margin:16px 0 0;padding:0;align-self:start}
+.forfait .inclus li{padding:9px 0 9px 26px;border-top:1px solid var(--ligne);position:relative;font-size:16px;line-height:1.4}
+.forfait .inclus li::before{content:"";position:absolute;left:2px;top:15px;width:11px;height:6px;border-left:2px solid var(--ambre-texte);border-bottom:2px solid var(--ambre-texte);transform:rotate(-45deg)}
+.forfait .option{margin-top:12px;background:var(--creme);border-radius:4px;padding:10px 14px;font-size:15px;line-height:1.4}
+.forfait .option b{display:block;font-size:14px;color:var(--ambre-texte)}
+.forfait .btn{margin-top:20px;align-self:end;text-align:center;font-size:16px;padding:11px 18px}
+
+/* sections */
+.bloc{padding:96px 0}
+.creme{background:var(--creme)}
+.tete{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:760px}
+.tete p{color:var(--gris);font-size:20px}
+.note{font-size:14px;color:var(--gris)}
+
 /* exemple : carrousel, une page au centre */
 #exemple{overflow-x:clip}
-.scene{position:relative;aspect-ratio:16/9;width:min(74%,760px);margin:8px auto 0}
-.scene figure{position:absolute;inset:0;margin:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s,filter .55s;cursor:pointer;background:var(--blanc);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(27,46,75,.22)}
+.scene{position:relative;aspect-ratio:16/10;width:min(76%,800px);margin:8px auto 0}
+.scene figure{position:absolute;inset:0;margin:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s,filter .55s;cursor:pointer;background:var(--blanc);border-radius:8px;overflow:hidden;box-shadow:0 18px 50px rgba(27,46,75,.22)}
 .scene img{display:block;width:100%;height:auto}
-.scene figure[data-pos="0"]{z-index:3;cursor:default}
+.scene figure[data-pos="0"]{z-index:3;cursor:zoom-in}
 .scene figure[data-pos="-1"]{transform:translateX(-72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
 .scene figure[data-pos="1"]{transform:translateX(72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
 .scene figure.cache{opacity:0;pointer-events:none;transform:scale(.6);z-index:1}
-.legende{text-align:center;margin:22px 0 0;min-height:56px}
-.legende .tag{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte)}
-.legende b{display:block;font-family:var(--titre);font-size:22px;font-weight:600}
+.legende{text-align:center;margin:24px 0 0;min-height:56px}
+.legende .tag{display:block;font-size:15px;font-weight:700;color:var(--ambre-texte)}
+.legende b{display:block;font-family:var(--titre);font-size:23px;font-weight:600}
 .points{display:flex;justify-content:center;gap:10px;margin-top:16px;align-items:center}
-.points .pt{width:10px;height:10px;border-radius:5px;border:0;background:#C9CED6;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.points .pt{width:10px;height:10px;border-radius:5px;border:0;background:var(--neutre);padding:0;cursor:pointer;transition:width .3s,background .3s}
 .points .pt[aria-current="true"]{width:34px;background:var(--marine)}
-.scn-fl{width:46px;height:46px;margin:0 14px;border-radius:50%;border:1.5px solid var(--marine);background:var(--blanc);color:var(--marine);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.scn-fl{width:46px;height:46px;margin:0 14px;border-radius:50%;border:2px solid var(--marine);background:var(--blanc);color:var(--marine);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .scn-fl:hover{background:var(--marine);color:var(--blanc)}
 .scn-fl svg{width:18px;height:18px}
-.points button:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
-@media (max-width:600px){.scene{width:86%}.scn-fl{margin:0 6px;width:40px;height:40px}}
-@media (prefers-reduced-motion:reduce){.scene figure{transition:none}}
-@media (prefers-reduced-motion:reduce){.deck figure{transition:none}}
-/* sections */
-section{padding:88px 0}
-.tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
-.tete p{color:var(--gris);font-size:19px}
-.grille3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.carte{border:1px solid var(--ligne);padding:30px;display:flex;flex-direction:column;gap:12px;background:var(--blanc)}
-.carte .num{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ambre-texte)}
-.carte p{color:var(--gris)}
-.carte ul{margin:4px 0 0;padding-left:20px;color:var(--encre)}
-.carte li{margin:4px 0}
-.prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
-.creme{background:var(--creme)}
+.sous-scene{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-top:28px}
+.agrandir{font:inherit;font-size:15px;font-weight:600;color:var(--marine);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#zoom{border:0;padding:0;border-radius:8px;width:min(96vw,1240px);max-height:92vh;background:var(--blanc);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:visible}
+#zoom::backdrop{background:rgba(11,22,38,.82)}
+#zoom .cadre{overflow:auto;max-height:92vh;border-radius:8px}
+#zoom img{display:block;width:max(100%,860px);height:auto}
+#zoom button{position:absolute;top:-14px;right:-10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ambre);color:var(--encre);font-size:26px;line-height:1;cursor:pointer}
+
 /* méthode : frise verticale */
-.frise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
-.frise .tete{margin:0}
-.prixfixe{background:var(--creme);border-left:4px solid var(--ambre);padding:14px 18px;font-size:16px;color:var(--encre)!important}
+.frise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.frise .tete{margin:0;position:sticky;top:32px}
+.prixfixe{background:var(--creme);border-left:4px solid var(--ambre);border-radius:0 4px 4px 0;padding:14px 18px;font-size:17px}
+.frise .prixfixe{color:var(--encre)}
 .fl{list-style:none;margin:0;padding:0;position:relative;counter-reset:f}
-.fl::before{content:"";position:absolute;left:17px;top:18px;bottom:40px;width:2px;background:var(--neutre)}
-.fl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative;counter-increment:f}
+.fl::before{content:"";position:absolute;left:19px;top:20px;bottom:44px;width:2px;background:var(--neutre)}
+.fl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:18px;padding:0 0 26px;position:relative;counter-increment:f}
 .fl li:last-child{padding-bottom:0}
-.fl li::before{content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--marine);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;position:relative}
+.fl li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--marine);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;position:relative}
 .fl li:last-child::before{background:var(--ambre);color:var(--encre)}
-.fl div{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;padding-top:6px}
-.fl div span{flex-basis:100%}
-#methode{padding:64px 0}
-.fl em{font-style:normal;font-size:14px;font-weight:700;color:var(--ambre-texte)}
-.fl strong{font-size:18px}
-.fl span{color:var(--gris);font-size:16px}
-@media (max-width:800px){.frise{grid-template-columns:1fr;gap:28px}}
-/* exemple */
-.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
-.note{font-size:14px;color:var(--gris)}
+.fl div{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:2px;align-items:baseline;padding-top:6px}
+.fl strong{font-family:var(--titre);font-weight:600;font-size:21px}
+.fl em{font-style:normal;font-size:15px;font-weight:700;color:var(--ambre-texte)}
+.fl span{flex-basis:100%;color:var(--gris);font-size:17px}
+
 /* engagements : chemin des données */
 .flux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.flux li{position:relative;padding:24px 34px 24px 44px;margin-left:-14px;background:var(--creme);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
-.flux li:first-child{margin-left:0;padding-left:26px;background:var(--marine);color:var(--blanc);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
-.flux .ou{font-size:14px;font-weight:700;color:var(--ambre-texte)}
-.flux li:first-child .ou{color:var(--ambre)} .flux li:first-child .d{color:#D6DCE6}
-.flux strong{font-family:var(--titre);font-size:21px;line-height:1.2}
+.flux li{position:relative;padding:26px 36px 26px 46px;margin-left:-14px;background:var(--blanc);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.flux li:first-child{margin-left:0;padding-left:28px;background:var(--marine);color:var(--blanc);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.flux .ou{font-size:15px;font-weight:700;color:var(--ambre-texte)}
+.flux li:first-child .ou{color:var(--ambre)} .flux li:first-child .d{color:var(--pale)}
+.flux strong{font-family:var(--titre);font-weight:600;font-size:22px;line-height:1.2}
 .flux .d{font-size:16px;color:var(--gris)}
-.flux .tag{margin-top:6px;align-self:flex-start;font-size:13px;font-weight:700;background:var(--ambre);color:var(--encre);padding:3px 10px;border-radius:20px}
-.plus{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ligne);font-size:16px;align-items:baseline}
+.flux .tag{margin-top:8px;align-self:flex-start;font-size:14px;font-weight:700;background:var(--ambre);color:var(--encre);padding:3px 11px;border-radius:20px}
+.plus{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:28px;padding-top:20px;border-top:1px solid var(--neutre);font-size:16px;align-items:baseline}
 .plus .pol{margin-left:auto;font-size:15px}
-@media (max-width:860px){.flux{grid-template-columns:1fr;gap:6px}.flux li,.flux li:first-child{clip-path:none;margin:0;padding:22px}.plus .pol{margin-left:0}}
-.bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-.photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
-.bio div{display:flex;flex-direction:column;gap:10px}
-.bio strong{font-family:var(--titre);font-size:22px}
-@media (max-width:600px){.bio{grid-template-columns:1fr}}
+
+/* à propos */
+.deux{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.deux .tete{margin:0}
+.bio{display:flex;flex-direction:column;gap:12px}
+.bio strong{font-family:var(--titre);font-weight:600;font-size:24px}
+.photo{width:160px;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.mot{margin:64px 0 0;padding:0 0 0 28px;border-left:4px solid var(--ambre);max-width:980px}
+.mot p{font-family:var(--titre);font-weight:600;font-size:clamp(25px,3.1vw,38px);line-height:1.22;letter-spacing:-.012em;color:var(--marine)}
+
 /* contact */
-.contact{background:var(--marine);color:var(--blanc);text-align:left}
-.contact .tete p{color:#D6DCE6}
-.contact .sur{color:var(--ambre)}
-.contact a.mail{font-family:var(--titre);font-size:clamp(26px,3.6vw,40px);color:var(--blanc);font-weight:700}
-.contact a.mail:hover{color:var(--ambre)}
-.contact .intro-q{color:#D6DCE6;margin:0 0 8px}
-.contact ol.questions{color:var(--blanc);margin:0 0 24px;padding-left:1.4em;line-height:1.7;max-width:720px}
-footer{padding:28px 0;font-size:15px;color:var(--gris)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:600px){ body{font-size:17px} section{padding:64px 0} }
+.contact{background:var(--marine);color:var(--blanc)}
+.contact .tete p{color:var(--pale)}
+.contact .tete strong{color:var(--blanc)}
+.premier{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.premier .tete{margin:0}
+.premier .btn{align-self:flex-start;margin-top:10px;font-size:19px;padding:16px 28px}
+.intro-q{color:var(--pale);margin:6px 0 14px}
+.questions{list-style:none;margin:0;padding:0;counter-reset:q}
+.questions li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);padding:13px 0;border-top:1px solid rgba(255,255,255,.2);font-size:19px}
+.questions li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.questions li::before{content:counter(q);font-family:var(--titre);font-weight:700;color:var(--ambre)}
+.contact .mention{margin-top:40px;max-width:900px;color:var(--pale);font-style:italic}
+.contact .mention a{color:var(--blanc)}
+.pied{background:var(--nuit);color:var(--pale);padding:26px 0;font-size:15px}
+.pied .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pied a{color:var(--pale)} .pied a:hover{color:var(--blanc)}
+
+@media (max-width:1100px){
+  .forfait{padding:24px 22px 24px} .forfait .prix b{font-size:28px}
+}
+@media (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+  .ticket{width:300px} .papier{font-size:12.5px;padding-left:18px;padding-right:18px}
+  .forfaits{grid-template-columns:1fr;max-width:620px;margin-left:auto;margin-right:auto}
+  .flux{grid-template-columns:1fr;gap:6px}.flux li,.flux li:first-child{clip-path:none;margin:0;padding:24px}.plus .pol{margin-left:0}
+}
+@media (max-width:800px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:28px}
+  .hero-texte{padding-top:0}
+  .hero h1{font-size:clamp(36px,8vw,54px)}
+  .ticket{width:min(100%,340px);margin:0 auto} .papier{font-size:13.5px}
+  .frise,.deux,.premier{grid-template-columns:1fr;gap:32px}
+  .frise .tete{position:static}
+  .menu .sec{display:none}
+  .mot{margin-top:44px;padding-left:20px}
+}
+@media (max-width:600px){
+  body{font-size:17px} .wrap{padding:0 22px} .bloc{padding:68px 0}
+  .menu{gap:22px} .chapo{font-size:19px}
+  .scene{width:86%} .scn-fl{margin:0 6px;width:42px;height:42px}
+  .forfaits{padding-bottom:68px}
+  .premier .btn{font-size:17px;padding:15px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ombre{animation:none} .scene figure,.points .pt{transition:none}
+}
 </style>
 </head>
 <body>
 
-<header class="vedette">
+<header class="haut sombre">
   <div class="wrap">
     <nav aria-label="Main navigation">
       <a class="logo" href="./"><i></i><span>Comptoir Local</span></a>
       <div class="menu">
-        <a href="#services">Services</a>
-        <a href="#methode">Method</a>
-        <a href="#apropos">About</a>
+        <a class="sec" href="#services">Services</a>
+        <a class="sec" href="#methode">Method</a>
+        <a class="sec" href="#apropos">About</a>
         <a href="#contact">Contact</a>
         <a href="../index.html" lang="fr" hreflang="fr">Français</a>
       </div>
     </nav>
     <div class="hero">
-      <span class="sur">Customer research for local businesses</span>
-      <h1>Understand your customers. Decide with facts.</h1>
-      <p>Surveys, interviews, sales analysis and public data for Quebec small businesses. A clear process and a report that gets straight to the point.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Tell us about your project</a>
-        <span>bonjour@comptoirlocal.ca</span>
+      <div class="hero-texte">
+        <p class="slogan">Customer research for local businesses</p>
+        <h1><span>Understand your customers.</span> <span>Decide with facts.</span></h1>
+        <p class="chapo">Surveys, interviews, sales analysis and public data for Quebec small businesses. A clear process and a report that gets straight to the point.</p>
+        <div class="actions">
+          <a class="btn btn-ambre" href="#contact">Tell us about your project</a>
+          <span>bonjour@comptoirlocal.ca</span>
+        </div>
       </div>
+      <figure class="ticket" aria-label="Fictional example: the key points of a satisfaction report, shown as a till receipt">
+        <div class="fente"></div>
+        <div class="sortie"><div class="ombre"><div class="papier">
+          <p class="t-nom">Café Boréal</p>
+          <p>Satisfaction survey<br>229 responses</p>
+          <hr class="t-trait">
+          <p class="t-rub">Satisfied customers</p>
+          <dl>
+            <div><dt>Product quality</dt><dd>96%</dd></div>
+            <div><dt>Staff welcome</dt><dd>94%</dd></div>
+            <div><dt>Cleanliness</dt><dd>77%</dd></div>
+            <div><dt>Value for money</dt><dd>55%</dd></div>
+            <div class="surligne"><dt>Speed of service</dt><dd>52%</dd></div>
+          </dl>
+          <hr class="t-trait">
+          <p class="t-rub">Fix this first</p>
+          <p class="t-geste">Lunch service. Try one more till for a month, then measure again.</p>
+          <hr class="t-trait">
+          <p class="t-fin">* * * Fictional example * * *<br>from a demo report</p>
+        </div></div></div>
+      </figure>
     </div>
   </div>
 </header>
@@ -180,63 +267,62 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="services">
   <div class="wrap">
     <h2 class="vh">Three ways we can help</h2>
-    <div class="grille3">
-      <article class="carte">
-        <div class="haut"><span class="num">01</span><h3>Understand your customers</h3><p class="prix">Fixed price, from <b>$2,900 CAD</b></p></div>
-        <div class="corps">
+    <div class="forfaits">
+      <article class="forfait">
+        <h3>Understand your customers</h3>
         <p class="accroche">Who your customers are, what they buy and who you are losing.</p>
+        <p class="prix">Fixed price, from <b>$2,900&nbsp;CAD</b></p>
         <ul class="inclus"><li>Analysis of your sales</li><li>Profile of the market around you</li></ul>
         <p class="option"><b>Optional</b>A survey to build customer profiles</p>
-        <a class="btn" href="#contact">Discuss this package</a>
-        </div>
+        <a class="btn btn-ligne" href="#contact">Discuss this package</a>
       </article>
-      <article class="carte">
-        <div class="haut"><span class="num">02</span><h3>Measure satisfaction</h3><p class="prix">Fixed price, from <b>$3,600 CAD</b></p></div>
-        <div class="corps">
+      <article class="forfait">
+        <h3>Measure satisfaction</h3>
         <p class="accroche">A clear score and the pain points to fix first.</p>
+        <p class="prix">Fixed price, from <b>$3,600&nbsp;CAD</b></p>
         <ul class="inclus"><li>Questionnaire, data collection and analysis</li><li>Satisfaction and recommendation scores</li></ul>
         <p class="option"><b>Optional</b>The same survey every year: $2,400 CAD, no commitment</p>
-        <a class="btn" href="#contact">Discuss this package</a>
-        </div>
+        <a class="btn btn-ligne" href="#contact">Discuss this package</a>
       </article>
-      <article class="carte">
-        <div class="haut"><span class="num">03</span><h3>Test an idea</h3><p class="prix">Fixed price, from <b>$4,400 CAD</b></p></div>
-        <div class="corps">
+      <article class="forfait">
+        <h3>Test an idea</h3>
         <p class="accroche">Validate an idea before you invest.</p>
+        <p class="prix">Fixed price, from <b>$4,400&nbsp;CAD</b></p>
         <ul class="inclus"><li>Six video interviews with your customers</li><li>A recommendation: go further, adjust or stop there</li></ul>
         <p class="option"><b>Alternative</b>A survey with a decision rule and five interviews, if you can reach enough customers: $5,900 CAD</p>
-        <a class="btn" href="#contact">Discuss this package</a>
-        </div>
+        <a class="btn btn-ligne" href="#contact">Discuss this package</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="creme" id="exemple">
+<section class="bloc creme" id="exemple">
   <div class="wrap">
     <div class="tete">
-      <span class="sur">What you get</span>
       <h2>A report you can read in ten minutes</h2>
       <p>The key points first, then the details. Every finding comes with a concrete recommendation.</p>
     </div>
     <div class="scene" id="scene" role="region" aria-roledescription="carrousel" aria-label="Sample report pages">
-      <figure data-k="0" data-f="Understand your customers" data-t="Your customers in six groups"><img src="../images/rapports/comprendre_1.jpg" alt="Your customers in six groups" width="1280" height="720"></figure>
-      <figure data-k="1" data-f="Understand your customers" data-t="When they come, hour by hour"><img src="../images/rapports/comprendre_2.jpg" alt="When they come, hour by hour" width="1280" height="720"></figure>
-      <figure data-k="2" data-f="Measure satisfaction" data-t="Strengths and pain points"><img src="../images/rapports/satisfaction_1.jpg" alt="Strengths and pain points" width="1280" height="720" loading="lazy"></figure>
-      <figure data-k="3" data-f="Measure satisfaction" data-t="Where satisfaction drops"><img src="../images/rapports/satisfaction_2.jpg" alt="Where satisfaction drops" width="1280" height="720" loading="lazy"></figure>
-      <figure data-k="4" data-f="Test an idea" data-t="The price customers find acceptable"><img src="../images/rapports/tester_4.jpg" alt="The price customers find acceptable" width="1280" height="720" loading="lazy"></figure>
-      <figure data-k="5" data-f="Test an idea" data-t="Three recommended actions, in order"><img src="../images/rapports/tester_0.jpg" alt="Three recommended actions, in order" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="0" data-f="Understand your customers" data-t="Your customers in six groups"><img src="../images/rapports/comprendre_1.webp" alt="Your customers in six groups" width="1440" height="900"></figure>
+      <figure data-k="1" data-f="Understand your customers" data-t="When they come, hour by hour"><img src="../images/rapports/comprendre_2.webp" alt="When they come, hour by hour" width="1440" height="900" loading="lazy"></figure>
+      <figure data-k="2" data-f="Measure satisfaction" data-t="Strengths and pain points"><img src="../images/rapports/satisfaction_1.webp" alt="Strengths and pain points" width="1440" height="900" loading="lazy"></figure>
+      <figure data-k="3" data-f="Measure satisfaction" data-t="Where satisfaction drops"><img src="../images/rapports/satisfaction_2.webp" alt="Where satisfaction drops" width="1440" height="900" loading="lazy"></figure>
+      <figure data-k="4" data-f="Test an idea" data-t="The price customers find acceptable"><img src="../images/rapports/tester_4.webp" alt="The price customers find acceptable" width="1440" height="900" loading="lazy"></figure>
+      <figure data-k="5" data-f="Test an idea" data-t="Three recommended actions, in order"><img src="../images/rapports/tester_0.webp" alt="Three recommended actions, in order" width="1440" height="900" loading="lazy"></figure>
     </div>
     <p class="legende" id="legende" aria-live="polite"><span class="tag">Understand your customers</span><b>Your customers in six groups</b></p>
     <div class="points" id="points"><button type="button" class="scn-fl prec" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pt" aria-label="Page 1"></button><button type="button" class="pt" aria-label="Page 2"></button><button type="button" class="pt" aria-label="Page 3"></button><button type="button" class="pt" aria-label="Page 4"></button><button type="button" class="pt" aria-label="Page 5"></button><button type="button" class="pt" aria-label="Page 6"></button><button type="button" class="scn-fl suiv" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <p class="note" style="margin-top:24px">Fictional examples from our demo reports (in French): Café Boréal, a bakery-café with two locations.</p>
+    <div class="sous-scene">
+      <p class="note">Fictional examples from our demo reports (in French): Café Boréal, a bakery-café with two locations.</p>
+      <button type="button" class="agrandir" id="agrandir">Enlarge this page</button>
+    </div>
   </div>
+  <dialog id="zoom" aria-label="Enlarged report page"><div class="cadre"><img src="" alt=""></div><button type="button" aria-label="Close">&times;</button></dialog>
 </section>
 
-<section id="methode">
+<section class="bloc" id="methode">
   <div class="wrap frise">
     <div class="tete">
-      <span class="sur">Method</span>
       <h2>A clear process, from first call to final report</h2>
       <p>Five steps, no surprises: at every point you know what comes next and what it costs.</p>
       <p class="prixfixe"><strong>Fixed price</strong>, set in the proposal before we start. Turnaround depends on the package and on data collection.</p>
@@ -251,10 +337,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="engagements">
+<section class="bloc creme" id="engagements">
   <div class="wrap">
     <div class="tete">
-      <span class="sur">Our commitments</span>
       <h2>Your customers stay your customers</h2>
     </div>
     <ol class="flux">
@@ -266,49 +351,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="creme" id="apropos">
-  <div class="wrap deux">
-    <div class="tete" style="margin-bottom:0">
-      <span class="sur">About</span>
-      <h2>Research sized for small businesses</h2>
-      <p>Comptoir Local brings proven research methods within reach of Quebec shops and small businesses, with a simple process and a fixed price set before we start.</p>
-    </div>
-    <div class="bio">
-      <!-- PHOTO : <img class="photo" src="guillaume.jpg" alt="Guillaume Bergerot"> -->
-      <div>
+<section class="bloc" id="apropos">
+  <div class="wrap">
+    <div class="deux">
+      <div class="tete">
+        <h2>Research sized for small businesses</h2>
+        <p>Comptoir Local brings proven research methods within reach of Quebec shops and small businesses, with a simple process and a fixed price set before we start.</p>
+      </div>
+      <div class="bio">
+        <!-- PHOTO : <img class="photo" src="../images/guillaume.jpg" alt="Guillaume Bergerot" width="320" height="320"> -->
         <strong>Guillaume Bergerot</strong>
-        <span class="note">Founder · M.Sc. HEC Montréal, marketing and consumer behaviour</span>
+        <span class="note">Founder, M.Sc. HEC Montréal, marketing and consumer behaviour</span>
         <p>I have worked in user and consumer research for more than 10 years: surveys, interviews and focus groups.</p>
         <p>I founded Comptoir Local to bring these methods to local small and medium-sized businesses, at a cost that works for them.</p>
         <p>I love neighbourhood businesses and I want them to stay healthy. I help you find out what your customers like, what bothers them and what would bring them back.</p>
-        <p>You know your business better than anyone. My job is to bring you what your customers don’t always tell you.</p>
       </div>
     </div>
+    <blockquote class="mot">
+      <p>You know your business better than anyone. My job is to bring you what your customers don’t always tell you.</p>
+    </blockquote>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="bloc contact sombre" id="contact">
   <div class="wrap">
-    <div class="tete">
-      <span class="sur">First step</span>
-      <h2>Tell us about your project</h2>
-      <p>Write to <strong>bonjour@comptoirlocal.ca</strong>. We reply within 2 business days.</p>
+    <div class="premier">
+      <div class="tete">
+        <h2>Tell us about your project</h2>
+        <p>Write to <strong>bonjour@comptoirlocal.ca</strong>. We reply within 2 business days.</p>
+        <a class="btn btn-ambre" href="mailto:bonjour@comptoirlocal.ca?subject=My%20project%20with%20Comptoir%20Local&amp;body=Hello%2C%0A%0A1.%20My%20business%20%28type%2C%20city%2C%20number%20of%20locations%29%3A%0A%0A2.%20The%20decision%20I%20want%20to%20make%3A%0A%0A3.%20When%20I%20need%20the%20answer%3A%0A%0A4.%20The%20data%20I%20already%20have%20%28point-of-sale%20system%2C%20customer%20list%2C%20past%20surveys%29%3A%0A%0A5.%20My%20approximate%20budget%20%28optional%29%3A%0A%0ANo%20need%20to%20name%20your%20customers%3B%20we%20don%27t%20need%20that%20at%20this%20stage.%0A">Write the email</a>
+      </div>
+      <div>
+        <p class="intro-q">Answer these five questions in a few words. The button opens an email with the questions already written in:</p>
+        <ol class="questions">
+          <li>Your business (type, city, number of locations)</li>
+          <li>The decision you want to make</li>
+          <li>When you need the answer</li>
+          <li>The data you already have (point-of-sale system, customer list, past surveys)</li>
+          <li>Your approximate budget (optional)</li>
+        </ol>
+      </div>
     </div>
-    <p class="intro-q">Answer these five questions in a few words. The link below opens an email with the questions already written in:</p>
-    <ol class="questions">
-      <li>Your business (type, city, number of locations)</li>
-      <li>The decision you want to make</li>
-      <li>When you need the answer</li>
-      <li>The data you already have (point-of-sale system, customer list, past surveys)</li>
-      <li>Your approximate budget (optional)</li>
-    </ol>
-    <a class="mail" href="mailto:bonjour@comptoirlocal.ca?subject=My%20project%20with%20Comptoir%20Local&amp;body=Hello%2C%0A%0A1.%20My%20business%20%28type%2C%20city%2C%20number%20of%20locations%29%3A%0A%0A2.%20The%20decision%20I%20want%20to%20make%3A%0A%0A3.%20When%20I%20need%20the%20answer%3A%0A%0A4.%20The%20data%20I%20already%20have%20%28point-of-sale%20system%2C%20customer%20list%2C%20past%20surveys%29%3A%0A%0A5.%20My%20approximate%20budget%20%28optional%29%3A%0A%0ANo%20need%20to%20name%20your%20customers%3B%20we%20don%27t%20need%20that%20at%20this%20stage.%0A">bonjour@comptoirlocal.ca</a>
-    <p class="note" style="margin-top:20px;color:#D6DCE6"><em>No need to name your customers; we don't need that at this stage. Your message is used only to answer your request and prepare a proposal. It is kept in our Microsoft 365 mailbox and deleted 12 months after our last exchange if no engagement is signed. To learn more, or to have it deleted sooner: <a href="privacy.html" style="color:#FFFFFF">privacy policy</a>.</em></p>
+    <p class="note mention">No need to name your customers; we don't need that at this stage. Your message is used only to answer your request and prepare a proposal. It is kept in our Microsoft 365 mailbox and deleted 12 months after our last exchange if no engagement is signed. To learn more, or to have it deleted sooner: <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="pied sombre">
   <div class="wrap">
     <span>© 2026 Comptoir Local · Customer research for local businesses</span>
     <a href="privacy.html">Privacy policy</a>
@@ -319,6 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 var sc=document.getElementById('scene');if(!sc)return;
 var figs=[].slice.call(sc.querySelectorAll('figure')),N=figs.length,c=0,t=null,
 leg=document.getElementById('legende'),pts=[].slice.call(document.querySelectorAll('#points .pt')),
+zoom=document.getElementById('zoom'),zi=zoom.querySelector('img'),
 calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function aller(k){c=(k+N)%N;figs.forEach(function(f,j){var p=(j-c+N)%N;if(p>N/2)p-=N;f.dataset.pos=p;f.classList.toggle('cache',Math.abs(p)>1);f.setAttribute('aria-hidden',p!==0)});
  leg.innerHTML='<span class="tag">'+figs[c].dataset.f+'</span><b>'+figs[c].dataset.t+'</b>';
@@ -326,7 +416,10 @@ function aller(k){c=(k+N)%N;figs.forEach(function(f,j){var p=(j-c+N)%N;if(p>N/2)
 function man(){sc.dataset.manuel=1;stop()}
 function stop(){clearInterval(t);t=null}
 function auto(){stop();if(!calme)t=setInterval(function(){aller(c+1)},5000)}
-sc.addEventListener('click',function(e){var f=e.target.closest('figure');if(f){aller(+f.dataset.k);man()}});
+function agrandir(){if(!zoom.showModal)return;var im=figs[c].querySelector('img');zi.src=im.currentSrc||im.src;zi.alt=im.alt;man();zoom.showModal()}
+sc.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;if(+f.dataset.k===c){agrandir()}else{aller(+f.dataset.k);man()}});
+document.getElementById('agrandir').onclick=agrandir;
+zoom.addEventListener('click',function(e){if(e.target===zoom||e.target.closest('button'))zoom.close()});
 document.querySelector('#points .prec').onclick=function(){aller(c-1);man()};
 document.querySelector('#points .suiv').onclick=function(){aller(c+1);man()};
 pts.forEach(function(b,j){b.onclick=function(){aller(j);man()}});
