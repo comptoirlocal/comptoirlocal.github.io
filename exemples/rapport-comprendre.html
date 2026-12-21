@@ -1,0 +1,4067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport · Comprendre ses clients</title>
+<meta name="claude:search" content="Rapport d'étude de clientèle d'un commerce, gabarit de Comptoir Local. On y lit le constat principal, trois recommandations, les groupes de clients selon leurs achats, les heures d'achalandage, les produits achetés ensemble, la fidélité des nouveaux clients, les secteurs où vivent les clients comparés au recensement et les profils issus d'un sondage. Page en bandes, en-tête bleu foncé, barres et tableaux.">
+<style>
+/* ===== Gabarit Comptoir Local · Rapport « Comprendre ses clients » v1 =====
+   Ne pas modifier à la main. assembler_rapport.R remplace TEXTE (texte.json, rédigé avec Claude)
+   et DATA (resultats.json, produit par calculs.R). */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121619);--panel:light-dark(#f3f5f6,#1b2125);--ink:light-dark(#14191c,#eef1f2);--mute:light-dark(#5b666c,#9aa6ad);
+ --line:light-dark(#dde2e5,#2c353a);--brand:light-dark(#0f3b4c,#0c2f3d);--on-brand:#ffffff;--accent:light-dark(#c4421f,#ff8a66);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--neu:light-dark(#c9ced2,#4a5358);
+ --q0:light-dark(#eef4fb,#18232c);--q1:light-dark(#cce3fd,#0e3d7e);--q2:light-dark(#84b9f3,#1757ac);--q3:light-dark(#338ced,#2370cd);--q4:light-dark(#1b64be,#519ced)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:600;max-width:22ch}
+h2{font-size:clamp(22px,3vw,28px);font-weight:600;margin-bottom:6px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{background:var(--brand);color:var(--on-brand);padding:28px 0 36px}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:.85;margin-bottom:28px}
+header .lede{font-size:18px;opacity:.92;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;margin-top:30px;background:rgba(255,255,255,.18)}
+.kpi{background:var(--brand);padding:16px 18px 4px 16px}.kpi:first-child{padding-left:0}
+.kpi b{display:block;font:600 clamp(32px,5vw,50px)/1 "Inter Tight",sans-serif}
+.kpi span{font-size:14px;opacity:.85;display:block;margin-top:6px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);font-size:15px;margin-bottom:22px}
+.txt{margin-bottom:20px}
+.recos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;counter-reset:r}
+.reco{background:var(--panel);padding:20px;border-radius:6px}
+.reco h3{margin-bottom:8px}.reco h3::before{counter-increment:r;content:counter(r) ". ";color:var(--accent)}
+.reco p{font-size:15px;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--panel);border-radius:6px;padding:20px}
+.card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3 small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.card .rule{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.card .desc{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{font-size:13px;color:var(--mute)}.stats b{display:block;font:600 22px "Inter Tight",sans-serif;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:2px 10px;background:var(--bg)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:15px}
+.bar .tracks{display:grid;gap:2px}
+.track{height:12px;position:relative}
+.fill{height:100%;border-radius:0 4px 4px 0;background:var(--s1)}
+.fill.b{background:var(--s2)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;font-size:14px;line-height:1.15}
+.bar .v span{display:block;font-weight:500;color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.heat{display:grid;gap:2px;font-size:12px}
+.heat div{padding:7px 2px;text-align:center;border-radius:2px;font-variant-numeric:tabular-nums}
+.heat .h{color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right}
+td.cell{text-align:center;font-weight:600}
+.flag{font-size:12px;color:var(--accent);font-weight:600;margin-left:6px;white-space:nowrap}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--mute);font-size:12px}
+.event{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:14px}
+.event div{background:var(--panel);padding:14px;border-radius:6px;font-size:13px;color:var(--mute)}
+.event b{display:block;font:600 20px "Inter Tight",sans-serif;color:var(--ink)}
+.quote{display:block;color:var(--mute);font-size:15px;margin-top:6px;font-style:italic}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;font-size:14px}
+.method b{display:block;font-family:"Inter Tight",sans-serif;font-size:15px;margin-bottom:4px}
+.method ul{margin:0;padding-left:18px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span>Comptoir Local · Recherche client pour les entreprises d'ici</span><span id="t-meta"></span></div>
+ <h1 id="t-titre"></h1>
+ <p class="lede" id="t-lede"></p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="wrap">
+ <section><h2>Ce qu'on vous recommande</h2><div class="recos" id="recos"></div></section>
+
+ <section><h2>Vos clients en six groupes</h2><p class="sub">Groupes formés selon la récence, la fréquence et le montant des achats (méthode RFM).</p>
+  <p class="txt" id="t-segments"></p>
+  <div class="legend"><span><i style="background:var(--neu)"></i>Part des clients</span><span><i style="background:var(--s1)"></i>Part des dépenses (12 derniers mois)</span></div>
+  <div class="bars" id="seg-bars"></div>
+  <p class="note" id="concentration"></p>
+  <div class="cards" id="seg-cards" style="margin-top:28px"></div>
+ </section>
+
+ <section><h2>Quand ils viennent et ce qu'ils achètent</h2><p class="txt" id="t-moments"></p>
+  <div class="tabs" id="heat-tabs" role="group" aria-label="Succursale"></div>
+  <p class="sub">Transactions par semaine selon le jour et l'heure.</p>
+  <div class="heat" id="heat"></div>
+  <div class="two" style="margin-top:36px">
+   <div><h3>Ce qui se vend le plus</h3><p class="sub">Part des ventes de chaque produit.</p><div class="bars" id="produits"></div></div>
+   <div><h3>Ce qui s'achète ensemble</h3><p class="sub" id="t-paires-sub">Combinaisons plus fréquentes que le hasard (indice : combien de fois plus que prévu).</p><table id="paires"></table><p class="txt" id="t-produits" style="margin-top:16px"></p></div>
+  </div>
+ </section>
+
+ <section><h2>Évolution et fidélité</h2><p class="txt" id="t-evolution"></p>
+  <div class="legend" id="mens-legend"></div>
+  <div class="chart" id="mensuel"></div>
+  <div id="evenements"></div>
+  <h3 style="margin-top:34px">Les nouveaux clients reviennent-ils ?</h3><p class="sub" id="coh-note"></p>
+  <p class="txt" id="t-cohortes"></p>
+  <div class="tabs" id="coh-tabs" role="group" aria-label="Succursale"></div>
+  <table id="cohortes"></table>
+ </section>
+
+ <section><h2>Où vivent vos clients</h2><p class="txt" id="t-geographie"></p>
+  <div class="two">
+   <div><h3>Secteurs (3 premiers caractères du code postal)</h3><p class="sub" id="geo-sub"></p><table id="geo"></table></div>
+   <div id="marche-bloc"><h3>Vos clients et la population du secteur</h3><p class="sub">Clients dont l'âge est connu, comparés aux résidents de 15 ans et plus (recensement 2021).</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Vos clients</span><span><i style="background:var(--s2)"></i>Population de la zone</span></div>
+    <div class="bars" id="ages"></div></div>
+  </div>
+  <div id="marche-zone" style="margin-top:30px"></div>
+  <p class="txt" id="t-marche" style="margin-top:16px"></p>
+ </section>
+
+ <section id="sec-profils" hidden><h2>Ce qu'ils recherchent : profils du sondage</h2><p class="sub" id="profils-sub"></p>
+  <p class="txt" id="t-profils"></p>
+  <div class="cards" id="profils"></div>
+  <p class="note" id="representativite"></p>
+ </section>
+
+ <section><h2>Méthode et limites</h2><div class="method" id="method"></div></section>
+</main>
+<footer><div class="wrap" id="footer"></div></footer>
+<div id="tip" role="status"></div>
+
+<script>
+/* ======== TEXTE : texte.json, rédigé avec le skill rapport-comprendre ======== */
+const TEXTE = /*TEXTE*/{
+ "titre": "Qui sont les clients de Café Boréal, et comment les garder",
+ "client": "Café Boréal (démo fictive)",
+ "date": "14 décembre 2026",
+ "lede": "Un client identifié sur sept, les Piliers du matin, fait près du tiers des dépenses. À surveiller : Rosemont recrute plus de nouveaux clients, mais en garde un peu moins.",
+ "recos": [
+  {
+   "titre": "Protéger les Piliers du matin",
+   "texte": "169 clients font 30 % des dépenses. Une carte de fidélité, demandée dans le sondage, et l'ouverture à 6 h 30 au Plateau."
+  },
+  {
+   "titre": "Accélérer le midi sans baisser les prix",
+   "texte": "Le tiers des transactions et le plus gros panier (13 $). File express et commande d'avance : sinon, ces clients iraient dans une chaîne."
+  },
+  {
+   "titre": "Retenir les nouveaux clients de Rosemont",
+   "texte": "Après six mois, 81 à 88 % y sont encore, contre 85 à 94 % au Plateau. Un rappel vers le deuxième mois : réservation de pain, offre du samedi."
+  }
+ ],
+ "segments_intro": "Clients identifiés à la caisse seulement : 1 135 clients, 65 % des transactions.",
+ "segments": {
+  "Piliers": {
+   "nom": "Les Piliers du matin",
+   "description": "Café et viennoiserie avant 11 h, presque tous les jours, surtout au Plateau."
+  },
+  "Réguliers": {
+   "nom": "Les habitués du midi",
+   "description": "Environ une visite par semaine, au dîner. Le groupe qui dépense le plus (38 %)."
+  },
+  "Occasionnels": {
+   "nom": "Les clients de fin de semaine",
+   "description": "Moins de deux visites par mois, mais un gros panier (15 $) : pain et viennoiseries."
+  },
+  "Nouveaux": {
+   "nom": "Les nouveaux venus",
+   "description": "98 clients arrivés depuis septembre, un peu plus à Rosemont."
+  },
+  "En perte de vitesse": {
+   "nom": "Ceux qui décrochent",
+   "description": "Pas revenus depuis trois mois ou plus, souvent des clients du midi."
+  },
+  "Perdus": {
+   "nom": "Les anciens clients",
+   "description": "Aucune visite depuis plus d'un an."
+  }
+ },
+ "moments": "Trois moments font l'essentiel : matin en semaine (33 % des transactions), midi (34 %, plus gros panier) et fin de semaine (27 %).",
+ "produits": "Les paires les plus fortes sont des formules toutes trouvées : soupe et sandwich le midi, pain au levain et baguette la fin de semaine.",
+ "evolution": "Ventes en hausse dans les deux succursales, portées par Rosemont depuis l'automne 2025. Creux l'été.",
+ "evenements": {
+  "Hausse de prix": "Les clients venus avant et après la hausse passent de 20,3 à 19,9 visites : pas de recul net. L'effet sur les clients non identifiés n'est pas mesurable."
+ },
+ "cohortes": "Presque tous les nouveaux clients reviennent dans les trois mois. À un an, Rosemont en garde 75 %, contre 77 à 80 % au Plateau : écart modeste, à confirmer.",
+ "geographie": "Clientèle très locale : chaque succursale recrute dans ses secteurs voisins. Un client sur dix n'a pas de code postal valide.",
+ "marche": "Au Plateau, 8 à 12 clients pour 1 000 ménages ; à Rosemont, 4 à 5 : la marge de croissance est là. On y travaille deux fois plus souvent à domicile qu'ailleurs au Québec (41 % contre 22 %).",
+ "profils_intro": "Quatre profils selon ce que les clients recherchent, reliés à leurs achats.",
+ "profils": {
+  "P1": {
+   "nom": "Les gens du quartier",
+   "description": "Viennent pour voir du monde et acheter local. Quatre sur cinq sont des Piliers.",
+   "citations": [
+    "On me connaît, on m'appelle par mon nom"
+   ]
+  },
+  "P2": {
+   "nom": "Les télétravailleurs",
+   "description": "Restent sur place pour travailler, surtout au Plateau. Veulent des prises et un Wi-Fi fiable.",
+   "citations": [
+    "On peut rester longtemps sans se sentir de trop"
+   ]
+  },
+  "P3": {
+   "nom": "Les pressés du midi",
+   "description": "Rapidité et prix avant tout. Sans Café Boréal, ils iraient dans une chaîne.",
+   "citations": [
+    "Une file express pour les cafés seulement"
+   ]
+  },
+  "P4": {
+   "nom": "Les amateurs de pain",
+   "description": "Viennent la fin de semaine pour la qualité, plus souvent à Rosemont.",
+   "citations": [
+    "Pouvoir réserver ses pains la veille"
+   ]
+  }
+ },
+ "representativite": "Les clients fidèles ont plus répondu : les profils décrivent surtout la clientèle active.",
+ "limites": [
+  "Démo fictive : aucun vrai client.",
+  "Les clients non identifiés à la caisse (35 % des transactions) ne sont pas dans les groupes."
+ ],
+ "pied": "Démo fictive."
+}/*FIN_TEXTE*/;
+/* ======== DATA : resultats.json, produit par calculs.R (agrégats seulement) ======== */
+const DATA = /*DATA*/{
+  "meta": {
+    "mandat": "Café Boréal (DÉMO FICTIVE)",
+    "periode": ["2024-12-01", "2026-11-30"],
+    "calcule_le": "2026-12-14 13:52",
+    "taille_min_groupe": 30,
+    "fenetre_actif_jours": 90,
+    "version": "comprendre-v1"
+  },
+  "journal_preparation": ["Préparation du 2026-12-14 13:49 · Café Boréal (DÉMO FICTIVE)", "Période : 2024-12-01 au 2026-11-30", "Lignes de vente reçues : 156799", "Retirées · lignes en double (export qui se chevauche) : 1302", "Retirées · hors période : 3024 lignes (1642 transactions)", "Retirées · transactions de test : 9", "Succursales : Rosemont ← Boréal - Rosemont ; Plateau ← Café Boréal Plateau ; Rosemont ← Café Boréal Rosemont", "Fiches clients reçues : 1208", "Retirées · fiches de test : 1", "Fusionnées · fiches en double (même courriel) : 25", "Codes postaux : 1073 valides, 109 absents ou invalides (RTA inconnue)", "Âge connu : 666 fiches ; inconnu (vide, factice ou année manquante) : 516", "Retirés · employés repérés par le rabais employé : 12 personnes, 1441 transactions", "Remboursements : 118 lignes, 636.75 $ déduits des montants (non comptés comme visites)", "Commandes de groupe (plus de 150 $ ou 20 articles et plus) : 14, traitées à part", "Clients présents dans les ventes mais absents de la fiche : 18 (gardés, RTA et âge inconnus)", "Fiches sans aucun achat dans la période (non analysées) : 65", "Clients identifiés retenus : 1135", "Sondage : 240 réponses retenues par le nettoyage (détail : sondage_nettoyage/journal_nettoyage.txt)", "Sondage · retirées (employés) : 3", "Sondage · retirées (même client a répondu deux fois, la première est gardée) : 4", "Sondage · reliées à un client : 217 ; non reliées (numéro absent ou inconnu) : 16", "Sondage · À FAIRE avant calculs : relire sondage_nettoyage/verbatims_a_verifier.csv et corriger les noms restants dans 1_preparation_LOCAL/sondage.csv (repérer la ligne par rep_id).", "Transactions retenues : 78724 (dont 51291 visites de clients identifiés) ; ventes nettes : 807625.30 $", "Colonnes jamais lues : tout ce qui n'est pas associé à un rôle dans parametres_mandat.R (noms, courriels, téléphones, adresses, notes, cartes).", "RAPPEL : rien de ce dossier ne va dans Claude. Étape suivante : lancer_calculs.bat."],
+  "vue_ensemble": {
+    "ventes_nettes": 807625.3,
+    "transactions": 78710,
+    "panier_moyen": 10.18,
+    "clients_identifies": 1135,
+    "part_transactions_identifiees": 65.1,
+    "part_ventes_identifiees": 68.1,
+    "commandes_groupe": {
+      "n": 14,
+      "ventes": 6086.85
+    },
+    "par_succursale": [
+      {
+        "succursale": "Plateau",
+        "ventes": 473904.05,
+        "transactions": 48292,
+        "panier_moyen": 9.81,
+        "part_identifiee": 65.2
+      },
+      {
+        "succursale": "Rosemont",
+        "ventes": 327634.4,
+        "transactions": 30418,
+        "panier_moyen": 10.77,
+        "part_identifiee": 65
+      }
+    ]
+  },
+  "mensuel": [
+    {
+      "mois": "2024-12",
+      "succursale": "Plateau",
+      "ventes": 16279.8,
+      "transactions": 1680,
+      "panier_moyen": 9.69,
+      "clients_actifs": 282,
+      "visites_par_client": 3.4
+    },
+    {
+      "mois": "2024-12",
+      "succursale": "Rosemont",
+      "ventes": 9859.1,
+      "transactions": 975,
+      "panier_moyen": 10.11,
+      "clients_actifs": 201,
+      "visites_par_client": 2.59
+    },
+    {
+      "mois": "2025-01",
+      "succursale": "Plateau",
+      "ventes": 16754.9,
+      "transactions": 1715,
+      "panier_moyen": 9.77,
+      "clients_actifs": 280,
+      "visites_par_client": 3.7
+    },
+    {
+      "mois": "2025-01",
+      "succursale": "Rosemont",
+      "ventes": 9818.7,
+      "transactions": 944,
+      "panier_moyen": 10.4,
+      "clients_actifs": 210,
+      "visites_par_client": 2.42
+    },
+    {
+      "mois": "2025-02",
+      "succursale": "Plateau",
+      "ventes": 15289.8,
+      "transactions": 1605,
+      "panier_moyen": 9.53,
+      "clients_actifs": 276,
+      "visites_par_client": 3.45
+    },
+    {
+      "mois": "2025-02",
+      "succursale": "Rosemont",
+      "ventes": 9763.65,
+      "transactions": 942,
+      "panier_moyen": 10.36,
+      "clients_actifs": 215,
+      "visites_par_client": 2.45
+    },
+    {
+      "mois": "2025-03",
+      "succursale": "Plateau",
+      "ventes": 17009.7,
+      "transactions": 1790,
+      "panier_moyen": 9.5,
+      "clients_actifs": 299,
+      "visites_par_client": 3.56
+    },
+    {
+      "mois": "2025-03",
+      "succursale": "Rosemont",
+      "ventes": 10913.75,
+      "transactions": 1026,
+      "panier_moyen": 10.64,
+      "clients_actifs": 224,
+      "visites_par_client": 2.55
+    },
+    {
+      "mois": "2025-04",
+      "succursale": "Plateau",
+      "ventes": 18296.05,
+      "transactions": 1895,
+      "panier_moyen": 9.65,
+      "clients_actifs": 319,
+      "visites_par_client": 3.8
+    },
+    {
+      "mois": "2025-04",
+      "succursale": "Rosemont",
+      "ventes": 10491.4,
+      "transactions": 1023,
+      "panier_moyen": 10.26,
+      "clients_actifs": 232,
+      "visites_par_client": 2.55
+    },
+    {
+      "mois": "2025-05",
+      "succursale": "Plateau",
+      "ventes": 18199,
+      "transactions": 1872,
+      "panier_moyen": 9.72,
+      "clients_actifs": 332,
+      "visites_par_client": 3.51
+    },
+    {
+      "mois": "2025-05",
+      "succursale": "Rosemont",
+      "ventes": 11160.75,
+      "transactions": 1056,
+      "panier_moyen": 10.57,
+      "clients_actifs": 240,
+      "visites_par_client": 2.55
+    },
+    {
+      "mois": "2025-06",
+      "succursale": "Plateau",
+      "ventes": 17848.7,
+      "transactions": 1889,
+      "panier_moyen": 9.45,
+      "clients_actifs": 327,
+      "visites_par_client": 3.64
+    },
+    {
+      "mois": "2025-06",
+      "succursale": "Rosemont",
+      "ventes": 11157.9,
+      "transactions": 1066,
+      "panier_moyen": 10.47,
+      "clients_actifs": 244,
+      "visites_par_client": 2.57
+    },
+    {
+      "mois": "2025-07",
+      "succursale": "Plateau",
+      "ventes": 15838.65,
+      "transactions": 1714,
+      "panier_moyen": 9.24,
+      "clients_actifs": 329,
+      "visites_par_client": 3.06
+    },
+    {
+      "mois": "2025-07",
+      "succursale": "Rosemont",
+      "ventes": 9854,
+      "transactions": 974,
+      "panier_moyen": 10.12,
+      "clients_actifs": 235,
+      "visites_par_client": 2.21
+    },
+    {
+      "mois": "2025-08",
+      "succursale": "Plateau",
+      "ventes": 16313.95,
+      "transactions": 1748,
+      "panier_moyen": 9.33,
+      "clients_actifs": 333,
+      "visites_par_client": 3.14
+    },
+    {
+      "mois": "2025-08",
+      "succursale": "Rosemont",
+      "ventes": 9998.2,
+      "transactions": 995,
+      "panier_moyen": 10.05,
+      "clients_actifs": 251,
+      "visites_par_client": 2.18
+    },
+    {
+      "mois": "2025-09",
+      "succursale": "Plateau",
+      "ventes": 19309.7,
+      "transactions": 2034,
+      "panier_moyen": 9.49,
+      "clients_actifs": 374,
+      "visites_par_client": 3.56
+    },
+    {
+      "mois": "2025-09",
+      "succursale": "Rosemont",
+      "ventes": 12004.75,
+      "transactions": 1143,
+      "panier_moyen": 10.5,
+      "clients_actifs": 283,
+      "visites_par_client": 2.53
+    },
+    {
+      "mois": "2025-10",
+      "succursale": "Plateau",
+      "ventes": 20663.55,
+      "transactions": 2155,
+      "panier_moyen": 9.59,
+      "clients_actifs": 387,
+      "visites_par_client": 3.75
+    },
+    {
+      "mois": "2025-10",
+      "succursale": "Rosemont",
+      "ventes": 13538.15,
+      "transactions": 1304,
+      "panier_moyen": 10.38,
+      "clients_actifs": 316,
+      "visites_par_client": 2.68
+    },
+    {
+      "mois": "2025-11",
+      "succursale": "Plateau",
+      "ventes": 19782.45,
+      "transactions": 2081,
+      "panier_moyen": 9.51,
+      "clients_actifs": 397,
+      "visites_par_client": 3.49
+    },
+    {
+      "mois": "2025-11",
+      "succursale": "Rosemont",
+      "ventes": 13703.15,
+      "transactions": 1307,
+      "panier_moyen": 10.48,
+      "clients_actifs": 340,
+      "visites_par_client": 2.56
+    },
+    {
+      "mois": "2025-12",
+      "succursale": "Plateau",
+      "ventes": 21440.2,
+      "transactions": 2271,
+      "panier_moyen": 9.44,
+      "clients_actifs": 409,
+      "visites_par_client": 3.79
+    },
+    {
+      "mois": "2025-12",
+      "succursale": "Rosemont",
+      "ventes": 14177.4,
+      "transactions": 1366,
+      "panier_moyen": 10.38,
+      "clients_actifs": 349,
+      "visites_par_client": 2.64
+    },
+    {
+      "mois": "2026-01",
+      "succursale": "Plateau",
+      "ventes": 21326.35,
+      "transactions": 2139,
+      "panier_moyen": 9.97,
+      "clients_actifs": 420,
+      "visites_par_client": 3.41
+    },
+    {
+      "mois": "2026-01",
+      "succursale": "Rosemont",
+      "ventes": 14929.75,
+      "transactions": 1373,
+      "panier_moyen": 10.87,
+      "clients_actifs": 345,
+      "visites_par_client": 2.68
+    },
+    {
+      "mois": "2026-02",
+      "succursale": "Plateau",
+      "ventes": 19808.4,
+      "transactions": 1893,
+      "panier_moyen": 10.46,
+      "clients_actifs": 408,
+      "visites_par_client": 3.05
+    },
+    {
+      "mois": "2026-02",
+      "succursale": "Rosemont",
+      "ventes": 14324.15,
+      "transactions": 1275,
+      "panier_moyen": 11.23,
+      "clients_actifs": 350,
+      "visites_par_client": 2.46
+    },
+    {
+      "mois": "2026-03",
+      "succursale": "Plateau",
+      "ventes": 22670.95,
+      "transactions": 2181,
+      "panier_moyen": 10.39,
+      "clients_actifs": 426,
+      "visites_par_client": 3.41
+    },
+    {
+      "mois": "2026-03",
+      "succursale": "Rosemont",
+      "ventes": 15776.2,
+      "transactions": 1442,
+      "panier_moyen": 10.94,
+      "clients_actifs": 376,
+      "visites_par_client": 2.62
+    },
+    {
+      "mois": "2026-04",
+      "succursale": "Plateau",
+      "ventes": 21479.9,
+      "transactions": 2172,
+      "panier_moyen": 9.89,
+      "clients_actifs": 438,
+      "visites_par_client": 3.4
+    },
+    {
+      "mois": "2026-04",
+      "succursale": "Rosemont",
+      "ventes": 16264.25,
+      "transactions": 1473,
+      "panier_moyen": 11.04,
+      "clients_actifs": 398,
+      "visites_par_client": 2.61
+    },
+    {
+      "mois": "2026-05",
+      "succursale": "Plateau",
+      "ventes": 23743.9,
+      "transactions": 2309,
+      "panier_moyen": 10.28,
+      "clients_actifs": 484,
+      "visites_par_client": 3.27
+    },
+    {
+      "mois": "2026-05",
+      "succursale": "Rosemont",
+      "ventes": 17970,
+      "transactions": 1563,
+      "panier_moyen": 11.5,
+      "clients_actifs": 422,
+      "visites_par_client": 2.65
+    },
+    {
+      "mois": "2026-06",
+      "succursale": "Plateau",
+      "ventes": 22135.25,
+      "transactions": 2211,
+      "panier_moyen": 10.01,
+      "clients_actifs": 428,
+      "visites_par_client": 3.57
+    },
+    {
+      "mois": "2026-06",
+      "succursale": "Rosemont",
+      "ventes": 17181.5,
+      "transactions": 1494,
+      "panier_moyen": 11.5,
+      "clients_actifs": 422,
+      "visites_par_client": 2.52
+    },
+    {
+      "mois": "2026-07",
+      "succursale": "Plateau",
+      "ventes": 19497.25,
+      "transactions": 1989,
+      "panier_moyen": 9.8,
+      "clients_actifs": 425,
+      "visites_par_client": 2.96
+    },
+    {
+      "mois": "2026-07",
+      "succursale": "Rosemont",
+      "ventes": 15276,
+      "transactions": 1420,
+      "panier_moyen": 10.76,
+      "clients_actifs": 387,
+      "visites_par_client": 2.49
+    },
+    {
+      "mois": "2026-08",
+      "succursale": "Plateau",
+      "ventes": 20348.7,
+      "transactions": 2055,
+      "panier_moyen": 9.9,
+      "clients_actifs": 428,
+      "visites_par_client": 3.11
+    },
+    {
+      "mois": "2026-08",
+      "succursale": "Rosemont",
+      "ventes": 15183.25,
+      "transactions": 1419,
+      "panier_moyen": 10.7,
+      "clients_actifs": 390,
+      "visites_par_client": 2.46
+    },
+    {
+      "mois": "2026-09",
+      "succursale": "Plateau",
+      "ventes": 22614.95,
+      "transactions": 2240,
+      "panier_moyen": 10.1,
+      "clients_actifs": 462,
+      "visites_par_client": 3.35
+    },
+    {
+      "mois": "2026-09",
+      "succursale": "Rosemont",
+      "ventes": 17856.05,
+      "transactions": 1583,
+      "panier_moyen": 11.28,
+      "clients_actifs": 432,
+      "visites_par_client": 2.66
+    },
+    {
+      "mois": "2026-10",
+      "succursale": "Plateau",
+      "ventes": 23814.6,
+      "transactions": 2350,
+      "panier_moyen": 10.13,
+      "clients_actifs": 503,
+      "visites_par_client": 3.3
+    },
+    {
+      "mois": "2026-10",
+      "succursale": "Rosemont",
+      "ventes": 18401.45,
+      "transactions": 1640,
+      "panier_moyen": 11.22,
+      "clients_actifs": 454,
+      "visites_par_client": 2.59
+    },
+    {
+      "mois": "2026-11",
+      "succursale": "Plateau",
+      "ventes": 23437.35,
+      "transactions": 2304,
+      "panier_moyen": 10.17,
+      "clients_actifs": 477,
+      "visites_par_client": 3.38
+    },
+    {
+      "mois": "2026-11",
+      "succursale": "Rosemont",
+      "ventes": 18030.9,
+      "transactions": 1615,
+      "panier_moyen": 11.16,
+      "clients_actifs": 457,
+      "visites_par_client": 2.56
+    }
+  ],
+  "horaires": [
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 6,
+      "transactions_par_semaine": 3.98
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 7,
+      "transactions_par_semaine": 8.58
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 8,
+      "transactions_par_semaine": 9.96
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 9,
+      "transactions_par_semaine": 5.19
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 10,
+      "transactions_par_semaine": 4.8
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 11,
+      "transactions_par_semaine": 10.87
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 12,
+      "transactions_par_semaine": 14.68
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 13,
+      "transactions_par_semaine": 5.42
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 14,
+      "transactions_par_semaine": 2.85
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 15,
+      "transactions_par_semaine": 1.85
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 16,
+      "transactions_par_semaine": 1.05
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 17,
+      "transactions_par_semaine": 0.44
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 1,
+      "heure": 18,
+      "transactions_par_semaine": 0.37
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 6,
+      "transactions_par_semaine": 3.58
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 7,
+      "transactions_par_semaine": 9.12
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 8,
+      "transactions_par_semaine": 9.77
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 9,
+      "transactions_par_semaine": 5.47
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 10,
+      "transactions_par_semaine": 4.9
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 11,
+      "transactions_par_semaine": 11.06
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 12,
+      "transactions_par_semaine": 15.05
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 13,
+      "transactions_par_semaine": 5.86
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 14,
+      "transactions_par_semaine": 2.83
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 15,
+      "transactions_par_semaine": 1.89
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 16,
+      "transactions_par_semaine": 0.67
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 17,
+      "transactions_par_semaine": 0.35
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 2,
+      "heure": 18,
+      "transactions_par_semaine": 0.37
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 6,
+      "transactions_par_semaine": 3.4
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 7,
+      "transactions_par_semaine": 8.69
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 8,
+      "transactions_par_semaine": 10.11
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 9,
+      "transactions_par_semaine": 5.12
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 10,
+      "transactions_par_semaine": 4.48
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 11,
+      "transactions_par_semaine": 10.65
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 12,
+      "transactions_par_semaine": 14.04
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 13,
+      "transactions_par_semaine": 5.34
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 14,
+      "transactions_par_semaine": 2.68
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 15,
+      "transactions_par_semaine": 1.59
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 16,
+      "transactions_par_semaine": 0.98
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 17,
+      "transactions_par_semaine": 0.47
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 3,
+      "heure": 18,
+      "transactions_par_semaine": 0.4
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 6,
+      "transactions_par_semaine": 3.7
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 7,
+      "transactions_par_semaine": 8.69
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 8,
+      "transactions_par_semaine": 9.94
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 9,
+      "transactions_par_semaine": 5.41
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 10,
+      "transactions_par_semaine": 4.87
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 11,
+      "transactions_par_semaine": 10.94
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 12,
+      "transactions_par_semaine": 14.58
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 13,
+      "transactions_par_semaine": 5.6
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 14,
+      "transactions_par_semaine": 3.01
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 15,
+      "transactions_par_semaine": 1.7
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 16,
+      "transactions_par_semaine": 0.91
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 17,
+      "transactions_par_semaine": 0.41
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 4,
+      "heure": 18,
+      "transactions_par_semaine": 0.33
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 6,
+      "transactions_par_semaine": 3.55
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 7,
+      "transactions_par_semaine": 8.9
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 8,
+      "transactions_par_semaine": 10.15
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 9,
+      "transactions_par_semaine": 5.33
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 10,
+      "transactions_par_semaine": 4.15
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 11,
+      "transactions_par_semaine": 11.09
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 12,
+      "transactions_par_semaine": 15.02
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 13,
+      "transactions_par_semaine": 5.34
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 14,
+      "transactions_par_semaine": 2.86
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 15,
+      "transactions_par_semaine": 1.52
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 16,
+      "transactions_par_semaine": 0.89
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 17,
+      "transactions_par_semaine": 0.43
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 5,
+      "heure": 18,
+      "transactions_par_semaine": 0.39
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 6,
+      "transactions_par_semaine": 3.74
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 7,
+      "transactions_par_semaine": 10.24
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 8,
+      "transactions_par_semaine": 12.38
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 9,
+      "transactions_par_semaine": 8.49
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 10,
+      "transactions_par_semaine": 6.31
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 11,
+      "transactions_par_semaine": 5.05
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 12,
+      "transactions_par_semaine": 3.43
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 13,
+      "transactions_par_semaine": 2.53
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 14,
+      "transactions_par_semaine": 1.93
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 15,
+      "transactions_par_semaine": 1.17
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 16,
+      "transactions_par_semaine": 0.95
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 17,
+      "transactions_par_semaine": 0.52
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 6,
+      "heure": 18,
+      "transactions_par_semaine": 0.52
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 6,
+      "transactions_par_semaine": 4.06
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 7,
+      "transactions_par_semaine": 9.65
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 8,
+      "transactions_par_semaine": 11.87
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 9,
+      "transactions_par_semaine": 8.48
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 10,
+      "transactions_par_semaine": 6.43
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 11,
+      "transactions_par_semaine": 5.01
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 12,
+      "transactions_par_semaine": 3.55
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 13,
+      "transactions_par_semaine": 2.47
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 14,
+      "transactions_par_semaine": 2.21
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 15,
+      "transactions_par_semaine": 1.47
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 16,
+      "transactions_par_semaine": 0.91
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 17,
+      "transactions_par_semaine": 0.53
+    },
+    {
+      "succursale": "Plateau",
+      "jour": 7,
+      "heure": 18,
+      "transactions_par_semaine": 0.54
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 6,
+      "transactions_par_semaine": 1.75
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 7,
+      "transactions_par_semaine": 5.21
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 8,
+      "transactions_par_semaine": 5.82
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 9,
+      "transactions_par_semaine": 3.12
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 10,
+      "transactions_par_semaine": 2
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 11,
+      "transactions_par_semaine": 7.25
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 12,
+      "transactions_par_semaine": 9.08
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 13,
+      "transactions_par_semaine": 3.08
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 14,
+      "transactions_par_semaine": 1.14
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 15,
+      "transactions_par_semaine": 0.8
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 16,
+      "transactions_par_semaine": 0.41
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 17,
+      "transactions_par_semaine": 0.27
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 1,
+      "heure": 18,
+      "transactions_par_semaine": 0.2
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 6,
+      "transactions_par_semaine": 2
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 7,
+      "transactions_par_semaine": 5.16
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 8,
+      "transactions_par_semaine": 5.36
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 9,
+      "transactions_par_semaine": 2.95
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 10,
+      "transactions_par_semaine": 1.97
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 11,
+      "transactions_par_semaine": 6.83
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 12,
+      "transactions_par_semaine": 9.85
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 13,
+      "transactions_par_semaine": 3.13
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 14,
+      "transactions_par_semaine": 1.56
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 15,
+      "transactions_par_semaine": 0.72
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 16,
+      "transactions_par_semaine": 0.4
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 17,
+      "transactions_par_semaine": 0.18
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 2,
+      "heure": 18,
+      "transactions_par_semaine": 0.22
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 6,
+      "transactions_par_semaine": 2.05
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 7,
+      "transactions_par_semaine": 5.05
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 8,
+      "transactions_par_semaine": 5.52
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 9,
+      "transactions_par_semaine": 2.72
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 10,
+      "transactions_par_semaine": 2.21
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 11,
+      "transactions_par_semaine": 7.43
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 12,
+      "transactions_par_semaine": 9.3
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 13,
+      "transactions_par_semaine": 2.94
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 14,
+      "transactions_par_semaine": 1.34
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 15,
+      "transactions_par_semaine": 0.87
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 16,
+      "transactions_par_semaine": 0.48
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 17,
+      "transactions_par_semaine": 0.16
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 3,
+      "heure": 18,
+      "transactions_par_semaine": 0.12
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 6,
+      "transactions_par_semaine": 1.65
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 7,
+      "transactions_par_semaine": 4.96
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 8,
+      "transactions_par_semaine": 5.53
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 9,
+      "transactions_par_semaine": 3.06
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 10,
+      "transactions_par_semaine": 2.19
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 11,
+      "transactions_par_semaine": 6.58
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 12,
+      "transactions_par_semaine": 9.45
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 13,
+      "transactions_par_semaine": 3.43
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 14,
+      "transactions_par_semaine": 1.3
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 15,
+      "transactions_par_semaine": 0.81
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 16,
+      "transactions_par_semaine": 0.35
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 17,
+      "transactions_par_semaine": 0.24
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 4,
+      "heure": 18,
+      "transactions_par_semaine": 0.23
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 6,
+      "transactions_par_semaine": 2.03
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 7,
+      "transactions_par_semaine": 5.03
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 8,
+      "transactions_par_semaine": 5.48
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 9,
+      "transactions_par_semaine": 3.03
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 10,
+      "transactions_par_semaine": 2.24
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 11,
+      "transactions_par_semaine": 6.78
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 12,
+      "transactions_par_semaine": 9.39
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 13,
+      "transactions_par_semaine": 2.96
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 14,
+      "transactions_par_semaine": 1.28
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 15,
+      "transactions_par_semaine": 0.73
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 16,
+      "transactions_par_semaine": 0.57
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 17,
+      "transactions_par_semaine": 0.24
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 5,
+      "heure": 18,
+      "transactions_par_semaine": 0.17
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 6,
+      "transactions_par_semaine": 2.68
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 7,
+      "transactions_par_semaine": 6.37
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 8,
+      "transactions_par_semaine": 8.75
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 9,
+      "transactions_par_semaine": 8.12
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 10,
+      "transactions_par_semaine": 7.23
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 11,
+      "transactions_par_semaine": 5.09
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 12,
+      "transactions_par_semaine": 2.82
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 13,
+      "transactions_par_semaine": 1.4
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 14,
+      "transactions_par_semaine": 1.27
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 15,
+      "transactions_par_semaine": 0.81
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 16,
+      "transactions_par_semaine": 0.72
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 17,
+      "transactions_par_semaine": 0.26
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 6,
+      "heure": 18,
+      "transactions_par_semaine": 0.23
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 6,
+      "transactions_par_semaine": 2.5
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 7,
+      "transactions_par_semaine": 6.65
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 8,
+      "transactions_par_semaine": 8.96
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 9,
+      "transactions_par_semaine": 7.79
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 10,
+      "transactions_par_semaine": 7.1
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 11,
+      "transactions_par_semaine": 5.02
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 12,
+      "transactions_par_semaine": 2.84
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 13,
+      "transactions_par_semaine": 1.7
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 14,
+      "transactions_par_semaine": 1.14
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 15,
+      "transactions_par_semaine": 0.64
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 16,
+      "transactions_par_semaine": 0.53
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 17,
+      "transactions_par_semaine": 0.36
+    },
+    {
+      "succursale": "Rosemont",
+      "jour": 7,
+      "heure": 18,
+      "transactions_par_semaine": 0.32
+    }
+  ],
+  "moments": [
+    {
+      "moment": "Après-midi en semaine",
+      "transactions": 4805,
+      "part_transactions": 6.1,
+      "panier_moyen": 8.01
+    },
+    {
+      "moment": "Fin de semaine",
+      "transactions": 21451,
+      "part_transactions": 27.3,
+      "panier_moyen": 10.54
+    },
+    {
+      "moment": "Matin en semaine",
+      "transactions": 26066,
+      "part_transactions": 33.1,
+      "panier_moyen": 7.37
+    },
+    {
+      "moment": "Midi en semaine",
+      "transactions": 26388,
+      "part_transactions": 33.5,
+      "panier_moyen": 13.07
+    }
+  ],
+  "categories": [
+    {
+      "categorie": "Repas",
+      "part_ventes": 34.8,
+      "ventes": 278888
+    },
+    {
+      "categorie": "Café",
+      "part_ventes": 25.4,
+      "ventes": 203669.05
+    },
+    {
+      "categorie": "Viennoiseries",
+      "part_ventes": 18.2,
+      "ventes": 145779.25
+    },
+    {
+      "categorie": "Boulangerie",
+      "part_ventes": 9.8,
+      "ventes": 78480.25
+    },
+    {
+      "categorie": "Boissons froides",
+      "part_ventes": 7.1,
+      "ventes": 56934.75
+    },
+    {
+      "categorie": "Pâtisserie",
+      "part_ventes": 4.8,
+      "ventes": 38423.9
+    }
+  ],
+  "produits": [
+    {
+      "produit": "Sandwich du jour",
+      "categorie": "Repas",
+      "quantite": 16297,
+      "part_transactions": 20.7,
+      "ventes": 195011.5,
+      "part_ventes": 24.3
+    },
+    {
+      "produit": "Latté",
+      "categorie": "Café",
+      "quantite": 17509,
+      "part_transactions": 22.2,
+      "ventes": 87537.25,
+      "part_ventes": 10.9
+    },
+    {
+      "produit": "Croissant",
+      "categorie": "Viennoiseries",
+      "quantite": 24260,
+      "part_transactions": 27.7,
+      "ventes": 81953.5,
+      "part_ventes": 10.2
+    },
+    {
+      "produit": "Café filtre",
+      "categorie": "Café",
+      "quantite": 22665,
+      "part_transactions": 28.8,
+      "ventes": 64620.15,
+      "part_ventes": 8.1
+    },
+    {
+      "produit": "Salade-repas",
+      "categorie": "Repas",
+      "quantite": 4262,
+      "part_transactions": 5.4,
+      "ventes": 55270,
+      "part_ventes": 6.9
+    },
+    {
+      "produit": "Pain au levain",
+      "categorie": "Boulangerie",
+      "quantite": 5965,
+      "part_transactions": 7.6,
+      "ventes": 46275,
+      "part_ventes": 5.8
+    },
+    {
+      "produit": "Chocolatine",
+      "categorie": "Viennoiseries",
+      "quantite": 12162,
+      "part_transactions": 15.5,
+      "ventes": 44095,
+      "part_ventes": 5.5
+    },
+    {
+      "produit": "Jus pressé",
+      "categorie": "Boissons froides",
+      "quantite": 9904,
+      "part_transactions": 12.4,
+      "ventes": 43244.25,
+      "part_ventes": 5.4
+    },
+    {
+      "produit": "Cappuccino",
+      "categorie": "Café",
+      "quantite": 9083,
+      "part_transactions": 11.5,
+      "ventes": 43032.15,
+      "part_ventes": 5.4
+    },
+    {
+      "produit": "Soupe",
+      "categorie": "Repas",
+      "quantite": 4250,
+      "part_transactions": 5.4,
+      "ventes": 28606.5,
+      "part_ventes": 3.6
+    },
+    {
+      "produit": "Tarte aux fruits",
+      "categorie": "Pâtisserie",
+      "quantite": 4597,
+      "part_transactions": 5.8,
+      "ventes": 25278.75,
+      "part_ventes": 3.2
+    },
+    {
+      "produit": "Muffin",
+      "categorie": "Viennoiseries",
+      "quantite": 5448,
+      "part_transactions": 6.9,
+      "ventes": 19730.75,
+      "part_ventes": 2.5
+    },
+    {
+      "produit": "Pain aux graines",
+      "categorie": "Boulangerie",
+      "quantite": 1997,
+      "part_transactions": 2.5,
+      "ventes": 16985.75,
+      "part_ventes": 2.1
+    },
+    {
+      "produit": "Baguette",
+      "categorie": "Boulangerie",
+      "quantite": 3924,
+      "part_transactions": 4.9,
+      "ventes": 15219.5,
+      "part_ventes": 1.9
+    },
+    {
+      "produit": "Kombucha",
+      "categorie": "Boissons froides",
+      "quantite": 2688,
+      "part_transactions": 3.4,
+      "ventes": 13690.5,
+      "part_ventes": 1.7
+    },
+    {
+      "produit": "Galette",
+      "categorie": "Pâtisserie",
+      "quantite": 4613,
+      "part_transactions": 5.8,
+      "ventes": 13145.15,
+      "part_ventes": 1.6
+    },
+    {
+      "produit": "Thé",
+      "categorie": "Café",
+      "quantite": 2718,
+      "part_transactions": 3.5,
+      "ventes": 8479.5,
+      "part_ventes": 1.1
+    }
+  ],
+  "paniers_multi_produits": 75.8,
+  "paires": [
+    {
+      "produit_a": "Galette",
+      "produit_b": "Thé",
+      "transactions": 2718,
+      "part_transactions": 3.5,
+      "lift": 17.34
+    },
+    {
+      "produit_a": "Kombucha",
+      "produit_b": "Muffin",
+      "transactions": 2688,
+      "part_transactions": 3.4,
+      "lift": 14.45
+    },
+    {
+      "produit_a": "Baguette",
+      "produit_b": "Pain au levain",
+      "transactions": 2117,
+      "part_transactions": 2.7,
+      "lift": 7.21
+    },
+    {
+      "produit_a": "Pain au levain",
+      "produit_b": "Tarte aux fruits",
+      "transactions": 1962,
+      "part_transactions": 2.5,
+      "lift": 5.63
+    },
+    {
+      "produit_a": "Cappuccino",
+      "produit_b": "Tarte aux fruits",
+      "transactions": 2635,
+      "part_transactions": 3.3,
+      "lift": 4.97
+    },
+    {
+      "produit_a": "Sandwich du jour",
+      "produit_b": "Soupe",
+      "transactions": 4250,
+      "part_transactions": 5.4,
+      "lift": 4.83
+    },
+    {
+      "produit_a": "Cappuccino",
+      "produit_b": "Chocolatine",
+      "transactions": 6448,
+      "part_transactions": 8.2,
+      "lift": 4.59
+    },
+    {
+      "produit_a": "Croissant",
+      "produit_b": "Pain aux graines",
+      "transactions": 1997,
+      "part_transactions": 2.5,
+      "lift": 3.61
+    },
+    {
+      "produit_a": "Café filtre",
+      "produit_b": "Pain aux graines",
+      "transactions": 1997,
+      "part_transactions": 2.5,
+      "lift": 3.47
+    },
+    {
+      "produit_a": "Chocolatine",
+      "produit_b": "Jus pressé",
+      "transactions": 3982,
+      "part_transactions": 5.1,
+      "lift": 2.64
+    },
+    {
+      "produit_a": "Latté",
+      "produit_b": "Muffin",
+      "transactions": 2760,
+      "part_transactions": 3.5,
+      "lift": 2.28
+    },
+    {
+      "produit_a": "Jus pressé",
+      "produit_b": "Sandwich du jour",
+      "transactions": 4428,
+      "part_transactions": 5.6,
+      "lift": 2.19
+    },
+    {
+      "produit_a": "Chocolatine",
+      "produit_b": "Pain au levain",
+      "transactions": 1983,
+      "part_transactions": 2.5,
+      "lift": 2.15
+    },
+    {
+      "produit_a": "Café filtre",
+      "produit_b": "Croissant",
+      "transactions": 12294,
+      "part_transactions": 15.6,
+      "lift": 1.96
+    },
+    {
+      "produit_a": "Croissant",
+      "produit_b": "Latté",
+      "transactions": 8588,
+      "part_transactions": 10.9,
+      "lift": 1.77
+    }
+  ],
+  "rfm": {
+    "regles": {
+      "date_reference": "2026-11-30",
+      "actif": "dernière visite il y a 90 jours ou moins",
+      "Piliers": "actifs, au moins 50 visites dans les 12 derniers mois (20 % les plus fréquents)",
+      "Réguliers": "actifs, de 27 à 49 visites en 12 mois",
+      "Occasionnels": "actifs, moins de 27 visites en 12 mois",
+      "Nouveaux": "première visite dans les 90 derniers jours",
+      "En perte de vitesse": "dernière visite il y a 91 à 365 jours",
+      "Perdus": "aucune visite depuis plus d'un an"
+    },
+    "segments": [
+      {
+        "segment": "Piliers",
+        "fusion": false,
+        "origine": "Piliers",
+        "n": 169,
+        "part_clients": 14.9,
+        "part_depense_12m": 30.5,
+        "visites_12m_moy": 79.5,
+        "depense_12m_moy": 586.22,
+        "panier_moyen": 7.2,
+        "recence_mediane_jours": 3,
+        "anciennete_mediane_jours": 640,
+        "succursale": {
+          "Plateau": 68,
+          "Rosemont": 32
+        },
+        "moments": {
+          "Après-midi en semaine": 2.2,
+          "Fin de semaine": 24.7,
+          "Matin en semaine": 66.7,
+          "Midi en semaine": 6.4
+        },
+        "categories": {
+          "Boissons froides": 4.1,
+          "Boulangerie": 2,
+          "Café": 53.4,
+          "Pâtisserie": 4.7,
+          "Viennoiseries": 35.8
+        },
+        "age_connu": 92
+      },
+      {
+        "segment": "Réguliers",
+        "fusion": false,
+        "origine": "Réguliers",
+        "n": 261,
+        "part_clients": 23,
+        "part_depense_12m": 38.2,
+        "visites_12m_moy": 35.94,
+        "depense_12m_moy": 476.08,
+        "panier_moyen": 13.04,
+        "recence_mediane_jours": 6,
+        "anciennete_mediane_jours": 654,
+        "succursale": {
+          "Plateau": 63.6,
+          "Rosemont": 36.4
+        },
+        "moments": {
+          "Après-midi en semaine": 6.1,
+          "Fin de semaine": 5.7,
+          "Matin en semaine": 17.2,
+          "Midi en semaine": 71.1
+        },
+        "categories": {
+          "Boissons froides": 8.8,
+          "Boulangerie": 4.5,
+          "Café": 14.7,
+          "Pâtisserie": 5.7,
+          "Repas": 59.4,
+          "Viennoiseries": 7
+        },
+        "age_connu": 151
+      },
+      {
+        "segment": "Occasionnels",
+        "fusion": false,
+        "origine": "Occasionnels",
+        "n": 311,
+        "part_clients": 27.4,
+        "part_depense_12m": 22.4,
+        "visites_12m_moy": 15.08,
+        "depense_12m_moy": 234.36,
+        "panier_moyen": 15.24,
+        "recence_mediane_jours": 15,
+        "anciennete_mediane_jours": 331,
+        "succursale": {
+          "Plateau": 42.8,
+          "Rosemont": 57.2
+        },
+        "moments": {
+          "Après-midi en semaine": 2.5,
+          "Fin de semaine": 63.8,
+          "Matin en semaine": 4.5,
+          "Midi en semaine": 29.1
+        },
+        "categories": {
+          "Boissons froides": 4,
+          "Boulangerie": 36.6,
+          "Café": 11.7,
+          "Pâtisserie": 6.5,
+          "Repas": 24.6,
+          "Viennoiseries": 16.5
+        },
+        "age_connu": 179
+      },
+      {
+        "segment": "Nouveaux",
+        "fusion": false,
+        "origine": "Nouveaux",
+        "n": 98,
+        "part_clients": 8.6,
+        "part_depense_12m": 1.9,
+        "visites_12m_moy": 5.37,
+        "depense_12m_moy": 63.22,
+        "panier_moyen": 11.78,
+        "recence_mediane_jours": 9.5,
+        "anciennete_mediane_jours": 51.5,
+        "succursale": {
+          "Plateau": 45.9,
+          "Rosemont": 54.1
+        },
+        "moments": {
+          "Après-midi en semaine": 3,
+          "Fin de semaine": 22.8,
+          "Matin en semaine": 30.6,
+          "Midi en semaine": 43.5
+        },
+        "categories": {
+          "Boissons froides": 7,
+          "Boulangerie": 11.5,
+          "Café": 21.5,
+          "Pâtisserie": 5.6,
+          "Repas": 39.4,
+          "Viennoiseries": 15
+        },
+        "age_connu": 55
+      },
+      {
+        "segment": "En perte de vitesse",
+        "fusion": false,
+        "origine": "En perte de vitesse",
+        "n": 191,
+        "part_clients": 16.8,
+        "part_depense_12m": 7,
+        "visites_12m_moy": 10.4,
+        "depense_12m_moy": 119.26,
+        "panier_moyen": 11.24,
+        "recence_mediane_jours": 186,
+        "anciennete_mediane_jours": 520,
+        "succursale": {
+          "Plateau": 52.9,
+          "Rosemont": 47.1
+        },
+        "moments": {
+          "Après-midi en semaine": 6.8,
+          "Fin de semaine": 25,
+          "Matin en semaine": 27.4,
+          "Midi en semaine": 40.9
+        },
+        "categories": {
+          "Boissons froides": 7.5,
+          "Boulangerie": 13.3,
+          "Café": 20.6,
+          "Pâtisserie": 5.9,
+          "Repas": 37.1,
+          "Viennoiseries": 15.6
+        },
+        "age_connu": 100
+      },
+      {
+        "segment": "Perdus",
+        "fusion": false,
+        "origine": "Perdus",
+        "n": 105,
+        "part_clients": 9.3,
+        "part_depense_12m": 0,
+        "visites_12m_moy": 0,
+        "depense_12m_moy": 0,
+        "panier_moyen": 11.99,
+        "recence_mediane_jours": 546,
+        "anciennete_mediane_jours": 712,
+        "succursale": {
+          "Plateau": 55.2,
+          "Rosemont": 44.8
+        },
+        "moments": {
+          "Après-midi en semaine": 5.4,
+          "Fin de semaine": 30.8,
+          "Matin en semaine": 21.6,
+          "Midi en semaine": 42.2
+        },
+        "categories": {
+          "Boissons froides": 6.5,
+          "Boulangerie": 19.1,
+          "Café": 17.7,
+          "Pâtisserie": 6.4,
+          "Repas": 36,
+          "Viennoiseries": 14.2
+        },
+        "age_connu": 55
+      }
+    ],
+    "concentration": {
+      "part_depense_12m_top10": 24,
+      "part_depense_12m_top20": 43.6
+    }
+  },
+  "cohortes": {
+    "note": "Part des nouveaux clients encore vus au moins une fois 3, 6 et 12 mois après leur première visite (seulement ceux qui ont eu au moins 90 jours de plus pour revenir). Clients déjà vus dans les 90 premiers jours exclus (clients possibles d'avant la période). Valeur vide : recul insuffisant ou moins de 30 clients.",
+    "ensemble": [
+      {
+        "succursale": "Tous",
+        "cohorte": "2025-T1",
+        "fusion": false,
+        "n": 34,
+        "toujours_la_3m": 97.1,
+        "toujours_la_6m": 94.1,
+        "toujours_la_12m": 85.3
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2025-T2",
+        "fusion": false,
+        "n": 71,
+        "toujours_la_3m": 95.8,
+        "toujours_la_6m": 90.1,
+        "toujours_la_12m": 74.6
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2025-T3",
+        "fusion": false,
+        "n": 92,
+        "toujours_la_3m": 90.2,
+        "toujours_la_6m": 85.9,
+        "toujours_la_12m": 70.7
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2025-T4",
+        "fusion": false,
+        "n": 114,
+        "toujours_la_3m": 90.4,
+        "toujours_la_6m": 86,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2026-T1",
+        "fusion": false,
+        "n": 114,
+        "toujours_la_3m": 91.2,
+        "toujours_la_6m": 84.1,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2026-T2",
+        "fusion": false,
+        "n": 105,
+        "toujours_la_3m": 86.7,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2026-T3",
+        "fusion": false,
+        "n": 100,
+        "toujours_la_3m": null,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Tous",
+        "cohorte": "2026-T4",
+        "fusion": false,
+        "n": 60,
+        "toujours_la_3m": null,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      }
+    ],
+    "par_succursale": [
+      {
+        "succursale": "Plateau",
+        "cohorte": "2025-T1 à 2025-T2",
+        "fusion": true,
+        "n": 65,
+        "toujours_la_3m": 98.5,
+        "toujours_la_6m": 93.8,
+        "toujours_la_12m": 80
+      },
+      {
+        "succursale": "Plateau",
+        "cohorte": "2025-T3",
+        "fusion": false,
+        "n": 55,
+        "toujours_la_3m": 90.9,
+        "toujours_la_6m": 89.1,
+        "toujours_la_12m": 77.1
+      },
+      {
+        "succursale": "Plateau",
+        "cohorte": "2025-T4",
+        "fusion": false,
+        "n": 41,
+        "toujours_la_3m": 90.2,
+        "toujours_la_6m": 85.4,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Plateau",
+        "cohorte": "2026-T1",
+        "fusion": false,
+        "n": 50,
+        "toujours_la_3m": 90,
+        "toujours_la_6m": 85.3,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Plateau",
+        "cohorte": "2026-T2",
+        "fusion": false,
+        "n": 47,
+        "toujours_la_3m": 90.9,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Plateau",
+        "cohorte": "2026-T3 à 2026-T4",
+        "fusion": true,
+        "n": 70,
+        "toujours_la_3m": null,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2025-T1 à 2025-T2",
+        "fusion": true,
+        "n": 40,
+        "toujours_la_3m": 92.5,
+        "toujours_la_6m": 87.5,
+        "toujours_la_12m": 75
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2025-T3",
+        "fusion": false,
+        "n": 37,
+        "toujours_la_3m": 89.2,
+        "toujours_la_6m": 81.1,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2025-T4",
+        "fusion": false,
+        "n": 73,
+        "toujours_la_3m": 90.4,
+        "toujours_la_6m": 86.3,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2026-T1",
+        "fusion": false,
+        "n": 64,
+        "toujours_la_3m": 92.2,
+        "toujours_la_6m": 83.3,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2026-T2",
+        "fusion": false,
+        "n": 58,
+        "toujours_la_3m": 83.3,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2026-T3",
+        "fusion": false,
+        "n": 58,
+        "toujours_la_3m": null,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      },
+      {
+        "succursale": "Rosemont",
+        "cohorte": "2026-T4",
+        "fusion": false,
+        "n": 32,
+        "toujours_la_3m": null,
+        "toujours_la_6m": null,
+        "toujours_la_12m": null
+      }
+    ]
+  },
+  "evenements": [
+    {
+      "evenement": "Hausse de prix",
+      "date": "2026-01-12",
+      "comparaison": "mêmes mois un an plus tôt",
+      "avant": {
+        "du": "2025-01-12",
+        "au": "2025-07-13",
+        "ventes_par_mois": 27948.98,
+        "transactions_par_mois": 2826,
+        "panier_moyen": 9.89,
+        "clients_actifs": 554,
+        "visites_par_client_par_mois": 3.05
+      },
+      "apres": {
+        "du": "2026-01-12",
+        "au": "2026-07-13",
+        "ventes_par_mois": 38005.35,
+        "transactions_par_mois": 3595,
+        "panier_moyen": 10.57,
+        "clients_actifs": 855,
+        "visites_par_client_par_mois": 2.86
+      },
+      "memes_clients": {
+        "n": 448,
+        "visites_avant": 20.27,
+        "visites_apres": 19.85,
+        "panier_avant": 10.3,
+        "panier_apres": 10.71,
+        "clients_avant_revenus": 80.9
+      },
+      "prudence": "Comparaison descriptive : d'autres facteurs (saison, météo, concurrence, travaux) peuvent jouer."
+    }
+  ],
+  "geographie": {
+    "clients_rta_connue": 1012,
+    "clients_rta_inconnue": 123,
+    "secteurs": [
+      {
+        "rta": "H2X",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 88,
+        "part_clients": 7.8,
+        "part_depense_12m": 9.5,
+        "succursale": {
+          "Plateau": 90.9,
+          "Rosemont": 9.1
+        },
+        "segments": {
+          "En perte de vitesse": 13.6,
+          "Nouveaux": 6.8,
+          "Occasionnels": 22.7,
+          "Perdus": 8,
+          "Piliers": 21.6,
+          "Réguliers": 27.3
+        }
+      },
+      {
+        "rta": "H2L",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 75,
+        "part_clients": 6.6,
+        "part_depense_12m": 8,
+        "succursale": {
+          "Plateau": 100
+        },
+        "segments": {
+          "En perte de vitesse": 9.3,
+          "Occasionnels": 24,
+          "Perdus": 13.3,
+          "Piliers": 26.7,
+          "Réguliers": 26.7
+        }
+      },
+      {
+        "rta": "H1T",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 72,
+        "part_clients": 6.3,
+        "part_depense_12m": 6,
+        "succursale": {
+          "Rosemont": 100
+        },
+        "segments": {
+          "En perte de vitesse": 9.7,
+          "Nouveaux": 8.3,
+          "Occasionnels": 47.2,
+          "Perdus": 6.9,
+          "Piliers": 9.7,
+          "Réguliers": 18.1
+        }
+      },
+      {
+        "rta": "H1X",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 72,
+        "part_clients": 6.3,
+        "part_depense_12m": 6.7,
+        "succursale": {
+          "Plateau": 1.4,
+          "Rosemont": 98.6
+        },
+        "segments": {
+          "En perte de vitesse": 22.2,
+          "Nouveaux": 4.2,
+          "Occasionnels": 36.1,
+          "Perdus": 8.3,
+          "Piliers": 16.7,
+          "Réguliers": 12.5
+        }
+      },
+      {
+        "rta": "H2W",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 72,
+        "part_clients": 6.3,
+        "part_depense_12m": 7.1,
+        "succursale": {
+          "Plateau": 100
+        },
+        "segments": {
+          "En perte de vitesse": 18.1,
+          "Nouveaux": 6.9,
+          "Occasionnels": 15.3,
+          "Perdus": 5.6,
+          "Piliers": 29.2,
+          "Réguliers": 25
+        }
+      },
+      {
+        "rta": "H2S",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 71,
+        "part_clients": 6.3,
+        "part_depense_12m": 5.5,
+        "succursale": {
+          "Plateau": 1.4,
+          "Rosemont": 98.6
+        },
+        "segments": {
+          "En perte de vitesse": 25.4,
+          "Nouveaux": 9.9,
+          "Occasionnels": 31,
+          "Perdus": 8.5,
+          "Piliers": 12.7,
+          "Réguliers": 12.7
+        }
+      },
+      {
+        "rta": "H2T",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 71,
+        "part_clients": 6.3,
+        "part_depense_12m": 5.7,
+        "succursale": {
+          "Plateau": 94.4,
+          "Rosemont": 5.6
+        },
+        "segments": {
+          "En perte de vitesse": 21.1,
+          "Nouveaux": 7,
+          "Occasionnels": 23.9,
+          "Perdus": 11.3,
+          "Piliers": 19.7,
+          "Réguliers": 16.9
+        }
+      },
+      {
+        "rta": "H2J",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 69,
+        "part_clients": 6.1,
+        "part_depense_12m": 6.9,
+        "succursale": {
+          "Plateau": 100
+        },
+        "segments": {
+          "En perte de vitesse": 17.4,
+          "Nouveaux": 7.2,
+          "Occasionnels": 15.9,
+          "Perdus": 2.9,
+          "Piliers": 26.1,
+          "Réguliers": 30.4
+        }
+      },
+      {
+        "rta": "H2H",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 64,
+        "part_clients": 5.6,
+        "part_depense_12m": 6,
+        "succursale": {
+          "Plateau": 100
+        },
+        "segments": {
+          "En perte de vitesse": 25,
+          "Nouveaux": 9.4,
+          "Occasionnels": 15.6,
+          "Perdus": 9.4,
+          "Piliers": 18.8,
+          "Réguliers": 21.9
+        }
+      },
+      {
+        "rta": "H1Y",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 63,
+        "part_clients": 5.6,
+        "part_depense_12m": 5.2,
+        "succursale": {
+          "Rosemont": 100
+        },
+        "segments": {
+          "En perte de vitesse": 6.3,
+          "Nouveaux": 15.9,
+          "Occasionnels": 33.3,
+          "Perdus": 12.7,
+          "Piliers": 14.3,
+          "Réguliers": 17.5
+        }
+      },
+      {
+        "rta": "H2G",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 60,
+        "part_clients": 5.3,
+        "part_depense_12m": 4.4,
+        "succursale": {
+          "Plateau": 5,
+          "Rosemont": 95
+        },
+        "segments": {
+          "En perte de vitesse": 21.7,
+          "Nouveaux": 10,
+          "Occasionnels": 38.3,
+          "Perdus": 8.3,
+          "Piliers": 15,
+          "Réguliers": 6.7
+        }
+      },
+      {
+        "rta": "Autres secteurs",
+        "fusion": true,
+        "nb_rta_fusionnees": 13,
+        "n": 235,
+        "part_clients": 20.7,
+        "part_depense_12m": 18.9,
+        "succursale": {
+          "Plateau": 52.3,
+          "Rosemont": 47.7
+        },
+        "segments": {
+          "En perte de vitesse": 17.9,
+          "Nouveaux": 10.6,
+          "Occasionnels": 28.9,
+          "Perdus": 8.9,
+          "Réguliers": 33.6
+        }
+      },
+      {
+        "rta": "Inconnu",
+        "fusion": false,
+        "nb_rta_fusionnees": null,
+        "n": 123,
+        "part_clients": 10.8,
+        "part_depense_12m": 10.1,
+        "succursale": {
+          "Plateau": 51.2,
+          "Rosemont": 48.8
+        },
+        "segments": {
+          "En perte de vitesse": 13,
+          "Nouveaux": 11.4,
+          "Occasionnels": 24.4,
+          "Perdus": 13.8,
+          "Piliers": 15.4,
+          "Réguliers": 22
+        }
+      }
+    ]
+  },
+  "ages": {
+    "clients_age_connu": 632,
+    "clients_age_inconnu": 503,
+    "groupes": [
+      {
+        "groupe_age": "18-24",
+        "fusion": false,
+        "n": 33,
+        "part": 5.2,
+        "segments": {
+          "En perte de vitesse": 15.2,
+          "Nouveaux": 12.1,
+          "Occasionnels": 24.2,
+          "Perdus": 21.2,
+          "Réguliers": 27.3
+        },
+        "moments": {
+          "Après-midi en semaine": 9.1,
+          "Fin de semaine": 18.2,
+          "Matin en semaine": 18.2,
+          "Midi en semaine": 54.5
+        }
+      },
+      {
+        "groupe_age": "25-34",
+        "fusion": false,
+        "n": 154,
+        "part": 24.4,
+        "segments": {
+          "En perte de vitesse": 18.8,
+          "Nouveaux": 9.7,
+          "Occasionnels": 21.4,
+          "Perdus": 8.4,
+          "Piliers": 9.1,
+          "Réguliers": 32.5
+        },
+        "moments": {
+          "Après-midi en semaine": 4.5,
+          "Fin de semaine": 14.3,
+          "Matin en semaine": 18.2,
+          "Midi en semaine": 63
+        }
+      },
+      {
+        "groupe_age": "35-44",
+        "fusion": false,
+        "n": 192,
+        "part": 30.4,
+        "segments": {
+          "En perte de vitesse": 16.7,
+          "Nouveaux": 9.4,
+          "Occasionnels": 28.1,
+          "Perdus": 7.8,
+          "Piliers": 9.4,
+          "Réguliers": 28.6
+        },
+        "moments": {
+          "Après-midi en semaine": 3.6,
+          "Fin de semaine": 30.2,
+          "Matin en semaine": 14.6,
+          "Midi en semaine": 51.6
+        }
+      },
+      {
+        "groupe_age": "45-54",
+        "fusion": false,
+        "n": 111,
+        "part": 17.6,
+        "segments": {
+          "En perte de vitesse": 11.7,
+          "Nouveaux": 11.7,
+          "Occasionnels": 32.4,
+          "Perdus": 11.7,
+          "Piliers": 18.9,
+          "Réguliers": 13.5
+        },
+        "moments": {
+          "Après-midi en semaine": 1.8,
+          "Fin de semaine": 43.2,
+          "Matin en semaine": 26.1,
+          "Midi en semaine": 28.8
+        }
+      },
+      {
+        "groupe_age": "55-64",
+        "fusion": false,
+        "n": 76,
+        "part": 12,
+        "segments": {
+          "En perte de vitesse": 15.8,
+          "Occasionnels": 30.3,
+          "Perdus": 5.3,
+          "Piliers": 26.3,
+          "Réguliers": 22.4
+        },
+        "moments": {
+          "Après-midi en semaine": 2.6,
+          "Fin de semaine": 23.7,
+          "Matin en semaine": 34.2,
+          "Midi en semaine": 39.5
+        }
+      },
+      {
+        "groupe_age": "65+",
+        "fusion": false,
+        "n": 66,
+        "part": 10.4,
+        "segments": {
+          "En perte de vitesse": 13.6,
+          "Nouveaux": 7.6,
+          "Occasionnels": 37.9,
+          "Perdus": 4.5,
+          "Piliers": 28.8,
+          "Réguliers": 7.6
+        },
+        "moments": {
+          "Après-midi en semaine": 3,
+          "Fin de semaine": 37.9,
+          "Matin en semaine": 39.4,
+          "Midi en semaine": 19.7
+        }
+      }
+    ]
+  },
+  "marche": {
+    "source": "Statistique Canada, Recensement de 2021, profil par région de tri d'acheminement (API du profil 2021, flux DF_FSA et DF_PR)",
+    "note": "Zone servie : RTA comptant au moins TAILLE_MIN_GROUPE clients. Âges : population de 15 ans et plus du recensement comparée aux clients de 18 ans et plus dont l'âge est connu (approximation).",
+    "reference": [
+      {
+        "rta": "Zone servie (RTA retenues)",
+        "population": 258280,
+        "menages": 139479,
+        "age_median": 37,
+        "revenu_median_menages": 60000,
+        "part_0_14": 11.9,
+        "part_15_24": 11.7,
+        "part_25_34": 23,
+        "part_35_44": 17.2,
+        "part_45_54": 11.3,
+        "part_55_64": 10.7,
+        "part_65_plus": 14.2,
+        "part_menages_1_personne": 51.3,
+        "taille_menage": 1.9,
+        "part_locataires": 70.3,
+        "part_langue_francais": 65.8,
+        "part_langue_anglais": 9.2,
+        "part_immigrants": 23.5,
+        "part_bac_plus": 48.4,
+        "part_travail_domicile": 40.6,
+        "part_transport_collectif": 30.6,
+        "part_marche_velo": 27.7
+      },
+      {
+        "rta": "Québec (province)",
+        "population": 8501833,
+        "menages": 3749035,
+        "age_median": 43.2,
+        "revenu_median_menages": 72500,
+        "part_0_14": 16.4,
+        "part_15_24": 10.5,
+        "part_25_34": 12.5,
+        "part_35_44": 13.2,
+        "part_45_54": 12.2,
+        "part_55_64": 14.6,
+        "part_65_plus": 20.6,
+        "part_menages_1_personne": 35.1,
+        "taille_menage": 2.2,
+        "part_locataires": 39.9,
+        "part_langue_francais": 74.8,
+        "part_langue_anglais": 7.6,
+        "part_immigrants": 14.6,
+        "part_bac_plus": 23.5,
+        "part_travail_domicile": 21.9,
+        "part_transport_collectif": 9,
+        "part_marche_velo": 6.9
+      }
+    ],
+    "secteurs": [
+      {
+        "rta": "H1T",
+        "population": 31318,
+        "menages": 15569,
+        "age_median": 42.4,
+        "revenu_median_menages": 58000,
+        "part_0_14": 15.8,
+        "part_15_24": 9.6,
+        "part_25_34": 13.6,
+        "part_35_44": 14.8,
+        "part_45_54": 12.2,
+        "part_55_64": 12.9,
+        "part_65_plus": 21.1,
+        "part_menages_1_personne": 47.1,
+        "taille_menage": 2,
+        "part_locataires": 69,
+        "part_langue_francais": 59.5,
+        "part_langue_anglais": 4,
+        "part_immigrants": 30.8,
+        "part_bac_plus": 32.3,
+        "part_travail_domicile": 23.8,
+        "part_transport_collectif": 28.3,
+        "part_marche_velo": 13.1,
+        "clients": 72,
+        "clients_pour_1000_menages": 4.62
+      },
+      {
+        "rta": "H1X",
+        "population": 30178,
+        "menages": 15800,
+        "age_median": 39.6,
+        "revenu_median_menages": 56800,
+        "part_0_14": 14.8,
+        "part_15_24": 9.8,
+        "part_25_34": 17.2,
+        "part_35_44": 17,
+        "part_45_54": 12.5,
+        "part_55_64": 12.3,
+        "part_65_plus": 16.4,
+        "part_menages_1_personne": 49.6,
+        "taille_menage": 1.9,
+        "part_locataires": 69.8,
+        "part_langue_francais": 69.2,
+        "part_langue_anglais": 3.6,
+        "part_immigrants": 24.5,
+        "part_bac_plus": 35.9,
+        "part_travail_domicile": 30.2,
+        "part_transport_collectif": 31.2,
+        "part_marche_velo": 15.7,
+        "clients": 72,
+        "clients_pour_1000_menages": 4.56
+      },
+      {
+        "rta": "H1Y",
+        "population": 29286,
+        "menages": 15217,
+        "age_median": 39.6,
+        "revenu_median_menages": 62400,
+        "part_0_14": 14.8,
+        "part_15_24": 9.1,
+        "part_25_34": 17.6,
+        "part_35_44": 18.6,
+        "part_45_54": 12.3,
+        "part_55_64": 11.3,
+        "part_65_plus": 16.3,
+        "part_menages_1_personne": 49.9,
+        "taille_menage": 1.9,
+        "part_locataires": 65.9,
+        "part_langue_francais": 79.3,
+        "part_langue_anglais": 3.5,
+        "part_immigrants": 17.3,
+        "part_bac_plus": 42.4,
+        "part_travail_domicile": 34.6,
+        "part_transport_collectif": 27.2,
+        "part_marche_velo": 24.3,
+        "clients": 63,
+        "clients_pour_1000_menages": 4.14
+      },
+      {
+        "rta": "H2G",
+        "population": 22115,
+        "menages": 12002,
+        "age_median": 36.8,
+        "revenu_median_menages": 60800,
+        "part_0_14": 12.9,
+        "part_15_24": 8.9,
+        "part_25_34": 24.2,
+        "part_35_44": 19.1,
+        "part_45_54": 11.5,
+        "part_55_64": 11.2,
+        "part_65_plus": 12.2,
+        "part_menages_1_personne": 51.2,
+        "taille_menage": 1.8,
+        "part_locataires": 69.9,
+        "part_langue_francais": 77.4,
+        "part_langue_anglais": 4.6,
+        "part_immigrants": 17.1,
+        "part_bac_plus": 45.7,
+        "part_travail_domicile": 36.2,
+        "part_transport_collectif": 28.4,
+        "part_marche_velo": 27.8,
+        "clients": 60,
+        "clients_pour_1000_menages": 5
+      },
+      {
+        "rta": "H2H",
+        "population": 14728,
+        "menages": 7953,
+        "age_median": 34.4,
+        "revenu_median_menages": 66000,
+        "part_0_14": 12.7,
+        "part_15_24": 10.4,
+        "part_25_34": 27.9,
+        "part_35_44": 19.2,
+        "part_45_54": 11.3,
+        "part_55_64": 9.1,
+        "part_65_plus": 9.3,
+        "part_menages_1_personne": 49.2,
+        "taille_menage": 1.8,
+        "part_locataires": 71.5,
+        "part_langue_francais": 77.6,
+        "part_langue_anglais": 7.2,
+        "part_immigrants": 18.5,
+        "part_bac_plus": 52.8,
+        "part_travail_domicile": 43.5,
+        "part_transport_collectif": 28.2,
+        "part_marche_velo": 34,
+        "clients": 64,
+        "clients_pour_1000_menages": 8.05
+      },
+      {
+        "rta": "H2J",
+        "population": 27028,
+        "menages": 14975,
+        "age_median": 34.4,
+        "revenu_median_menages": 70000,
+        "part_0_14": 11.9,
+        "part_15_24": 11.2,
+        "part_25_34": 28.1,
+        "part_35_44": 19,
+        "part_45_54": 11.5,
+        "part_55_64": 9.1,
+        "part_65_plus": 9.2,
+        "part_menages_1_personne": 50.3,
+        "taille_menage": 1.8,
+        "part_locataires": 66.1,
+        "part_langue_francais": 73.3,
+        "part_langue_anglais": 10.1,
+        "part_immigrants": 22,
+        "part_bac_plus": 61.2,
+        "part_travail_domicile": 49.7,
+        "part_transport_collectif": 32.6,
+        "part_marche_velo": 35,
+        "clients": 69,
+        "clients_pour_1000_menages": 4.61
+      },
+      {
+        "rta": "H2L",
+        "population": 27057,
+        "menages": 15492,
+        "age_median": 36.8,
+        "revenu_median_menages": 57200,
+        "part_0_14": 7.6,
+        "part_15_24": 11.4,
+        "part_25_34": 27.1,
+        "part_35_44": 15.9,
+        "part_45_54": 10.7,
+        "part_55_64": 11.4,
+        "part_65_plus": 15.9,
+        "part_menages_1_personne": 55.7,
+        "taille_menage": 1.7,
+        "part_locataires": 71.8,
+        "part_langue_francais": 63.3,
+        "part_langue_anglais": 10.9,
+        "part_immigrants": 25.8,
+        "part_bac_plus": 52.6,
+        "part_travail_domicile": 44.1,
+        "part_transport_collectif": 36.1,
+        "part_marche_velo": 32.5,
+        "clients": 75,
+        "clients_pour_1000_menages": 4.84
+      },
+      {
+        "rta": "H2S",
+        "population": 27217,
+        "menages": 15060,
+        "age_median": 35.2,
+        "revenu_median_menages": 65500,
+        "part_0_14": 11.5,
+        "part_15_24": 8.6,
+        "part_25_34": 29.9,
+        "part_35_44": 20.3,
+        "part_45_54": 10.7,
+        "part_55_64": 8.5,
+        "part_65_plus": 10.5,
+        "part_menages_1_personne": 51.2,
+        "taille_menage": 1.8,
+        "part_locataires": 70,
+        "part_langue_francais": 71.2,
+        "part_langue_anglais": 8.9,
+        "part_immigrants": 20.6,
+        "part_bac_plus": 56.1,
+        "part_travail_domicile": 45.5,
+        "part_transport_collectif": 33.9,
+        "part_marche_velo": 31.7,
+        "clients": 71,
+        "clients_pour_1000_menages": 4.71
+      },
+      {
+        "rta": "H2T",
+        "population": 16297,
+        "menages": 8458,
+        "age_median": 36,
+        "revenu_median_menages": 67500,
+        "part_0_14": 11.9,
+        "part_15_24": 12.4,
+        "part_25_34": 23.8,
+        "part_35_44": 17.4,
+        "part_45_54": 11.4,
+        "part_55_64": 10,
+        "part_65_plus": 13,
+        "part_menages_1_personne": 45.7,
+        "taille_menage": 1.9,
+        "part_locataires": 67.7,
+        "part_langue_francais": 54.3,
+        "part_langue_anglais": 19.1,
+        "part_immigrants": 24.7,
+        "part_bac_plus": 55.9,
+        "part_travail_domicile": 50.8,
+        "part_transport_collectif": 28,
+        "part_marche_velo": 38.7,
+        "clients": 71,
+        "clients_pour_1000_menages": 8.39
+      },
+      {
+        "rta": "H2W",
+        "population": 11508,
+        "menages": 6108,
+        "age_median": 32.4,
+        "revenu_median_menages": 56800,
+        "part_0_14": 8.3,
+        "part_15_24": 22.2,
+        "part_25_34": 24.2,
+        "part_35_44": 14.4,
+        "part_45_54": 10.4,
+        "part_55_64": 9.4,
+        "part_65_plus": 11,
+        "part_menages_1_personne": 48.5,
+        "taille_menage": 1.9,
+        "part_locataires": 69.8,
+        "part_langue_francais": 49.3,
+        "part_langue_anglais": 22.8,
+        "part_immigrants": 26.5,
+        "part_bac_plus": 52.6,
+        "part_travail_domicile": 47.7,
+        "part_transport_collectif": 26.3,
+        "part_marche_velo": 41.3,
+        "clients": 72,
+        "clients_pour_1000_menages": 11.79
+      },
+      {
+        "rta": "H2X",
+        "population": 21548,
+        "menages": 12845,
+        "age_median": 32.4,
+        "revenu_median_menages": 40800,
+        "part_0_14": 4.9,
+        "part_15_24": 23.7,
+        "part_25_34": 26.4,
+        "part_35_44": 12.1,
+        "part_45_54": 8.3,
+        "part_55_64": 9.5,
+        "part_65_plus": 15,
+        "part_menages_1_personne": 62.3,
+        "taille_menage": 1.6,
+        "part_locataires": 83,
+        "part_langue_francais": 36.1,
+        "part_langue_anglais": 20.9,
+        "part_immigrants": 30.7,
+        "part_bac_plus": 55.4,
+        "part_travail_domicile": 50.1,
+        "part_transport_collectif": 33.3,
+        "part_marche_velo": 39.4,
+        "clients": 88,
+        "clients_pour_1000_menages": 6.85
+      }
+    ],
+    "clients_ages": [
+      {
+        "groupe_age": "18-24",
+        "part": 5.2
+      },
+      {
+        "groupe_age": "25-34",
+        "part": 24.4
+      },
+      {
+        "groupe_age": "35-44",
+        "part": 30.4
+      },
+      {
+        "groupe_age": "45-54",
+        "part": 17.6
+      },
+      {
+        "groupe_age": "55-64",
+        "part": 12
+      },
+      {
+        "groupe_age": "65+",
+        "part": 10.4
+      }
+    ],
+    "ages_zone_15_plus": {
+      "15-24": 13.3,
+      "25-34": 26.1,
+      "35-44": 19.5,
+      "45-54": 12.8,
+      "55-64": 12.1,
+      "65+": 16.1
+    }
+  },
+  "profils": {
+    "methode": "k-moyennes sur 10 énoncés standardisés ; 3, 4, 5 profils essayés ; retenu : 4 (silhouette 0.24, plus petit profil 47). Graine 2026.",
+    "essais": [
+      {
+        "k": 3,
+        "silhouette": 0.227,
+        "plus_petit": 52
+      },
+      {
+        "k": 4,
+        "silhouette": 0.244,
+        "plus_petit": 47
+      },
+      {
+        "k": 5,
+        "silhouette": 0.211,
+        "plus_petit": 25
+      }
+    ],
+    "alerte": null,
+    "repondants": 233,
+    "relies_aux_achats": 217,
+    "representativite": {
+      "note": "Segments d'achat des répondants reliés comparés à l'ensemble des clients identifiés.",
+      "repondants": {
+        "Piliers": 24,
+        "Réguliers": 31.8,
+        "Occasionnels": 32.7,
+        "Nouveaux": 7.8,
+        "En perte de vitesse": 3.7,
+        "Perdus": 0
+      },
+      "ensemble_clients": {
+        "Piliers": 14.9,
+        "Réguliers": 23,
+        "Occasionnels": 27.4,
+        "Nouveaux": 8.6,
+        "En perte de vitesse": 16.8,
+        "Perdus": 9.3
+      }
+    },
+    "enonces": [
+      {
+        "code": "MOTIV[SQ001]",
+        "libelle": "Je viens surtout pour la qualité des produits.",
+        "moyenne": 3.97
+      },
+      {
+        "code": "MOTIV[SQ002]",
+        "libelle": "Je viens parce que c'est rapide.",
+        "moyenne": 3.17
+      },
+      {
+        "code": "MOTIV[SQ003]",
+        "libelle": "J'y vais pour travailler ou étudier.",
+        "moyenne": 2.28
+      },
+      {
+        "code": "MOTIV[SQ004]",
+        "libelle": "C'est un endroit où je vois des gens que je connais.",
+        "moyenne": 3.03
+      },
+      {
+        "code": "MOTIV[SQ005]",
+        "libelle": "Le prix compte beaucoup dans mon choix.",
+        "moyenne": 3.06
+      },
+      {
+        "code": "MOTIV[SQ006]",
+        "libelle": "Acheter local est important pour moi.",
+        "moyenne": 3.72
+      },
+      {
+        "code": "MOTIV[SQ007]",
+        "libelle": "J'aime essayer les nouveaux produits.",
+        "moyenne": 3.21
+      },
+      {
+        "code": "MOTIV[SQ008]",
+        "libelle": "C'est sur mon chemin (travail, maison).",
+        "moyenne": 3.48
+      },
+      {
+        "code": "MOTIV[SQ009]",
+        "libelle": "J'y achète le pain pour la maison.",
+        "moyenne": 2.86
+      },
+      {
+        "code": "MOTIV[SQ010]",
+        "libelle": "L'ambiance est une raison importante de venir.",
+        "moyenne": 3.44
+      }
+    ],
+    "profils": [
+      {
+        "profil": "P1",
+        "n": 57,
+        "part": 24.5,
+        "moyennes_enonces": {
+          "MOTIV[SQ001]": 4.12,
+          "MOTIV[SQ002]": 3.47,
+          "MOTIV[SQ003]": 2.09,
+          "MOTIV[SQ004]": 4.26,
+          "MOTIV[SQ005]": 2.37,
+          "MOTIV[SQ006]": 4.3,
+          "MOTIV[SQ007]": 2.72,
+          "MOTIV[SQ008]": 4.16,
+          "MOTIV[SQ009]": 3.02,
+          "MOTIV[SQ010]": 4.21
+        },
+        "ecarts_standardises": {
+          "MOTIV[SQ001]": 0.17,
+          "MOTIV[SQ002]": 0.24,
+          "MOTIV[SQ003]": -0.14,
+          "MOTIV[SQ004]": 1.08,
+          "MOTIV[SQ005]": -0.7,
+          "MOTIV[SQ006]": 0.58,
+          "MOTIV[SQ007]": -0.51,
+          "MOTIV[SQ008]": 0.59,
+          "MOTIV[SQ009]": 0.11,
+          "MOTIV[SQ010]": 0.68
+        },
+        "reponses": {
+          "SUCC": {
+            "Les deux autant": 7,
+            "Plateau": 61.4,
+            "Rosemont": 31.6
+          },
+          "FREQ": {
+            "1 à 2 fois par semaine": 36.8,
+            "1 à 3 fois par mois": 14,
+            "3 fois par semaine ou plus": 47.4,
+            "Moins d'une fois par mois": 1.8
+          },
+          "MOMENT": {
+            "L'après-midi en semaine": 1.8,
+            "La fin de semaine": 21.1,
+            "Le matin en semaine": 75.4,
+            "Le midi en semaine": 1.8
+          },
+          "FACON": {
+            "Emportez vos achats": 43.9,
+            "Les deux autant": 19.3,
+            "Restez sur place": 36.8
+          },
+          "AVEC": {
+            "Avec des amis": 15.8,
+            "Avec des collègues": 3.5,
+            "En famille": 14,
+            "Seul ou seule": 66.7
+          },
+          "ALTERN": {
+            "Dans un autre café indépendant": 49.1,
+            "Dans une boulangerie ou une épicerie": 24.6,
+            "Dans une chaîne de cafés": 10.5,
+            "Nulle part : je ferais mon café à la maison ou au bureau": 15.8
+          },
+          "AGE": {
+            "18 à 24 ans": 8.8,
+            "25 à 34 ans": 7,
+            "35 à 44 ans": 24.6,
+            "45 à 54 ans": 15.8,
+            "55 à 64 ans": 19.3,
+            "65 ans et plus": 19.3,
+            "Je préfère ne pas répondre": 5.3
+          },
+          "ENFANTS": {
+            "Je préfère ne pas répondre": 1.8,
+            "Non": 75.4,
+            "Oui": 22.8
+          },
+          "OCCUP": {
+            "À la retraite": 33.3,
+            "Aux études": 1.8,
+            "Je travaille ailleurs": 22.8,
+            "Je travaille dans le quartier": 14,
+            "Je travaille de la maison": 28.1
+          }
+        },
+        "achats": {
+          "n_relies": 53,
+          "visites_12m_moy": 72.26,
+          "depense_12m_moy": 540.19,
+          "segments": {
+            "Nouveaux": 7.5,
+            "Occasionnels": 5.7,
+            "Piliers": 79.2,
+            "Réguliers": 7.5
+          },
+          "succursale": {
+            "Plateau": 64.2,
+            "Rosemont": 35.8
+          },
+          "moments": {
+            "Fin de semaine": 7.5,
+            "Matin en semaine": 86.8,
+            "Midi en semaine": 5.7
+          }
+        },
+        "verbatims": {
+          "PLUS": ["Rien, je viens déjà tous les jours", "Rien, je viens déjà tous les jours", "Rien, je viens déjà tous les jours", "Rien, je viens déjà tous les jours", "Rien, je viens déjà tous les jours", "Ouvrir plus tôt, à 6 h 30", "Une carte de fidélité", "Une carte de fidélité", "Une carte de fidélité", "Une carte de fidélité", "Une carte de fidélité", "Garder du pain au levain plus tard le dimanche", "Des tasses réutilisables avec rabais", "Ouvrir plus tôt, à 6 h 30", "Des tasses réutilisables avec rabais", "Une carte de fidélité", "Une carte de fidélité", "Des tasses réutilisables avec rabais", "Rien, je viens déjà tous les jours", "Une carte de fidélité", "Garder du pain au levain plus tard le dimanche", "Une carte de fidélité", "Une carte de fidélité", "Ouvrir plus tôt, à 6 h 30", "Une carte de fidélité", "Être plus proche de chez moi", "Une carte de fidélité"],
+          "DISTINGUE": ["Le monde est sympathique", "J'habite au [CODE POSTAL] juste à côté", "L'esprit de quartier", "Le monde est sympathique", "Le monde est sympathique", "On me connaît, on m'appelle par mon nom", "Le meilleur croissant du Plateau", "L'esprit de quartier", "Le vrai pain au levain", "On me connaît, on m'appelle par mon nom", "Le monde est sympathique", "On me connaît, on m'appelle par mon nom", "Le meilleur croissant du Plateau", "Le meilleur croissant du Plateau", "L'esprit de quartier", "On me connaît, on m'appelle par mon nom", "Le monde est sympathique", "Le monde est sympathique", "Le monde est sympathique", "L'esprit de quartier", "L'esprit de quartier", "L'esprit de quartier", "Les viennoiseries du samedi", "On me connaît, on m'appelle par mon nom", "Le meilleur croissant du Plateau", "Le meilleur croissant du Plateau", "L'esprit de quartier", "Le meilleur croissant du Plateau", "L'esprit de quartier", "Le meilleur croissant du Plateau", "L'esprit de quartier"]
+        }
+      },
+      {
+        "profil": "P2",
+        "n": 47,
+        "part": 20.2,
+        "moyennes_enonces": {
+          "MOTIV[SQ001]": 4.04,
+          "MOTIV[SQ002]": 2.23,
+          "MOTIV[SQ003]": 4.64,
+          "MOTIV[SQ004]": 2.83,
+          "MOTIV[SQ005]": 2.81,
+          "MOTIV[SQ006]": 3.28,
+          "MOTIV[SQ007]": 3.49,
+          "MOTIV[SQ008]": 2.74,
+          "MOTIV[SQ009]": 2,
+          "MOTIV[SQ010]": 4.38
+        },
+        "ecarts_standardises": {
+          "MOTIV[SQ001]": 0.08,
+          "MOTIV[SQ002]": -0.74,
+          "MOTIV[SQ003]": 1.71,
+          "MOTIV[SQ004]": -0.18,
+          "MOTIV[SQ005]": -0.26,
+          "MOTIV[SQ006]": -0.44,
+          "MOTIV[SQ007]": 0.29,
+          "MOTIV[SQ008]": -0.63,
+          "MOTIV[SQ009]": -0.64,
+          "MOTIV[SQ010]": 0.83
+        },
+        "reponses": {
+          "SUCC": {
+            "Les deux autant": 19.1,
+            "Plateau": 63.8,
+            "Rosemont": 17
+          },
+          "FREQ": {
+            "1 à 2 fois par semaine": 59.6,
+            "1 à 3 fois par mois": 21.3,
+            "3 fois par semaine ou plus": 17,
+            "Moins d'une fois par mois": 2.1
+          },
+          "MOMENT": {
+            "L'après-midi en semaine": 44.7,
+            "Le matin en semaine": 42.6,
+            "Le midi en semaine": 12.8
+          },
+          "FACON": {
+            "Emportez vos achats": 4.3,
+            "Les deux autant": 4.3,
+            "Restez sur place": 91.5
+          },
+          "AVEC": {
+            "Avec des amis": 34,
+            "Seul ou seule": 66
+          },
+          "ALTERN": {
+            "Dans un autre café indépendant": 55.3,
+            "Dans une chaîne de cafés": 19.1,
+            "Nulle part : je ferais mon café à la maison ou au bureau": 25.5
+          },
+          "AGE": {
+            "18 à 24 ans": 2.1,
+            "25 à 34 ans": 46.8,
+            "35 à 44 ans": 25.5,
+            "45 à 54 ans": 8.5,
+            "55 à 64 ans": 8.5,
+            "Je préfère ne pas répondre": 8.5
+          },
+          "ENFANTS": {
+            "Je préfère ne pas répondre": 8.5,
+            "Non": 59.6,
+            "Oui": 31.9
+          },
+          "OCCUP": {
+            "Aux études": 19.1,
+            "Je travaille de la maison": 80.9
+          }
+        },
+        "achats": {
+          "n_relies": 45,
+          "visites_12m_moy": 37.49,
+          "depense_12m_moy": 317.99,
+          "segments": {
+            "Nouveaux": 8.9,
+            "Occasionnels": 11.1,
+            "Piliers": 15.6,
+            "Réguliers": 64.4
+          },
+          "succursale": {
+            "Plateau": 82.2,
+            "Rosemont": 17.8
+          },
+          "moments": {
+            "Matin en semaine": 20,
+            "Midi en semaine": 80
+          }
+        },
+        "verbatims": {
+          "PLUS": ["Plus de places assises l'après-midi", "Plus de prises électriques", "Des tables plus grandes", "Plus de places assises l'après-midi", "Appelez-moi au [TÉLÉPHONE] pour une commande de bureau", "Plus de prises électriques", "Plus de prises électriques", "Plus de prises électriques", "Que la musique soit moins forte", "Plus de prises électriques", "Des tables plus grandes", "Un Wi-Fi plus fiable", "Plus de places assises l'après-midi", "Des tables plus grandes", "Que la musique soit moins forte", "Des tables plus grandes", "Que la musique soit moins forte", "Plus de prises électriques", "Plus de prises électriques", "Des tables plus grandes", "Plus de prises électriques", "Un Wi-Fi plus fiable", "Des prix plus bas", "[NOM] au comptoir est toujours souriante, dites-lui merci", "Plus de places assises l'après-midi", "Des tables plus grandes", "Un Wi-Fi plus fiable", "Des tables plus grandes", "Plus de prises électriques"],
+          "DISTINGUE": ["On peut rester longtemps sans se sentir de trop", "L'ambiance calme pour travailler", "On peut rester longtemps sans se sentir de trop", "On peut rester longtemps sans se sentir de trop", "L'ambiance calme pour travailler", "On peut rester longtemps sans se sentir de trop", "L'ambiance calme pour travailler", "On peut rester longtemps sans se sentir de trop", "L'ambiance calme pour travailler", "Le latté et la lumière", "L'ambiance calme pour travailler", "Le latté et la lumière", "L'ambiance calme pour travailler", "L'ambiance calme pour travailler", "L'ambiance calme pour travailler", "Le latté et la lumière", "On peut rester longtemps sans se sentir de trop", "L'ambiance calme pour travailler", "L'ambiance calme pour travailler", "On peut rester longtemps sans se sentir de trop", "Le latté et la lumière", "On peut rester longtemps sans se sentir de trop"]
+        }
+      },
+      {
+        "profil": "P3",
+        "n": 67,
+        "part": 28.8,
+        "moyennes_enonces": {
+          "MOTIV[SQ001]": 3.52,
+          "MOTIV[SQ002]": 4.33,
+          "MOTIV[SQ003]": 1.52,
+          "MOTIV[SQ004]": 2.13,
+          "MOTIV[SQ005]": 3.9,
+          "MOTIV[SQ006]": 2.91,
+          "MOTIV[SQ007]": 2.84,
+          "MOTIV[SQ008]": 4.33,
+          "MOTIV[SQ009]": 1.85,
+          "MOTIV[SQ010]": 2.34
+        },
+        "ecarts_standardises": {
+          "MOTIV[SQ001]": -0.51,
+          "MOTIV[SQ002]": 0.92,
+          "MOTIV[SQ003]": -0.55,
+          "MOTIV[SQ004]": -0.78,
+          "MOTIV[SQ005]": 0.83,
+          "MOTIV[SQ006]": -0.8,
+          "MOTIV[SQ007]": -0.39,
+          "MOTIV[SQ008]": 0.73,
+          "MOTIV[SQ009]": -0.75,
+          "MOTIV[SQ010]": -0.97
+        },
+        "reponses": {
+          "SUCC": {
+            "Les deux autant": 6,
+            "Plateau": 52.2,
+            "Rosemont": 41.8
+          },
+          "FREQ": {
+            "1 à 2 fois par semaine": 43.3,
+            "1 à 3 fois par mois": 23.9,
+            "3 fois par semaine ou plus": 23.9,
+            "Moins d'une fois par mois": 9
+          },
+          "MOMENT": {
+            "L'après-midi en semaine": 10.4,
+            "La fin de semaine": 4.5,
+            "Le matin en semaine": 11.9,
+            "Le midi en semaine": 73.1
+          },
+          "FACON": {
+            "Emportez vos achats": 74.6,
+            "Les deux autant": 10.4,
+            "Restez sur place": 14.9
+          },
+          "AVEC": {
+            "Avec des amis": 1.5,
+            "Avec des collègues": 44.8,
+            "En famille": 1.5,
+            "Seul ou seule": 52.2
+          },
+          "ALTERN": {
+            "Dans un autre café indépendant": 20.9,
+            "Dans une boulangerie ou une épicerie": 10.4,
+            "Dans une chaîne de cafés": 58.2,
+            "Nulle part : je ferais mon café à la maison ou au bureau": 10.4
+          },
+          "AGE": {
+            "18 à 24 ans": 6,
+            "25 à 34 ans": 38.8,
+            "35 à 44 ans": 29.9,
+            "45 à 54 ans": 14.9,
+            "55 à 64 ans": 6,
+            "Je préfère ne pas répondre": 4.5
+          },
+          "ENFANTS": {
+            "Je préfère ne pas répondre": 3,
+            "Non": 61.2,
+            "Oui": 35.8
+          },
+          "OCCUP": {
+            "À la retraite": 3,
+            "Aux études": 16.4,
+            "Je travaille ailleurs": 6,
+            "Je travaille dans le quartier": 71.6,
+            "Je travaille de la maison": 3
+          }
+        },
+        "achats": {
+          "n_relies": 62,
+          "visites_12m_moy": 24.05,
+          "depense_12m_moy": 401.06,
+          "segments": {
+            "En perte de vitesse": 6.5,
+            "Nouveaux": 8.1,
+            "Occasionnels": 38.7,
+            "Réguliers": 46.8
+          },
+          "succursale": {
+            "Plateau": 58.1,
+            "Rosemont": 41.9
+          },
+          "moments": {
+            "Après-midi en semaine": 4.8,
+            "Fin de semaine": 3.2,
+            "Matin en semaine": 1.6,
+            "Midi en semaine": 90.3
+          }
+        },
+        "verbatims": {
+          "PLUS": ["Des prix plus bas", "Des prix plus doux pour le dîner", "Un service plus rapide le midi", "Une file express pour les cafés seulement", "Une file express pour les cafés seulement", "Pouvoir commander d'avance sur le cellulaire", "Plus de choix de sandwichs", "Je ne sais pas", "Pouvoir commander d'avance sur le cellulaire", "Plus de choix de sandwichs", "Plus de choix de sandwichs", "Un service plus rapide le midi", "Un service plus rapide le midi", "Une file express pour les cafés seulement", "Pouvoir commander d'avance sur le cellulaire", "Plus de choix de sandwichs", "Des prix plus doux pour le dîner", "Pouvoir commander d'avance sur le cellulaire", "Une file express pour les cafés seulement", "Une file express pour les cafés seulement", "Une file express pour les cafés seulement", "Mon fils [NOM] adore les chocolatines", "Des prix plus bas", "Une file express pour les cafés seulement", "Une file express pour les cafés seulement", "Des prix plus doux pour le dîner", "Des prix plus doux pour le dîner", "Pouvoir commander d'avance sur le cellulaire", "Plus de choix de sandwichs", "Une file express pour les cafés seulement", "Plus de choix de sandwichs", "Un service plus rapide le midi", "Des prix plus doux pour le dîner", "Des prix plus doux pour le dîner", "Une file express pour les cafés seulement", "Des promotions", "Une file express pour les cafés seulement", "Je ne sais pas", "Des prix plus doux pour le dîner", "Une file express pour les cafés seulement", "Des prix plus doux pour le dîner", "Un service plus rapide le midi", "Des promotions", "Une file express pour les cafés seulement"],
+          "DISTINGUE": ["Joli endroit", "C'est rapide et c'est bon", "C'est rapide et c'est bon", "C'est rapide et c'est bon", "Sur mon chemin, efficace", "Les sandwichs sont frais", "Joli endroit", "Les sandwichs sont frais", "Sur mon chemin, efficace", "Les sandwichs sont frais", "Sur mon chemin, efficace", "Sur mon chemin, efficace", "Les sandwichs sont frais", "Les sandwichs sont frais", "C'est rapide et c'est bon", "Sur mon chemin, efficace", "Les sandwichs sont frais", "Le jeune [NOM] au café est vraiment bon", "Sur mon chemin, efficace", "C'est rapide et c'est bon", "C'est rapide et c'est bon", "Les sandwichs sont frais", "Les sandwichs sont frais", "Sur mon chemin, efficace", "Les sandwichs sont frais", "C'est rapide et c'est bon", "Sur mon chemin, efficace", "Sur mon chemin, efficace", "Les sandwichs sont frais", "Sur mon chemin, efficace", "Bon café", "Mme [NOM] la gérante est super", "Les sandwichs sont frais", "Les sandwichs sont frais", "C'est correct", "Sur mon chemin, efficace", "Les sandwichs sont frais"]
+        }
+      },
+      {
+        "profil": "P4",
+        "n": 62,
+        "part": 26.6,
+        "moyennes_enonces": {
+          "MOTIV[SQ001]": 4.27,
+          "MOTIV[SQ002]": 2.34,
+          "MOTIV[SQ003]": 1.48,
+          "MOTIV[SQ004]": 3.02,
+          "MOTIV[SQ005]": 3,
+          "MOTIV[SQ006]": 4.39,
+          "MOTIV[SQ007]": 3.87,
+          "MOTIV[SQ008]": 2.48,
+          "MOTIV[SQ009]": 4.47,
+          "MOTIV[SQ010]": 3.19
+        },
+        "ecarts_standardises": {
+          "MOTIV[SQ001]": 0.34,
+          "MOTIV[SQ002]": -0.66,
+          "MOTIV[SQ003]": -0.58,
+          "MOTIV[SQ004]": -0.01,
+          "MOTIV[SQ005]": -0.06,
+          "MOTIV[SQ006]": 0.67,
+          "MOTIV[SQ007]": 0.68,
+          "MOTIV[SQ008]": -0.85,
+          "MOTIV[SQ009]": 1.18,
+          "MOTIV[SQ010]": -0.22
+        },
+        "reponses": {
+          "SUCC": {
+            "Les deux autant": 12.9,
+            "Plateau": 29,
+            "Rosemont": 58.1
+          },
+          "FREQ": {
+            "1 à 2 fois par semaine": 19.4,
+            "1 à 3 fois par mois": 64.5,
+            "3 fois par semaine ou plus": 4.8,
+            "Moins d'une fois par mois": 11.3
+          },
+          "MOMENT": {
+            "L'après-midi en semaine": 3.2,
+            "La fin de semaine": 90.3,
+            "Le matin en semaine": 6.5
+          },
+          "FACON": {
+            "Emportez vos achats": 51.6,
+            "Les deux autant": 24.2,
+            "Restez sur place": 24.2
+          },
+          "AVEC": {
+            "Avec des amis": 17.7,
+            "Avec des collègues": 1.6,
+            "En famille": 50,
+            "Seul ou seule": 30.6
+          },
+          "ALTERN": {
+            "Dans un autre café indépendant": 16.1,
+            "Dans une boulangerie ou une épicerie": 67.7,
+            "Dans une chaîne de cafés": 3.2,
+            "Nulle part : je ferais mon café à la maison ou au bureau": 12.9
+          },
+          "AGE": {
+            "18 à 24 ans": 4.8,
+            "25 à 34 ans": 17.7,
+            "35 à 44 ans": 27.4,
+            "45 à 54 ans": 17.7,
+            "55 à 64 ans": 16.1,
+            "65 ans et plus": 6.5,
+            "Je préfère ne pas répondre": 9.7
+          },
+          "ENFANTS": {
+            "Je préfère ne pas répondre": 3.2,
+            "Non": 27.4,
+            "Oui": 69.4
+          },
+          "OCCUP": {
+            "À la retraite": 19.4,
+            "Je travaille ailleurs": 50,
+            "Je travaille dans le quartier": 16.1,
+            "Je travaille de la maison": 14.5
+          }
+        },
+        "achats": {
+          "n_relies": 57,
+          "visites_12m_moy": 21.19,
+          "depense_12m_moy": 306.19,
+          "segments": {
+            "En perte de vitesse": 7,
+            "Nouveaux": 7,
+            "Occasionnels": 68.4,
+            "Piliers": 5.3,
+            "Réguliers": 12.3
+          },
+          "succursale": {
+            "Plateau": 33.3,
+            "Rosemont": 66.7
+          },
+          "moments": {
+            "Fin de semaine": 86,
+            "Matin en semaine": 7,
+            "Midi en semaine": 7
+          }
+        },
+        "verbatims": {
+          "PLUS": ["Plus de variétés de pain", "Garder du pain au levain plus tard le dimanche", "Pouvoir réserver ses pains la veille", "Pouvoir réserver ses pains la veille", "Pouvoir réserver ses pains la veille", "Garder du pain au levain plus tard le dimanche", "Garder du pain au levain plus tard le dimanche", "Pouvoir réserver ses pains la veille", "Plus de variétés de pain", "Un coin pour les enfants", "Un coin pour les enfants", "Pouvoir réserver ses pains la veille", "Garder du pain au levain plus tard le dimanche", "Des promotions", "Un coin pour les enfants", "Pouvoir réserver ses pains la veille", "Plus de variétés de pain", "Plus de variétés de pain", "Un coin pour les enfants", "Garder du pain au levain plus tard le dimanche", "Plus de variétés de pain", "Un coin pour les enfants", "Ouvrir plus tôt, à 6 h 30", "Pouvoir réserver ses pains la veille", "Garder du pain au levain plus tard le dimanche", "Un coin pour les enfants", "Pouvoir réserver ses pains la veille", "Plus de variétés de pain", "Ouvrir plus tôt, à 6 h 30", "Pouvoir réserver ses pains la veille", "Pouvoir réserver ses pains la veille", "Garder du pain au levain plus tard le dimanche", "Plus de choix végés", "Je ne sais pas", "Un coin pour les enfants", "Garder du pain au levain plus tard le dimanche", "Plus de variétés de pain", "Plus de variétés de pain", "Ouvrir plus tôt, à 6 h 30", "Pouvoir réserver ses pains la veille", "Ouvrir plus tôt, à 6 h 30", "Un coin pour les enfants"],
+          "DISTINGUE": ["Le vrai pain au levain", "Le vrai pain au levain", "Les produits faits ici avec de la farine du Québec", "Le vrai pain au levain", "Le vrai pain au levain", "Le vrai pain au levain", "Le vrai pain au levain", "Les produits faits ici avec de la farine du Québec", "Les produits faits ici avec de la farine du Québec", "Les viennoiseries du samedi", "Le vrai pain au levain", "Le vrai pain au levain", "Le vrai pain au levain", "Les viennoiseries du samedi", "Le vrai pain au levain", "Les produits faits ici avec de la farine du Québec", "Le vrai pain au levain", "Le vrai pain au levain", "Le vrai pain au levain", "Le vrai pain au levain", "Le meilleur croissant du Plateau", "Les viennoiseries du samedi", "Joli endroit", "Les produits faits ici avec de la farine du Québec", "Les produits faits ici avec de la farine du Québec", "Les produits faits ici avec de la farine du Québec", "Les viennoiseries du samedi", "L'esprit de quartier", "Le barista [NOM] fait les meilleurs lattés", "Écrivez-moi : [COURRIEL]", "Les viennoiseries du samedi"]
+        }
+      }
+    ],
+    "questions": [
+      {
+        "code": "SUCC",
+        "libelle": "Quelle succursale fréquentez-vous le plus ?"
+      },
+      {
+        "code": "FREQ",
+        "libelle": "À quelle fréquence venez-vous chez Café Boréal ?"
+      },
+      {
+        "code": "MOMENT",
+        "libelle": "À quel moment venez-vous le plus souvent ?"
+      },
+      {
+        "code": "FACON",
+        "libelle": "Le plus souvent, vous..."
+      },
+      {
+        "code": "AVEC",
+        "libelle": "Le plus souvent, vous venez..."
+      },
+      {
+        "code": "ALTERN",
+        "libelle": "Si Café Boréal n'existait pas, où iriez-vous le plus probablement ?"
+      },
+      {
+        "code": "AGE",
+        "libelle": "Dans quel groupe d'âge vous situez-vous ?"
+      },
+      {
+        "code": "ENFANTS",
+        "libelle": "Y a-t-il des enfants de moins de 18 ans dans votre foyer ?"
+      },
+      {
+        "code": "OCCUP",
+        "libelle": "Quelle est votre situation principale ?"
+      },
+      {
+        "code": "PLUS",
+        "libelle": "Qu'est-ce qui vous ferait venir plus souvent ?"
+      },
+      {
+        "code": "DISTINGUE",
+        "libelle": "En quelques mots, qu'est-ce qui distingue Café Boréal des autres endroits où vous allez ?"
+      }
+    ]
+  }
+}/*FIN_DATA*/;
+
+const T = TEXTE, D = DATA, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("fr-CA", {minimumFractionDigits: d, maximumFractionDigits: d});
+const $$ = (x, d = 0) => x == null ? "–" : nf(x, d) + " $";
+const pc = x => x == null ? "–" : nf(x, Number.isInteger(x) ? 0 : 1) + " %";
+const tip = $("tip");
+const jour = s => s ? new Date(s + "T12:00:00").toLocaleDateString("fr-CA", {day: "numeric", month: "long", year: "numeric"}) : "";
+function hover(el, html) {
+  el.addEventListener("pointermove", e => { tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  el.addEventListener("pointerleave", () => tip.style.opacity = 0);
+}
+const txt = (id, v) => { const el = $(id); if (!el) return; if (v) el.innerHTML = esc(v).replace(/\n\n/g, "</p><p>"); else el.hidden = true; };
+const tabs = (id, noms, cb) => { const box = $(id); box.innerHTML = "";
+  noms.forEach((n, i) => { const b = document.createElement("button"); b.textContent = n; b.setAttribute("aria-pressed", i == 0);
+    b.onclick = () => { [...box.children].forEach(x => x.setAttribute("aria-pressed", x == b)); cb(n); }; box.append(b); });
+  if (noms.length < 2) box.hidden = true; cb(noms[0]); };
+const ve = D.vue_ensemble || {};
+const segs = (D.rfm || {}).segments || [];
+
+/* En-tête */
+document.title = (T.titre || "Comprendre ses clients") + " · Comptoir Local";
+$("t-titre").textContent = T.titre || "Comprendre ses clients";
+$("t-meta").textContent = (T.client || D.meta?.mandat || "") + " · " + (T.date || "") ;
+txt("t-lede", T.lede);
+const top20 = D.rfm?.concentration?.part_depense_12m_top20;
+$("kpis").innerHTML = [
+  [$$(ve.ventes_nettes), `ventes nettes du ${jour(D.meta?.periode?.[0])} au ${jour(D.meta?.periode?.[1])}`],
+  [nf(ve.clients_identifies), `clients identifiés à la caisse (${pc(ve.part_ventes_identifiees)} des ventes)`],
+  [pc(top20), "des dépenses viennent des 20 % meilleurs clients"],
+  [$$(ve.panier_moyen, 2), "panier moyen par transaction"]
+].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${esc(s)}</span></div>`).join("");
+
+/* Recommandations */
+$("recos").innerHTML = (T.recos || []).map(r => `<div class="reco"><h3>${esc(r.titre)}</h3><p>${esc(r.texte)}</p></div>`).join("");
+
+/* Segments */
+txt("t-segments", T.segments_intro);
+const max = Math.max(1, ...segs.map(s => Math.max(s.part_clients, s.part_depense_12m)));
+$("seg-bars").innerHTML = segs.map(s => `<div class="bar" data-s="${esc(s.segment)}"><span>${esc(s.segment)}${s.fusion ? '<span class="flag">fusionné</span>' : ""}</span>
+  <div class="tracks"><div class="track"><div class="fill" style="width:${100 * s.part_clients / max}%;background:var(--neu)"></div></div>
+  <div class="track"><div class="fill" style="width:${100 * s.part_depense_12m / max}%"></div></div></div>
+  <div class="v">${pc(s.part_clients)}<span>${pc(s.part_depense_12m)}</span></div></div>`).join("");
+[...$("seg-bars").children].forEach((el, i) => { const s = segs[i];
+  hover(el, `<b>${esc(s.segment)}</b><br>${nf(s.n)} clients (${pc(s.part_clients)})<br>${pc(s.part_depense_12m)} des dépenses des 12 derniers mois`); });
+if (D.rfm?.concentration) $("concentration").textContent = `Les 10 % de clients qui dépensent le plus font ${pc(D.rfm.concentration.part_depense_12m_top10)} des dépenses des 12 derniers mois ; les 20 % meilleurs, ${pc(top20)}.`;
+const regles = D.rfm?.regles || {};
+const principal = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]);
+$("seg-cards").innerHTML = segs.map(s => { const t = (T.segments || {})[s.segment] || {};
+  const rule = s.fusion ? "Fusion de : " + s.origine.join(", ") + ` (moins de ${D.meta.taille_min_groupe} clients chacun)` : (regles[s.segment] || "");
+  const mom = principal(s.moments).slice(0, 2).map(([k, v]) => `<span class="chip">${esc(k)} · ${pc(v)}</span>`).join("");
+  const cat = principal(s.categories).slice(0, 2).map(([k, v]) => `<span class="chip">${esc(k)} · ${pc(v)}</span>`).join("");
+  const suc = principal(s.succursale).map(([k, v]) => `<span class="chip">${esc(k)} · ${pc(v)}</span>`).join("");
+  return `<div class="card"><h3>${esc(t.nom || s.segment)} <small>${nf(s.n)} clients</small></h3>
+   <div class="rule">${esc(s.segment)} : ${esc(rule)}</div>
+   <div class="stats"><div><b>${nf(s.visites_12m_moy, 0)}</b>visites en 12 mois</div><div><b>${$$(s.depense_12m_moy)}</b>dépensés en 12 mois</div><div><b>${$$(s.panier_moyen, 2)}</b>panier moyen</div></div>
+   <p class="desc">${esc(t.description || "")}</p>
+   <div class="chips">${suc}</div><div class="chips">${mom}</div><div class="chips">${cat}</div></div>`; }).join("");
+
+/* Heatmap jours × heures */
+txt("t-moments", T.moments);
+const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+const hor = D.horaires || [];
+const heures = [...new Set(hor.map(h => h.heure))].sort((a, b) => a - b);
+function heat(succ) {
+  const rows = hor.filter(h => h.succursale == succ), m = Math.max(1, ...rows.map(r => r.transactions_par_semaine));
+  const get = (j, h) => rows.find(r => r.jour == j && r.heure == h)?.transactions_par_semaine || 0;
+  const steps = ["--q0", "--q1", "--q2", "--q3", "--q4"];
+  const box = $("heat"); box.style.gridTemplateColumns = `3.2em repeat(${heures.length}, minmax(0,1fr))`;
+  box.innerHTML = `<div></div>` + heures.map(h => `<div class="h">${h} h</div>`).join("") +
+    JOURS.map((j, ji) => `<div class="h">${j}</div>` + heures.map(h => { const v = get(ji + 1, h), k = v == 0 ? 0 : Math.min(4, 1 + Math.floor(4 * v / m * 0.999));
+      return `<div data-j="${j}" data-h="${h}" data-v="${v}" style="background:var(${steps[k]});color:${k >= 3 ? "#fff" : "inherit"}">${v >= 1 ? nf(v) : ""}</div>`; }).join("")).join("");
+  box.querySelectorAll("[data-v]").forEach(c => hover(c, `${esc(succ)} · ${c.dataset.j} ${c.dataset.h} h<br><b>${nf(+c.dataset.v, 1)}</b> transactions par semaine`));
+}
+tabs("heat-tabs", [...new Set(hor.map(h => h.succursale))], heat);
+const prods = (D.produits || []).slice(0, 10), pm = Math.max(1, ...prods.map(p => p.part_ventes));
+$("produits").innerHTML = prods.map(p => `<div class="bar"><span>${esc(p.produit)}</span><div class="track"><div class="fill" style="width:${100 * p.part_ventes / pm}%"></div></div><div class="v">${pc(p.part_ventes)}</div></div>`).join("");
+[...$("produits").children].forEach((el, i) => hover(el, `<b>${esc(prods[i].produit)}</b> (${esc(prods[i].categorie)})<br>${$$(prods[i].ventes)} · présent dans ${pc(prods[i].part_transactions)} des transactions`));
+$("paires").innerHTML = "<tr><th>Combinaison</th><th style='text-align:right'>Transactions</th><th style='text-align:right'>Indice</th></tr>" +
+  (D.paires || []).slice(0, 8).map(p => `<tr><td>${esc(p.produit_a)} + ${esc(p.produit_b)}</td><td class="n">${nf(p.transactions)}</td><td class="n">× ${nf(p.lift, 1)}</td></tr>`).join("");
+txt("t-produits", T.produits);
+
+/* Évolution mensuelle (ventes par succursale) */
+txt("t-evolution", T.evolution);
+(function () {
+  const rows = D.mensuel || [], succs = [...new Set(rows.map(r => r.succursale))], mois = [...new Set(rows.map(r => r.mois))].sort();
+  const col = ["var(--s1)", "var(--s2)", "var(--mute)"];
+  $("mens-legend").innerHTML = succs.map((s, i) => `<span><i style="background:${col[i] || col[2]}"></i>${esc(s)} : ventes nettes par mois</span>`).join("");
+  const W = 1000, H = 300, L = 60, R = 20, TP = 10, B = 30, ymax = Math.max(1, ...rows.map(r => r.ventes)) * 1.1;
+  const x = i => L + i * (W - L - R) / Math.max(1, mois.length - 1), y = v => TP + (H - TP - B) * (1 - v / ymax);
+  const ticks = [0, .25, .5, .75, 1].map(t => t * ymax);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ventes nettes par mois et par succursale">` +
+    ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${nf(t / 1000)} k$</text>`).join("") +
+    mois.map((m, i) => (i % 3 == 0) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${m}</text>` : "").join("");
+  (D.evenements || []).forEach(e => { const i = mois.indexOf(e.date.slice(0, 7)); if (i >= 0)
+    svg += `<line x1="${x(i)}" x2="${x(i)}" y1="${TP}" y2="${H - B}" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="${x(i) + 6}" y="${TP + 12}" style="fill:var(--accent)">${esc(e.evenement)}</text>`; });
+  succs.forEach((s, k) => { const pts = mois.map((m, i) => { const r = rows.find(r => r.mois == m && r.succursale == s); return r ? [x(i), y(r.ventes)] : null; }).filter(Boolean);
+    svg += `<polyline fill="none" stroke="${col[k] || col[2]}" stroke-width="2" points="${pts.map(p => p.join(",")).join(" ")}"/>`; });
+  svg += `<line id="xh" y1="${TP}" y2="${H - B}" stroke="var(--mute)" opacity="0"/><rect id="hit" x="${L}" y="${TP}" width="${W - L - R}" height="${H - TP - B}" fill="transparent"/></svg>`;
+  $("mensuel").innerHTML = svg;
+  const hit = $("hit"), xh = $("xh");
+  hit.addEventListener("pointermove", e => { const r = hit.getBoundingClientRect(), i = Math.round((e.clientX - r.left) / r.width * (mois.length - 1));
+    const m = mois[Math.max(0, Math.min(mois.length - 1, i))]; xh.setAttribute("x1", x(mois.indexOf(m))); xh.setAttribute("x2", x(mois.indexOf(m))); xh.setAttribute("opacity", 1);
+    tip.innerHTML = `<b>${m}</b><br>` + succs.map(s => { const r = rows.find(r => r.mois == m && r.succursale == s); return r ? `${esc(s)} : ${$$(r.ventes)} · ${nf(r.clients_actifs)} clients actifs` : ""; }).join("<br>");
+    tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; xh.setAttribute("opacity", 0); });
+})();
+$("evenements").innerHTML = (D.evenements || []).map(e => { const a = e.avant, p = e.apres;
+  return `<h3 style="margin-top:30px">${esc(e.evenement)} (${esc(e.date)})</h3><p class="sub">Six mois après, comparés aux ${esc(e.comparaison)}. ${esc(e.prudence)}</p>
+   <div class="event"><div><b>${$$(p.ventes_par_mois)}</b>ventes par mois<br>avant : ${$$(a.ventes_par_mois)}</div>
+   <div><b>${$$(p.panier_moyen, 2)}</b>panier moyen<br>avant : ${$$(a.panier_moyen, 2)}</div>
+   <div><b>${nf(p.visites_par_client_par_mois, 2)}</b>visites par client actif par mois<br>avant : ${nf(a.visites_par_client_par_mois, 2)}</div>
+   ${e.memes_clients ? `<div><b>${nf(e.memes_clients.visites_avant, 1)} → ${nf(e.memes_clients.visites_apres, 1)}</b>visites en 6 mois, pour les ${nf(e.memes_clients.n)} clients venus dans les deux périodes (${pc(e.memes_clients.clients_avant_revenus)} des clients d'avant)</div>` : ""}</div>
+   <p class="txt" style="margin-top:14px">${esc((T.evenements || {})[e.evenement] || "")}</p>`; }).join("");
+/* Cohortes */
+$("coh-note").textContent = D.cohortes?.note || "";
+txt("t-cohortes", T.cohortes);
+function cohortes(succ) {
+  const rows = succ == "Toutes les succursales" ? D.cohortes.ensemble : D.cohortes.par_succursale.filter(r => r.succursale == succ);
+  const cell = v => v == null ? `<td class="cell" style="color:var(--mute)">–</td>` : `<td class="cell" style="background:var(${v >= 85 ? "--q3" : v >= 70 ? "--q2" : v >= 50 ? "--q1" : "--q0"});color:${v >= 85 ? "#fff" : "inherit"}">${pc(v)}</td>`;
+  $("cohortes").innerHTML = `<tr><th>Première visite</th><th style="text-align:right">Nouveaux clients</th><th style="text-align:center">Après 3 mois</th><th style="text-align:center">Après 6 mois</th><th style="text-align:center">Après 12 mois</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.cohorte.replace(/(\d{4})-T(\d)/g, "T$2 $1"))}${r.fusion ? '<span class="flag">trimestres fusionnés</span>' : ""}</td><td class="n">${nf(r.n)}</td>${cell(r.toujours_la_3m)}${cell(r.toujours_la_6m)}${cell(r.toujours_la_12m)}</tr>`).join("");
+}
+if (D.cohortes) tabs("coh-tabs", ["Toutes les succursales", ...new Set(D.cohortes.par_succursale.map(r => r.succursale))], cohortes);
+
+/* Géographie et marché */
+txt("t-geographie", T.geographie);
+const geo = D.geographie || {}, mk = D.marche || null, parRta = Object.fromEntries((mk?.secteurs || []).map(s => [s.rta, s]));
+$("geo-sub").textContent = `${nf(geo.clients_rta_connue)} clients avec un code postal valide, ${nf(geo.clients_rta_inconnue)} sans. Secteurs de moins de ${D.meta?.taille_min_groupe} clients regroupés.`;
+$("geo").innerHTML = `<tr><th>Secteur</th><th style="text-align:right">Clients</th><th style="text-align:right">Part des dépenses</th>${mk ? '<th style="text-align:right">Clients pour 1 000 ménages</th>' : ""}</tr>` +
+  (geo.secteurs || []).map(s => `<tr><td>${esc(s.rta)}${s.fusion ? `<span class="flag">${nf(s.nb_rta_fusionnees)} secteurs regroupés</span>` : ""}</td><td class="n">${nf(s.n)}</td><td class="n">${pc(s.part_depense_12m)}</td>${mk ? `<td class="n">${parRta[s.rta] ? nf(parRta[s.rta].clients_pour_1000_menages, 1) : "–"}</td>` : ""}</tr>`).join("");
+if (mk && mk.clients_ages && mk.ages_zone_15_plus) {
+  const z = mk.ages_zone_15_plus, zk = Object.keys(z);
+  const zoneDe = g => { const [a, b] = g.split(/ à |-/); const i = zk.findIndex(k => k.startsWith(a == "18" ? "15" : a)); return i < 0 ? null : z[zk[i]]; };
+  const rows = mk.clients_ages.map(c => ({g: c.groupe_age, c: c.part, z: c.groupe_age.includes(" à ") ? null : zoneDe(c.groupe_age)}));
+  const m = Math.max(1, ...rows.flatMap(r => [r.c, r.z || 0]));
+  $("ages").innerHTML = rows.map(r => `<div class="bar"><span>${esc(r.g.replace("18-24", "18-24 (zone : 15-24)"))}</span><div class="tracks"><div class="track"><div class="fill" style="width:${100 * r.c / m}%"></div></div>
+   <div class="track"><div class="fill b" style="width:${100 * (r.z || 0) / m}%"></div></div></div><div class="v">${pc(r.c)}<span>${pc(r.z)}</span></div></div>`).join("");
+  const ref = Object.fromEntries((mk.reference || []).map(r => [r.rta, r])), zr = ref["Zone servie (RTA retenues)"], qc = ref["Québec (province)"];
+  const lignes = [["Population", "population", v => nf(v)], ["Âge médian", "age_median", v => nf(v, 1) + " ans"], ["Revenu médian des ménages (2020)", "revenu_median_menages", v => $$(v)],
+    ["Ménages d'une personne", "part_menages_1_personne", pc], ["Ménages locataires", "part_locataires", pc], ["Enfants de 0 à 14 ans", "part_0_14", pc],
+    ["Langue maternelle française", "part_langue_francais", pc], ["Diplôme universitaire (baccalauréat ou plus)", "part_bac_plus", pc],
+    ["Travail à domicile", "part_travail_domicile", pc], ["Se rendent au travail à pied ou à vélo", "part_marche_velo", pc]];
+  if (zr && qc) $("marche-zone").innerHTML = `<h3>La zone servie comparée au Québec</h3><p class="sub">Zone servie : secteurs où vous comptez au moins ${D.meta.taille_min_groupe} clients. ${esc(mk.source)}.</p>
+    <table><tr><th>Indicateur</th><th style="text-align:right">Zone servie</th><th style="text-align:right">Québec</th></tr>${lignes.map(([l, k, f]) => `<tr><td>${l}</td><td class="n">${f(zr[k])}</td><td class="n">${f(qc[k])}</td></tr>`).join("")}</table>`;
+} else { $("marche-bloc").hidden = true; }
+txt("t-marche", T.marche);
+
+/* Profils (version Complet) */
+if (D.profils) {
+  $("sec-profils").hidden = false;
+  const P = D.profils;
+  $("profils-sub").textContent = `${nf(P.repondants)} répondants retenus, dont ${nf(P.relies_aux_achats)} reliés à leurs achats par leur numéro de client. ${P.alerte || ""}`;
+  txt("t-profils", T.profils_intro);
+  const lib = Object.fromEntries((P.enonces || []).map(e => [e.code, e.libelle]));
+  $("profils").innerHTML = P.profils.map(p => { const t = (T.profils || {})[p.profil] || {};
+    const ec = Object.entries(p.ecarts_standardises).sort((a, b) => b[1] - a[1]);
+    const plus = ec.filter(e => e[1] >= .4).slice(0, 3), moins = ec.filter(e => e[1] <= -.4).slice(-2).reverse();
+    const a = p.achats || {};
+    return `<div class="card"><h3>${esc(t.nom || p.profil)} <small>${pc(p.part)} des répondants (${nf(p.n)})</small></h3>
+     <p class="desc" style="margin-top:10px">${esc(t.description || "")}</p>
+     ${plus.length ? `<div class="rule"><b style="color:var(--ink)">Plus d'accord que la moyenne :</b> ${plus.map(e => esc(lib[e[0]] || e[0])).join(" · ")}</div>` : ""}
+     ${moins.length ? `<div class="rule"><b style="color:var(--ink)">Moins d'accord :</b> ${moins.map(e => esc(lib[e[0]] || e[0])).join(" · ")}</div>` : ""}
+     ${a.visites_12m_moy != null ? `<div class="stats"><div><b>${nf(a.visites_12m_moy)}</b>visites en 12 mois</div><div><b>${$$(a.depense_12m_moy)}</b>dépensés en 12 mois</div><div><b>${nf(a.n_relies)}</b>reliés aux achats</div></div>
+       <div class="chips">${principal(a.segments).slice(0, 3).map(([k, v]) => `<span class="chip">${esc(k)} · ${pc(v)}</span>`).join("")}</div>` : `<p class="note">${esc(a.note || "")}</p>`}
+     ${(t.citations || []).map(c => `<span class="quote">« ${esc(c)} »</span>`).join("")}</div>`; }).join("");
+  const rp = P.representativite; if (rp) $("representativite").textContent = rp.note + " Répondants : " + principal(rp.repondants).map(([k, v]) => `${k} ${pc(v)}`).join(", ") + ". Ensemble des clients : " + principal(rp.ensemble_clients).map(([k, v]) => `${k} ${pc(v)}`).join(", ") + ". " + (T.representativite || "");
+}
+
+/* Méthode */
+const meth = [["Données", [`Exports de caisse du ${jour(D.meta?.periode?.[0])} au ${jour(D.meta?.periode?.[1])}, nettoyés et pseudonymisés sur l'ordinateur de Comptoir Local. Aucune donnée nominative n'a servi à l'analyse.`, ...(D.journal_preparation || []).filter(l => /Retirées|Retirés|Fusionnées|Remboursements|Commandes de groupe|absents/.test(l))]],
+  ["Groupes de clients", Object.entries(regles).filter(([k]) => k != "date_reference").map(([k, v]) => `${k} : ${v}`)],
+  ["Règles de prudence", [`Aucun groupe de moins de ${D.meta?.taille_min_groupe} clients n'est présenté seul : il est fusionné et signalé.`, "Les comparaisons avant / après sont descriptives : elles ne prouvent pas une cause.", ...(D.profils ? [D.profils.methode] : [])]],
+  ...(T.limites ? [["Limites", T.limites]] : [])];
+$("method").innerHTML = meth.map(([h, l]) => `<div><b>${h}</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("footer").innerHTML = `Comptoir Local · bonjour@comptoirlocal.ca · Rapport produit le ${esc(T.date || D.meta?.calcule_le || "")}. ${esc(T.pied || "")}`;
+</script>
+</body>
+</html>

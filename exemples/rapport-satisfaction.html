@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Boréal · Rapport de satisfaction (démo)</title>
+<meta name="claude:search" content="Rapport de sondage de satisfaction client pour un café-boulangerie fictif, gabarit de Comptoir Local. On y lit le constat principal, trois recommandations, les scores clés (satisfaction, NPS, intention de retour), les critères, les croisements par succursale et moment, et les thèmes des réponses ouvertes. Mise en page de type rapport d'étude, bandeau bleu profond et barres horizontales.">
+<style>
+/* ===== Gabarit Comptoir Local · Rapport « Mesurer la satisfaction » v1 =====
+   Pour un nouveau mandat : ne changer que les objets TEXTE et DATA dans le script en bas. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121619);--panel:light-dark(#f3f5f6,#1b2125);--ink:light-dark(#14191c,#eef1f2);--mute:light-dark(#5b666c,#9aa6ad);
+ --line:light-dark(#dde2e5,#2c353a);--brand:light-dark(#0f3b4c,#0c2f3d);--on-brand:#ffffff;--accent:light-dark(#c4421f,#ff8a66);
+ --s1:light-dark(#257de0,#338ced);--neg:light-dark(#ec4647,#eb6263);--neu:light-dark(#c9ced2,#4a5358);--pos:light-dark(#257de0,#338ced);
+ --q1:light-dark(#cce3fd,#0e3d7e);--q2:light-dark(#84b9f3,#1757ac);--q3:light-dark(#338ced,#2370cd);--q4:light-dark(#1b64be,#519ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:600;max-width:20ch}
+h2{font-size:clamp(22px,3vw,28px);font-weight:600;margin-bottom:6px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{background:var(--brand);color:var(--on-brand);padding:28px 0 36px}
+header .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:.85;margin-bottom:28px}
+header .lede{font-size:18px;opacity:.9;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin-top:30px;background:rgba(255,255,255,.18)}
+.kpi{background:var(--brand);padding:16px 18px 4px 0}
+.kpi b{display:block;font:600 clamp(36px,6vw,56px)/1 "Inter Tight",sans-serif}
+.kpi span{font-size:14px;opacity:.85;display:block;margin-top:6px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);font-size:15px;margin-bottom:22px}
+.recos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;counter-reset:r}
+.reco{background:var(--panel);padding:20px;border-radius:6px}
+.reco h3{margin-bottom:8px}.reco h3::before{counter-increment:r;content:counter(r) ". ";color:var(--accent)}
+.reco p{font-size:15px;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:15px;cursor:default}
+.track{height:14px;background:var(--panel);border-radius:0 4px 4px 0;position:relative}
+.fill{height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.fill.low{background:var(--accent)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.bar small{color:var(--mute);font-size:13px;display:block}
+.mix{display:flex;height:34px;gap:2px;margin:10px 0 8px}
+.mix div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;border-radius:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.heat{display:grid;grid-template-columns:minmax(0,9em) repeat(3,minmax(0,1fr));gap:2px;font-size:14px}
+.heat div{padding:12px 8px;text-align:center}
+.heat .h{color:var(--mute);background:none}
+.heat .c{font:600 20px "Inter Tight",sans-serif;border-radius:3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.flag{font-size:12px;color:var(--accent);font-weight:600;margin-left:6px}
+.theme{padding:12px 0;border-top:1px solid var(--line)}
+.theme q{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;font-size:15px}
+.method b{display:block;font-family:"Inter Tight",sans-serif}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;max-width:240px;z-index:9}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span id="t-agence">Comptoir Local · Recherche client pour les entreprises d'ici</span><span id="t-meta"></span></div>
+ <h1 id="t-titre">Rapport de satisfaction</h1>
+ <p class="lede" id="t-lede"></p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="wrap">
+ <section><h2>Ce qu'on vous recommande</h2><p class="sub" id="t-recos-sub"></p><div class="recos" id="recos"></div></section>
+
+ <section class="two">
+  <div><h2>Les forces et les irritants</h2><p class="sub">Part des clients satisfaits ou très satisfaits, par critère. En orange : sous 60 %.</p><div class="bars" id="attr"></div></div>
+  <div><h2 id="t-nps-h">Recommandation</h2><p class="sub">Note de 0 à 10 : détracteurs (0 à 6), passifs (7 et 8), promoteurs (9 et 10).</p>
+   <div class="mix" id="mix"></div>
+   <div class="legend"><span><i style="background:var(--neg)"></i>Détracteurs</span><span><i style="background:var(--neu)"></i>Passifs</span><span><i style="background:var(--pos)"></i>Promoteurs</span></div>
+   <p class="note" id="t-nps-note"></p>
+  </div>
+ </section>
+
+ <section><h2 id="t-heat-h"></h2><p class="sub" id="t-heat-sub"></p><div class="heat" id="heat"></div><p class="note">Entre parenthèses : nombre de répondants. Sous 30, à lire avec prudence.</p></section>
+
+ <section><h2>Qui est le plus satisfait</h2><p class="sub">Part des clients satisfaits ou très satisfaits de leur dernière visite, selon le profil. ▲ : écart réel avec le reste de la clientèle (test à 95 %).</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Variable de croisement"></div><div class="bars" id="cross"></div><p class="note" id="t-cross-note"></p></section>
+
+ <section class="two">
+  <div><h2>Ce qu'ils changeraient</h2><p class="sub" id="am-sub"></p><div id="am"></div></div>
+  <div><h2>Ce qu'ils apprécient</h2><p class="sub" id="ap-sub"></p><div id="ap"></div></div>
+ </section>
+
+ <section><h2>Méthode et limites</h2><div class="method" id="method"></div></section>
+</main>
+<footer><div class="wrap" id="t-footer"></div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+/* ======== 1. TEXTE : rédigé par Guillaume avec le skill rapport-satisfaction ======== */
+const TEXTE = {
+ client: "Café Boréal", periode: "Vague 1 · novembre 2026", fictif: true,
+ titre: "Vos clients adorent vos produits, mais l'attente du midi vous coûte des points",
+ lede: "Huit clients sur dix sont satisfaits. La qualité des produits et l'accueil font presque l'unanimité. Le point faible est la rapidité du service à l'heure du dîner, surtout à la succursale 2.",
+ recos_sub: "Trois décisions, de la plus payante à la moins urgente.",
+ recos: [
+  {titre: "Désengorger le service du midi", texte: "Seulement 12 % des clients du midi à la succursale 2 sont satisfaits de la rapidité. La rapidité est aussi le critère le plus lié à la satisfaction globale. Pistes : une deuxième caisse de 11 h 30 à 13 h 30, ou la précommande de sandwichs."},
+  {titre: "Justifier le prix plutôt que le baisser", texte: "Un client sur deux juge le rapport qualité-prix satisfaisant, alors que la qualité est saluée par 96 %. Rendre visible ce qui coûte plus cher (ingrédients du Québec, fait sur place) et tester une carte de fidélité."},
+  {titre: "Faire de l'achat local votre message", texte: "C'est la raison la plus citée spontanément pour aimer Café Boréal (31 % des commentaires). Il mérite une place sur l'affichage et les réseaux sociaux."}
+ ],
+ heat_h: "Le midi, la rapidité s'effondre dans les deux succursales",
+ heat_sub: "Part des clients satisfaits de la rapidité du service, selon la succursale et le moment de la visite.",
+ nps_note: "Les détracteurs mentionnent surtout l'attente. Le NPS est moins stable que la satisfaction : à suivre d'une vague à l'autre plutôt qu'à comparer à d'autres entreprises.",
+ cross_note: "L'écart entre les succursales (85 % contre 75 %) n'est pas assez grand pour être certain avec ce nombre de répondants ; on le surveillera à la prochaine vague.",
+ methode: [
+  ["Collecte", "Sondage en ligne LimeSurvey, lien et code QR diffusés par Café Boréal en caisse et sur ses réseaux. Anonyme, français et anglais."],
+  ["Répondants", "260 réponses reçues, 228 retenues après nettoyage (18 incomplètes, 10 trop rapides, 4 en « ligne droite »)."],
+  ["Précision", "Marge d'erreur d'environ ±5 points sur la satisfaction globale (19 fois sur 20). Pas d'échantillon aléatoire : les résultats décrivent les clients qui ont répondu."],
+  ["Confidentialité", "Aucun nom, courriel ni téléphone recueilli. Commentaires caviardés avant analyse. Données détruites 12 mois après l'étude."]
+ ]
+};
+/* ======== 2. DATA : sortie du skill analyse-satisfaction (données agrégées seulement) ======== */
+const DATA = {"n":228,"csat":81.0,"csat_moe":5.0,"nps":36.0,"retour":77.0,"nps_mix":[15,33,52],"attributs":[{"label":"Qualité des produits","pct":96.0,"n":228,"lien":0.19},{"label":"Accueil du personnel","pct":94.0,"n":228,"lien":0.33},{"label":"Propreté des lieux","pct":77.0,"n":228,"lien":0.28},{"label":"Ambiance","pct":77.0,"n":219,"lien":0.27},{"label":"Rapport qualité-prix","pct":54.0,"n":228,"lien":0.29},{"label":"Rapidité du service","pct":52.0,"n":228,"lien":0.43}],"croisements":{"SUCC":[{"label":"Succursale 1","n":129,"csat":85.0,"nps":46.0,"petit":false,"ecart":false},{"label":"Succursale 2","n":99,"csat":75.0,"nps":24.0,"petit":false,"ecart":false}],"MOMENT":[{"label":"Matin","n":103,"csat":85.0,"nps":46.0,"petit":false,"ecart":false},{"label":"Midi","n":84,"csat":68.0,"nps":19.0,"petit":false,"ecart":true},{"label":"Après-midi","n":41,"csat":95.0,"nps":49.0,"petit":false,"ecart":true}],"FREQ":[{"label":"Première visite","n":24,"csat":88.0,"nps":46.0,"petit":true,"ecart":false},{"label":"Quelques fois par année","n":50,"csat":76.0,"nps":22.0,"petit":false,"ecart":false},{"label":"1 à 3 fois par mois","n":73,"csat":77.0,"nps":36.0,"petit":false,"ecart":false},{"label":"Chaque semaine","n":81,"csat":85.0,"nps":43.0,"petit":false,"ecart":false}],"AGE":[{"label":"Moins de 25 ans","n":35,"csat":77.0,"nps":43.0,"petit":false,"ecart":false},{"label":"25 à 39 ans","n":71,"csat":82.0,"nps":39.0,"petit":false,"ecart":false},{"label":"40 à 59 ans","n":73,"csat":78.0,"nps":26.0,"petit":false,"ecart":false},{"label":"60 ans et plus","n":32,"csat":91.0,"nps":53.0,"petit":false,"ecart":false}]},"rapidite":[{"succ":"Succursale 1","moment":"Matin","pct":77.0,"n":56},{"succ":"Succursale 1","moment":"Midi","pct":32.0,"n":50},{"succ":"Succursale 1","moment":"Après-midi","pct":61.0,"n":23},{"succ":"Succursale 2","moment":"Matin","pct":66.0,"n":47},{"succ":"Succursale 2","moment":"Midi","pct":12.0,"n":34},{"succ":"Succursale 2","moment":"Après-midi","pct":56.0,"n":18}],"ameliorer":{"n":157,"themes":[{"theme":"Attente et rapidité","pct":57,"n":89,"citations":["Le service est lent quand c'est plein","Le temps d'attente le midi est trop long"]},{"theme":"Prix et fidélité","pct":15,"n":24,"citations":["Les prix ont beaucoup monté cette année","Le latté est cher pour la taille"]},{"theme":"Places assises","pct":13,"n":20,"citations":["Plus de places assises","Des tables plus grandes pour travailler"]},{"theme":"Choix de produits","pct":11,"n":18,"citations":["Plus d'options sans gluten","Garder des croissants plus tard l'après-midi, il n'en reste plus après 14 h"]},{"theme":"Stationnement","pct":3,"n":4,"citations":["Rien, sauf le stationnement [CODE POSTAL] impossible"]},{"theme":"Personnel et formation","pct":1,"n":2,"citations":["Le gérant [NOM] devrait mieux former les nouveaux"]}]},"apprecie":{"n":144,"themes":[{"theme":"Achat local","pct":31,"n":44,"citations":["Ingrédients du Québec","Une vraie boulangerie de quartier"]},{"theme":"Accueil","pct":26,"n":38,"citations":["On me reconnaît, c'est sympathique","Le personnel souriant"]},{"theme":"Ambiance","pct":26,"n":38,"citations":["L'ambiance tranquille le matin","Le décor chaleureux"]},{"theme":"Qualité des produits","pct":23,"n":33,"citations":["La qualité des viennoiseries","Le pain au levain"]}]}};
+/* ======== Fin des zones à remplir ======== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = TEXTE, D = DATA;
+document.title = `${T.client} · Rapport de satisfaction` + (T.fictif ? " (démo)" : "");
+$("t-meta").textContent = `${T.client} · ${T.periode}` + (T.fictif ? " · données fictives" : "");
+$("t-titre").textContent = T.titre; $("t-lede").textContent = T.lede; $("t-recos-sub").textContent = T.recos_sub;
+$("t-heat-h").textContent = T.heat_h; $("t-heat-sub").textContent = T.heat_sub;
+$("t-nps-note").textContent = T.nps_note; $("t-cross-note").textContent = T.cross_note;
+$("t-footer").textContent = `Préparé par Comptoir Local pour ${T.client}. ` + (T.fictif ? "Exemple de démonstration : entreprise et réponses fictives." : "Document confidentiel.");
+
+const kpis = [[D.csat + " %", `satisfaits de leur dernière visite (±${D.csat_moe} pts)`], [(D.nps > 0 ? "+" : "") + D.nps, "Net Promoter Score (NPS)"],
+ [D.retour + " %", "comptent revenir dans le mois"], [D.n, "répondants retenus"]];
+$("kpis").innerHTML = kpis.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+$("recos").innerHTML = T.recos.map(r => `<div class="reco"><h3>${esc(r.titre)}</h3><p>${esc(r.texte)}</p></div>`).join("");
+
+const bar = (lab, pct, tip, extra = "") => `<div class="bar" data-tip="${esc(tip)}"><span>${esc(lab)}${extra}</span><div class="track"><div class="fill${pct < 60 ? " low" : ""}" style="width:${pct}%"></div></div><span class="v">${Math.round(pct)} %</span></div>`;
+$("attr").innerHTML = D.attributs.map(a => bar(a.label, a.pct, `${a.label} : ${a.pct} % satisfaits (n = ${a.n}). Lien avec la satisfaction globale : ${a.lien.toFixed(2).replace(".", ",")}`)).join("");
+
+const [dn, pa, pr] = D.nps_mix;
+$("t-nps-h").textContent = `Recommandation : NPS de ${D.nps > 0 ? "+" : ""}${D.nps}`;
+$("mix").innerHTML = [[dn, "var(--neg)", "Détracteurs"], [pa, "var(--neu)", "Passifs"], [pr, "var(--pos)", "Promoteurs"]]
+ .map(([v, c, l]) => `<div style="flex:${v};background:${c}${l === "Passifs" ? ";color:var(--ink)" : ""}" data-tip="${l} : ${v} %">${v} %</div>`).join("");
+
+/* Croisement à deux variables : DATA.croisement2 = {cases: [{ligne, colonne, pct, n}]} (ancien format « rapidite » accepté) */
+const C2 = D.croisement2 ? D.croisement2.cases : (D.rapidite || []).map(r => ({ligne: r.succ, colonne: r.moment, pct: r.pct, n: r.n}));
+const cols = [...new Set(C2.map(r => r.colonne))], lignes = [...new Set(C2.map(r => r.ligne))];
+const shade = p => p < 25 ? ["var(--q1)", "var(--ink)"] : p < 50 ? ["var(--q2)", "#0e1a24"] : p < 75 ? ["var(--q3)", "#fff"] : ["var(--q4)", "#fff"];
+$("heat").style.gridTemplateColumns = `minmax(0,9em) repeat(${cols.length},minmax(0,1fr))`;
+$("heat").innerHTML = `<div class="h"></div>` + cols.map(m => `<div class="h">${esc(m)}</div>`).join("") +
+ lignes.map(s => `<div class="h" style="text-align:left">${esc(s)}</div>` + cols.map(m => {
+  const r = C2.find(x => x.ligne === s && x.colonne === m);
+  if (!r) return `<div></div>`;
+  const [bg, fg] = shade(r.pct);
+  return `<div class="c" style="background:${bg};color:${fg}" data-tip="${esc(s)}, ${esc(m)} : ${r.pct} % (n = ${r.n})">${r.pct} %<br><small style="font:400 12px Inter">(${r.n})</small></div>`;
+ }).join("")).join("");
+if (!C2.length) $("heat").closest("section").hidden = true;
+
+/* Libellés des variables de croisement : DATA.variables = {CODE: "Libellé"} ; sinon le code */
+const VARS = Object.fromEntries(Object.keys(D.croisements).map(k => [k, (D.variables || {SUCC: "Succursale", MOMENT: "Moment", FREQ: "Fréquence", AGE: "Âge"})[k] || k]));
+const showCross = k => {
+ document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+ $("cross").innerHTML = D.croisements[k].map(r => bar(r.label, r.csat, `${r.label} : ${r.csat} % satisfaits, NPS ${r.nps > 0 ? "+" : ""}${r.nps} (n = ${r.n})`,
+  (r.ecart ? ` <span class="flag" title="Écart significatif">▲</span>` : "") + `<small>n = ${r.n}${r.petit ? " · prudence" : ""}${r.fusion ? " · groupes fusionnés : " + esc(r.origine.map(o => `${o.label} (${o.n})`).join(" + ")) : ""}</small>`)).join("");
+ try { localStorage.setItem("cl-cross", k) } catch (e) {}
+};
+$("tabs").innerHTML = Object.entries(VARS).map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showCross(b.dataset.k) });
+let k0 = "MOMENT"; try { k0 = localStorage.getItem("cl-cross") || k0 } catch (e) {}
+showCross(D.croisements[k0] ? k0 : Object.keys(D.croisements)[0]);
+
+const themes = (o, id) => {
+ $(id + "-sub").textContent = `${o.n} commentaires, regroupés par thème. Un commentaire peut toucher plusieurs thèmes.`;
+ $(id).innerHTML = o.themes.filter(t => t.n > 0).map(t => `<div class="theme">${bar(t.theme, t.pct, `${t.theme} : ${t.n} commentaires`)}${t.citations.map(c => `<q>${esc(c)}</q>`).join("")}</div>`).join("");
+};
+themes(D.ameliorer, "am"); themes(D.apprecie, "ap");
+$("method").innerHTML = T.methode.map(([t, x]) => `<div><b>${esc(t)}</b>${esc(x)}</div>`).join("");
+
+const tip = $("tip");
+document.addEventListener("pointermove", e => {
+ const el = e.target.closest("[data-tip]");
+ if (!el) { tip.style.opacity = 0; return }
+ tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+ const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport · Tester une idée</title>
+<meta name="claude:search" content="Rapport de test de concept d'un commerce, gabarit de Comptoir Local. On y lit la décision recommandée (lancer, ajuster ou abandonner), les critères fixés avant l'étude, la grille des hypothèses par participant d'entrevue avec citations, l'intention d'achat par variante et par profil, la plage de prix acceptable et les thèmes des réponses ouvertes.">
+<style>
+/* ===== Gabarit Comptoir Local · Rapport « Tester une idée » v1 =====
+   Ne pas modifier à la main. assembler_rapport.R remplace TEXTE (texte.json, rédigé avec Claude)
+   et DATA (resultats.json, produit par calculs.R). Couleurs : charte A (marine et ambre). */
+:root{--marine:#1B2E4B;--ambre:#E39B2D;--ambre-t:#9A5B00;--ink:#16202E;--mute:#5A6473;--creme:#F4F1EA;--neu:#C9CED6;
+ --line:#DDE1E6;--bg:#FFFFFF;--panel:#F7F5F0;--va:#1B2E4B;--vb:#E39B2D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0;font-weight:600}
+h1{font-size:clamp(30px,5vw,46px);max-width:24ch}
+h2{font-size:clamp(23px,3vw,30px);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:72ch}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{background:var(--creme);padding:26px 0 34px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px "Source Serif 4",serif;color:var(--marine)}
+.logo i{width:14px;height:14px;background:var(--ambre);display:inline-block}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:30px}
+.lede{font-size:19px;margin-top:14px;max-width:62ch}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;margin-top:30px;border-radius:8px;overflow:hidden}
+@media(max-width:760px){.verdict{grid-template-columns:1fr}}
+.verdict .dec{background:var(--marine);color:#fff;padding:24px 26px}
+.verdict .dec small{text-transform:uppercase;letter-spacing:.1em;font-size:12px;opacity:.8}
+.verdict .dec b{display:block;font:700 clamp(34px,5vw,48px)/1.05 "Source Serif 4",serif;color:var(--ambre);margin:6px 0 10px}
+.verdict .dec p{margin:0;font-size:16px}
+.verdict .ret{background:#fff;border:1px solid var(--line);border-left:0;padding:24px 26px;display:flex;gap:22px;align-items:center}
+@media(max-width:760px){.verdict .ret{border-left:1px solid var(--line);border-top:0}}
+.verdict .ret b{flex:none;font:700 clamp(38px,6vw,58px)/1 "Source Serif 4",serif;color:var(--ambre-t);white-space:nowrap}
+.verdict .ret p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin-top:26px}
+.kpi b{display:block;font:600 30px/1 "Source Serif 4",serif;color:var(--marine)}
+.kpi span{font-size:14px;color:var(--mute)}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);font-size:15px;margin-bottom:22px}
+.recos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;counter-reset:r}
+.reco{background:var(--panel);padding:20px;border-radius:6px;border-top:4px solid var(--ambre)}
+.reco h3{margin-bottom:8px}.reco h3::before{counter-increment:r;content:counter(r) ". ";color:var(--ambre-t)}
+.reco p{font-size:15px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding:8px}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+.etat{font-weight:600;white-space:nowrap}
+.etat.ok{color:var(--marine)}.etat.non{color:var(--ambre-t)}.etat.na{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.matrice td,.matrice th{text-align:center}
+.matrice td:first-child,.matrice th:first-child{text-align:left}
+.v{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-weight:700;font-size:16px}
+.v.appuie{background:var(--marine);color:#fff}
+.v.nuance{background:#fff;color:var(--marine);border:2px solid var(--marine)}
+.v.contredit{background:var(--ambre);color:var(--ink)}
+.v.non{color:var(--neu);font-weight:400}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 0 18px;align-items:center}
+.legend .v{width:24px;height:24px;font-size:12px;margin-right:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.hyps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px;margin-top:26px}
+.hyp{background:var(--panel);border-radius:6px;padding:20px}
+.hyp .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hyp .tag b{color:var(--ink)}
+.hyp h3{margin:6px 0 10px}
+blockquote{margin:12px 0 0;padding:4px 0 4px 14px;border-left:3px solid var(--ambre);font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;align-items:center;gap:10px;font-size:15px}
+.track{height:14px;position:relative;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%}
+.fill{height:100%;border-radius:0 3px 3px 0}
+.ci{position:absolute;top:50%;height:2px;background:var(--ink);opacity:.55}
+.ci::before,.ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--ink)}
+.ci::after{right:0}
+.seuil{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink)}
+.bar .val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bar .val span{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.masque{color:var(--mute);font-size:14px;font-style:italic}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.meth{columns:2 320px;column-gap:40px;font-size:15px}
+.meth p{break-inside:avoid}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+@media print{section{break-inside:avoid-page}header{background:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="logo"><i></i>Comptoir Local</span><span id="client"></span></div>
+ <h1 id="titre"></h1>
+ <p class="lede" id="lede"></p>
+ <div class="verdict">
+  <div class="dec"><small>Notre recommandation</small><b id="dec_mot"></b><p id="dec_phrase"></p></div>
+  <div class="ret"><b id="ret_chiffre"></b><p id="ret_texte"></p></div>
+ </div>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>Ce que nous recommandons</h2><p class="sub">Trois gestes, dans l'ordre.</p>
+ <div class="recos" id="recos"></div>
+</div></section>
+
+<section id="s_criteres"><div class="wrap">
+ <h2>Les critères fixés avant l'étude</h2><p class="sub" id="criteres_intro"></p>
+ <div class="scroll"><table id="criteres"></table></div>
+</div></section>
+
+<section id="s_entrevues"><div class="wrap">
+ <h2>Ce que disent les entrevues</h2><p class="sub" id="entrevues_intro"></p>
+ <div class="legend">
+  <span><span class="v appuie">✓</span>appuie</span><span><span class="v nuance">~</span>nuance</span>
+  <span><span class="v contredit">✗</span>contredit</span><span><span class="v non">·</span>pas abordé</span>
+ </div>
+ <div class="scroll"><table class="matrice" id="matrice"></table></div>
+ <div class="hyps" id="hyps"></div>
+</div></section>
+
+<section id="s_sondage"><div class="wrap">
+ <h2>Intention d'abonnement</h2><p class="sub" id="sondage_intro"></p>
+ <div class="legend" id="leg_var"></div>
+ <div class="two"><div><h3 style="margin-bottom:14px">Intention ferme (« certainement »), selon le profil</h3><div class="bars" id="b_profil"></div></div>
+  <div><h3 style="margin-bottom:14px">Perception de l'idée</h3><div class="bars" id="b_eval"></div></div></div>
+ <p class="note" id="n_compare"></p>
+</div></section>
+
+<section id="s_prix"><div class="wrap">
+ <h2>Le prix</h2><p class="sub" id="prix_intro"></p>
+ <div class="legend"><span><svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="#1B2E4B" stroke-width="3" stroke-dasharray="6 4"/></svg> trop cher</span>
+  <span><svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="#1B2E4B" stroke-width="3"/></svg> cher</span>
+  <span><svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="#E39B2D" stroke-width="3"/></svg> bonne affaire</span>
+  <span><svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="#E39B2D" stroke-width="3" stroke-dasharray="6 4"/></svg> trop peu cher</span>
+  <span><i style="background:var(--creme);border:1px solid var(--line)"></i>plage acceptable</span></div>
+ <div class="two" id="prix"></div>
+ <p class="note">Méthode Van Westendorp : chaque répondant donne 4 prix (trop cher, cher, bonne affaire, trop peu cher). La plage acceptable va du croisement « trop peu cher / cher » au croisement « trop cher / bonne affaire ».</p>
+</div></section>
+
+<section id="s_themes"><div class="wrap">
+ <h2>Les mots des répondants</h2><p class="sub" id="themes_intro"></p>
+ <div class="two" id="themes"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Méthode</h2>
+ <div class="meth" id="methode"></div>
+</div></section>
+<footer><div class="wrap">Comptoir Local · Recherche client pour les entreprises d'ici · bonjour@comptoirlocal.ca · <span id="pied"></span></div></footer>
+
+<script>
+/* ======== TEXTE : texte.json, rédigé avec le skill rapport-tester ======== */
+const TEXTE = /*TEXTE*/{
+ "titre": "Carte Boréal : à lancer pour les habitués, à un prix plus bas",
+ "client": "Café Boréal (démo fictive)",
+ "date": "15 décembre 2026",
+ "lede": "Les habitués veulent la formule tout compris, mais pas à 35 $. Les clients occasionnels ne s'abonneraient pas : il leur faut autre chose.",
+ "variante_retenue": "A",
+ "decision": {
+  "verdict": "Lancer sous réserve",
+  "phrase": "Lancer la formule tout compris pour les habitués, à 33 $ ou moins, résiliable en tout temps et valable aux deux succursales."
+ },
+ "a_retenir": {
+  "chiffre": "18 %",
+  "texte": "des habitués s'abonneraient « certainement » à la formule tout compris : dans la zone « sous réserve » fixée au départ (15 à 20 %). À 35 $, le prix dépasse leur plage acceptable."
+ },
+ "recos": [
+  {
+   "titre": "Garder les lattes, baisser le prix",
+   "texte": "La formule tout compris convainc le plus d'habitués, mais leur plage acceptable s'arrête à 33 $. Lancer à ce prix ou un peu moins."
+  },
+  {
+   "titre": "Protéger les revenus des clients quotidiens",
+   "texte": "Ceux qui viennent déjà chaque jour paieraient moins sans venir plus. Un café par jour ouvrable, et un suivi des ventes des abonnés pendant trois mois."
+  },
+  {
+   "titre": "Offrir autre chose aux occasionnels",
+   "texte": "Ils forment 57 % des répondants et presque aucun ne s'abonnerait. Une carte de fidélité ou une boîte de viennoiseries du samedi leur parlerait davantage."
+  }
+ ],
+ "criteres_intro": "Fixés avec Café Boréal avant la collecte. La formule tout compris atteint la zone « sous réserve » ; les réserves sont le prix et les conditions.",
+ "entrevues_intro": "Cinq clients volontaires, trois habitués et deux occasionnels. Les entrevues disent pourquoi ; elles ne mesurent pas des proportions.",
+ "hypotheses": {
+  "H1": {
+   "synthese": "Vrai pour les habitués qui prennent des lattes : ils font le calcul tout de suite. Les autres dépensent trop peu pour y gagner.",
+   "citations": [
+    "P01",
+    "P02"
+   ]
+  },
+  "H2": {
+   "synthese": "L'idée générale passe, mais les détails manquent : jours ouvrables ou non, deux cafés le même jour. À écrire noir sur blanc.",
+   "citations": [
+    "P02"
+   ]
+  },
+  "H3": {
+   "synthese": "Le prix plaît à qui prend des lattes, pas à qui prend du filtre : pour lui, c'est sa dépense actuelle.",
+   "citations": [
+    "P05",
+    "P03"
+   ]
+  },
+  "H4": {
+   "synthese": "Risque principal : un client quotidien paierait moins sans acheter plus. Un seul participant achèterait davantage.",
+   "citations": [
+    "P01",
+    "P03"
+   ]
+  },
+  "H5": {
+   "synthese": "Pas un frein si l'abonnement est résiliable en tout temps ; un contrat d'un an ferait fuir.",
+   "citations": [
+    "P03",
+    "P04"
+   ]
+  },
+  "T: La formule doit suivre la boisson habituelle": {
+   "synthese": "Chacun choisit la variante qui correspond à sa boisson. Les deux variantes s'adressent à des clients différents.",
+   "citations": [
+    "P01",
+    "P03"
+   ]
+  },
+  "T: Valable aux deux succursales": {
+   "synthese": "Attendu par les clients qui passent d'une succursale à l'autre.",
+   "citations": [
+    "P05"
+   ]
+  },
+  "T: Une autre formule pour les clients occasionnels": {
+   "synthese": "Les occasionnels proposent eux-mêmes une solution sans engagement.",
+   "citations": [
+    "P02",
+    "P04"
+   ]
+  },
+  "T: Ne plus payer à chaque visite": {
+   "synthese": "Un gain de temps au comptoir, apprécié autant que l'économie.",
+   "citations": [
+    "P03"
+   ]
+  }
+ },
+ "sondage_intro": "Part des répondants qui s'abonneraient « certainement ». Chacun n'a vu qu'une variante.",
+ "prix_intro": "Les habitués jugent 35 $ trop élevé pour la formule tout compris. La formule filtre à 25 $ est à la limite haute de sa plage.",
+ "themes_intro": "Réponses ouvertes codées par thème. Les occasionnels répondent d'abord qu'ils ne viennent pas assez souvent.",
+ "themes_questions": [
+  "REACTION_O",
+  "FREIN_O",
+  "CHANGE_O",
+  "AIME_O"
+ ],
+ "limites": "Clients invités par courriel par Café Boréal : les clients sans fiche à la caisse ne sont pas représentés. Les deux variantes diffèrent par le prix et par la boisson incluse : on ne peut pas séparer les deux effets."
+}/*FIN_TEXTE*/;
+/* ======== DATA : resultats.json, produit par calculs.R (agrégats seulement) ======== */
+const DATA = /*DATA*/{
+  "meta": {
+    "mandat": "Café Boréal (DÉMO FICTIVE)",
+    "forfait": "Hybride",
+    "concept": "Carte Boréal : abonnement café mensuel",
+    "date_calcul": "2026-12-15",
+    "hypotheses": {
+      "H1": "Les habitués trouvent leur dépense de café assez élevée pour qu'un forfait les attire",
+      "H2": "Le concept se comprend sans explication",
+      "H3": "Le prix proposé paraît juste",
+      "H4": "L'abonnement ferait venir plus souvent ou acheter autre chose (pas seulement payer moins)",
+      "H5": "L'engagement mensuel n'est pas un frein majeur"
+    },
+    "criteres": {
+      "certain_lancer": 20,
+      "certain_soft": 15,
+      "certain_abandon": 5,
+      "n_min_decision": 50,
+      "profil_cible": "Habitués (3 fois par semaine ou plus)",
+      "entrevues_majorite": 3
+    },
+    "n_min_groupe": 30
+  },
+  "sondage": {
+    "n": 398,
+    "variantes": [
+      {
+        "code": "A",
+        "libelle": "Tout compris, 35 $ par mois",
+        "prix": 35
+      },
+      {
+        "code": "B",
+        "libelle": "Filtre seulement, 25 $ par mois",
+        "prix": 25
+      }
+    ],
+    "profils": ["Habitués (3 fois par semaine ou plus)", "Occasionnels"],
+    "repartition_profils": [
+      {
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 171,
+        "pct": 43
+      },
+      {
+        "profil": "Occasionnels",
+        "n": 227,
+        "pct": 57
+      }
+    ],
+    "par_variante": [
+      {
+        "variante": "A",
+        "n": 185,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 185,
+            "pct": 7,
+            "ic95": [4.2, 11.7],
+            "moyenne": 2.65
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 185,
+            "pct": 23.2,
+            "ic95": [17.7, 29.8],
+            "moyenne": 2.65
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 185,
+            "pct": 30.8,
+            "ic95": [24.6, 37.8],
+            "moyenne": 3.04
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 185,
+            "pct": 87.6,
+            "ic95": [82, 91.6],
+            "moyenne": 4.18
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 185,
+            "pct": 29.7,
+            "ic95": [23.6, 36.7],
+            "moyenne": 2.89
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 185,
+            "pct": 35.7,
+            "ic95": [29.1, 42.8],
+            "moyenne": 3.17
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 185,
+            "pct": 74.1,
+            "ic95": [67.3, 79.8],
+            "moyenne": 3.95
+          }
+        ],
+        "adoption_estimee": 9.3
+      },
+      {
+        "variante": "B",
+        "n": 213,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 213,
+            "pct": 5.2,
+            "ic95": [2.9, 9],
+            "moyenne": 2.36
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 213,
+            "pct": 13.6,
+            "ic95": [9.6, 18.9],
+            "moyenne": 2.36
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 213,
+            "pct": 22.1,
+            "ic95": [17, 28.1],
+            "moyenne": 2.71
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 213,
+            "pct": 90.1,
+            "ic95": [85.4, 93.5],
+            "moyenne": 4.25
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 213,
+            "pct": 17.4,
+            "ic95": [12.9, 23],
+            "moyenne": 2.56
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 213,
+            "pct": 32.4,
+            "ic95": [26.5, 38.9],
+            "moyenne": 3.12
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 213,
+            "pct": 75.1,
+            "ic95": [68.9, 80.4],
+            "moyenne": 4
+          }
+        ],
+        "adoption_estimee": 6
+      }
+    ],
+    "par_variante_profil": [
+      {
+        "variante": "A",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 71,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 71,
+            "pct": 18.3,
+            "ic95": [11, 28.8],
+            "moyenne": 3.41
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 71,
+            "pct": 54.9,
+            "ic95": [43.4, 66],
+            "moyenne": 3.41
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 71,
+            "pct": 62,
+            "ic95": [50.3, 72.4],
+            "moyenne": 3.8
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 71,
+            "pct": 87.3,
+            "ic95": [77.6, 93.2],
+            "moyenne": 4.1
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 71,
+            "pct": 63.4,
+            "ic95": [51.8, 73.6],
+            "moyenne": 3.79
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 71,
+            "pct": 49.3,
+            "ic95": [38, 60.7],
+            "moyenne": 3.37
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 71,
+            "pct": 76.1,
+            "ic95": [65, 84.5],
+            "moyenne": 3.94
+          }
+        ],
+        "adoption_estimee": 22.9
+      },
+      {
+        "variante": "A",
+        "profil": "Occasionnels",
+        "n": 114,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 114,
+            "pct": 0,
+            "ic95": [0, 3.3],
+            "moyenne": 2.18
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 114,
+            "pct": 3.5,
+            "ic95": [1.4, 8.7],
+            "moyenne": 2.18
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 114,
+            "pct": 11.4,
+            "ic95": [6.8, 18.5],
+            "moyenne": 2.56
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 114,
+            "pct": 87.7,
+            "ic95": [80.4, 92.5],
+            "moyenne": 4.24
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 114,
+            "pct": 8.8,
+            "ic95": [4.8, 15.4],
+            "moyenne": 2.32
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 114,
+            "pct": 27.2,
+            "ic95": [19.9, 36],
+            "moyenne": 3.05
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 114,
+            "pct": 72.8,
+            "ic95": [64, 80.1],
+            "moyenne": 3.96
+          }
+        ],
+        "adoption_estimee": 0.9
+      },
+      {
+        "variante": "B",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 100,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 100,
+            "pct": 11,
+            "ic95": [6.3, 18.6],
+            "moyenne": 2.78
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 100,
+            "pct": 28,
+            "ic95": [20.1, 37.5],
+            "moyenne": 2.78
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 100,
+            "pct": 37,
+            "ic95": [28.2, 46.8],
+            "moyenne": 3.18
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 100,
+            "pct": 92,
+            "ic95": [85, 95.9],
+            "moyenne": 4.28
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 100,
+            "pct": 33,
+            "ic95": [24.6, 42.7],
+            "moyenne": 3.05
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 100,
+            "pct": 35,
+            "ic95": [26.4, 44.7],
+            "moyenne": 3.16
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 100,
+            "pct": 76,
+            "ic95": [66.8, 83.3],
+            "moyenne": 3.99
+          }
+        ],
+        "adoption_estimee": 12.5
+      },
+      {
+        "variante": "B",
+        "profil": "Occasionnels",
+        "n": 113,
+        "mesures": [
+          {
+            "code": "intention",
+            "libelle": "Intention ferme (« certainement »)",
+            "n": 113,
+            "pct": 0,
+            "ic95": [0, 3.3],
+            "moyenne": 1.98
+          },
+          {
+            "code": "intention_top2",
+            "libelle": "Probablement + certainement (pour information)",
+            "n": 113,
+            "pct": 0.9,
+            "ic95": [0.2, 4.8],
+            "moyenne": 1.98
+          },
+          {
+            "code": "attrait",
+            "libelle": "Attrait (beaucoup + énormément)",
+            "n": 113,
+            "pct": 8.8,
+            "ic95": [4.9, 15.5],
+            "moyenne": 2.29
+          },
+          {
+            "code": "EVAL[SQ001]",
+            "libelle": "Je comprends bien ce qui est offert (plutôt + tout à fait d'accord)",
+            "n": 113,
+            "pct": 88.5,
+            "ic95": [81.3, 93.2],
+            "moyenne": 4.22
+          },
+          {
+            "code": "EVAL[SQ002]",
+            "libelle": "Ça répond à un besoin que j'ai (plutôt + tout à fait d'accord)",
+            "n": 113,
+            "pct": 3.5,
+            "ic95": [1.4, 8.7],
+            "moyenne": 2.13
+          },
+          {
+            "code": "EVAL[SQ003]",
+            "libelle": "C'est différent de ce qu'on trouve ailleurs (plutôt + tout à fait d'accord)",
+            "n": 113,
+            "pct": 30.1,
+            "ic95": [22.4, 39.1],
+            "moyenne": 3.08
+          },
+          {
+            "code": "EVAL[SQ004]",
+            "libelle": "Café Boréal pourrait bien l'offrir (plutôt + tout à fait d'accord)",
+            "n": 113,
+            "pct": 74.3,
+            "ic95": [65.6, 81.5],
+            "moyenne": 4
+          }
+        ],
+        "adoption_estimee": 0.2
+      }
+    ],
+    "distribution_intention": [
+      {
+        "variante": "A",
+        "n": 185,
+        "niveaux": [
+          {
+            "code": 1,
+            "libelle": "Certainement pas",
+            "pct": 13
+          },
+          {
+            "code": 2,
+            "libelle": "Probablement pas",
+            "pct": 38.9
+          },
+          {
+            "code": 3,
+            "libelle": "Peut-être",
+            "pct": 24.9
+          },
+          {
+            "code": 4,
+            "libelle": "Probablement",
+            "pct": 16.2
+          },
+          {
+            "code": 5,
+            "libelle": "Certainement",
+            "pct": 7
+          }
+        ]
+      },
+      {
+        "variante": "B",
+        "n": 213,
+        "niveaux": [
+          {
+            "code": 1,
+            "libelle": "Certainement pas",
+            "pct": 16.9
+          },
+          {
+            "code": 2,
+            "libelle": "Probablement pas",
+            "pct": 49.3
+          },
+          {
+            "code": 3,
+            "libelle": "Peut-être",
+            "pct": 20.2
+          },
+          {
+            "code": 4,
+            "libelle": "Probablement",
+            "pct": 8.5
+          },
+          {
+            "code": 5,
+            "libelle": "Certainement",
+            "pct": 5.2
+          }
+        ]
+      }
+    ],
+    "comparaison_variantes": [
+      {
+        "groupe": "Ensemble",
+        "ecart_points": 1.9,
+        "p": 0.436,
+        "significatif": false,
+        "sens": "A"
+      },
+      {
+        "groupe": "Habitués (3 fois par semaine ou plus)",
+        "ecart_points": 7.3,
+        "p": 0.175,
+        "significatif": false,
+        "sens": "A"
+      },
+      {
+        "groupe": "Occasionnels",
+        "ecart_points": 0,
+        "p": null,
+        "significatif": null,
+        "sens": "A"
+      }
+    ],
+    "prix": [
+      {
+        "n": 183,
+        "n_incoherents": 2,
+        "prix_min_acceptable": 25,
+        "prix_optimal": 27.25,
+        "prix_indifference": 30.11,
+        "prix_max_acceptable": 33,
+        "medianes": {
+          "trop_cher": 43,
+          "cher": 34,
+          "aubaine": 26,
+          "trop_bas": 16
+        },
+        "courbes": {
+          "prix": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+          "trop_cher": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 1.1, 2.2, 3.3, 5.5, 7.7, 10.4, 12.6, 18, 25.1, 31.7, 37.7, 44.3, 48.1, 53, 57.4, 60.1, 65.6, 69.4, 72.1, 74.3, 78.1, 82.5, 88, 89.6, 94, 96.7, 98.4, 98.4, 98.4, 98.4, 99.5, 99.5, 100],
+          "cher": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1.6, 2.2, 2.7, 5.5, 10.4, 16.9, 23.5, 30.6, 41, 50.3, 60.1, 70.5, 76.5, 84.2, 88.5, 91.8, 94.5, 96.2, 98.9, 99.5, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+          "aubaine": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 98.9, 97.8, 95.6, 93.4, 89.1, 88.5, 83.6, 75.4, 69.9, 56.8, 47.5, 36.6, 28.4, 19.1, 14.2, 9.3, 5.5, 3.3, 2.2, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "trop_bas": [100, 98.9, 96.2, 94, 88, 82.5, 74.9, 67.2, 61.2, 51.4, 40.4, 32.2, 23.5, 20.2, 13.7, 7.1, 3.8, 3.3, 1.6, 1.1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        "variante": "A",
+        "prix_propose": 35,
+        "dans_la_plage": false
+      },
+      {
+        "n": 211,
+        "n_incoherents": 2,
+        "prix_min_acceptable": 18.25,
+        "prix_optimal": 20.88,
+        "prix_indifference": 22,
+        "prix_max_acceptable": 24.79,
+        "medianes": {
+          "trop_cher": 33,
+          "cher": 25,
+          "aubaine": 19,
+          "trop_bas": 11
+        },
+        "courbes": {
+          "prix": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+          "trop_cher": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.9, 1.9, 2.8, 3.8, 7.1, 10.4, 14.7, 21.8, 28, 35.1, 42.7, 49.3, 58.3, 66.4, 73.9, 81, 85.3, 89.1, 91.9, 93.8, 96.7, 99.1, 99.1, 99.5, 99.5, 99.5, 99.5, 99.5, 99.5, 99.5, 100],
+          "cher": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1.9, 4.3, 9.5, 15.6, 23.2, 30.3, 41.2, 50.2, 61.6, 68.2, 75.4, 82.5, 89.1, 91.9, 94.3, 97.6, 98.6, 99.1, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+          "aubaine": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 99.5, 98.1, 95.3, 91, 84.4, 76.8, 63.5, 53.6, 43.6, 34.6, 23.2, 14.2, 9, 4.3, 2.8, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "trop_bas": [100, 99.5, 98.6, 97.2, 95.3, 90, 83.9, 74.4, 68.2, 51.7, 38.9, 27.5, 21.3, 11.8, 8.5, 4.7, 2.8, 1.9, 0.5, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        "variante": "B",
+        "prix_propose": 25,
+        "dans_la_plage": true
+      }
+    ],
+    "ponderation_adoption": {
+      "certainement": 0.75,
+      "probablement": 0.25
+    },
+    "decision": [
+      {
+        "variante": "A",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 71,
+        "certain_pct": 18.3,
+        "ic95": [11, 28.8],
+        "adoption_estimee": 22.9,
+        "top2_pct": 54.9,
+        "niveau": "lancer_sous_reserve",
+        "verdict": "zone « lancer sous réserve »",
+        "indicatif": false,
+        "n_min_decision": 50
+      },
+      {
+        "variante": "B",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 100,
+        "certain_pct": 11,
+        "ic95": [6.3, 18.6],
+        "adoption_estimee": 12.5,
+        "top2_pct": 28,
+        "niveau": "ajuster",
+        "verdict": "entre les seuils (à ajuster)",
+        "indicatif": false,
+        "n_min_decision": 50
+      }
+    ],
+    "themes": [
+      {
+        "question": "AIME_O",
+        "libelle": "Qu'est-ce qui vous plaît le plus dans cette idée ?",
+        "n_reponses": 250,
+        "themes": [
+          {
+            "theme": "choix de la boisson (latte, filtre)",
+            "n": 82,
+            "pct_repondants": 32.8,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 32
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 50
+              }
+            ]
+          },
+          {
+            "theme": "rapidité, ne plus payer",
+            "n": 68,
+            "pct_repondants": 27.2,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 28
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 40
+              }
+            ]
+          },
+          {
+            "theme": "récompense les habitués",
+            "n": 36,
+            "pct_repondants": 14.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 16
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 20
+              }
+            ]
+          },
+          {
+            "theme": "prix fixe, prix",
+            "n": 32,
+            "pct_repondants": 12.8,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 14
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 18
+              }
+            ]
+          },
+          {
+            "theme": "économie",
+            "n": 31,
+            "pct_repondants": 12.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 14
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 17
+              }
+            ]
+          },
+          {
+            "theme": "service actuel déjà apprécié",
+            "n": 1,
+            "pct_repondants": 0.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "CHANGE_O",
+        "libelle": "Que faudrait-il changer pour que cette idée vous convienne parfaitement ?",
+        "n_reponses": 194,
+        "themes": [
+          {
+            "theme": "formule plus souple (3 cafés, pause, viennoiserie)",
+            "n": 104,
+            "pct_repondants": 53.6,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 48
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 56
+              }
+            ]
+          },
+          {
+            "theme": "refus de l'abonnement ou de l'engagement",
+            "n": 31,
+            "pct_repondants": 16,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 12
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 19
+              }
+            ]
+          },
+          {
+            "theme": "valable aux deux succursales",
+            "n": 31,
+            "pct_repondants": 16,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 13
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 18
+              }
+            ]
+          },
+          {
+            "theme": "application plutôt que carte",
+            "n": 27,
+            "pct_repondants": 13.9,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 8
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 19
+              }
+            ]
+          },
+          {
+            "theme": "autre",
+            "n": 1,
+            "pct_repondants": 0.5,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "FREIN_O",
+        "libelle": "Qu'est-ce qui vous ferait hésiter ?",
+        "n_reponses": 240,
+        "themes": [
+          {
+            "theme": "refus de l'abonnement ou de l'engagement",
+            "n": 87,
+            "pct_repondants": 36.2,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 37
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 50
+              }
+            ]
+          },
+          {
+            "theme": "choix de la boisson (latte, filtre)",
+            "n": 43,
+            "pct_repondants": 17.9,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 25
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 18
+              }
+            ]
+          },
+          {
+            "theme": "pas assez souvent",
+            "n": 37,
+            "pct_repondants": 15.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 8
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 29
+              }
+            ]
+          },
+          {
+            "theme": "valable aux deux succursales",
+            "n": 37,
+            "pct_repondants": 15.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 25
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 12
+              }
+            ]
+          },
+          {
+            "theme": "prix fixe, prix",
+            "n": 35,
+            "pct_repondants": 14.6,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 14
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 21
+              }
+            ]
+          },
+          {
+            "theme": "service actuel déjà apprécié",
+            "n": 1,
+            "pct_repondants": 0.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "HABITUDE_O",
+        "libelle": "Racontez-nous votre dernier achat de café, où que ce soit : où, à quel moment, et pourquoi là ?",
+        "n_reponses": 230,
+        "themes": [
+          {
+            "theme": "habitude : café ailleurs ou à la maison",
+            "n": 132,
+            "pct_repondants": 57.4,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 64
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 68
+              }
+            ]
+          },
+          {
+            "theme": "habitude : Café Boréal sur le chemin",
+            "n": 98,
+            "pct_repondants": 42.6,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 43
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 55
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "question": "REACTION_O",
+        "libelle": "Quelle est votre première réaction ? Écrivez ce qui vous vient en tête.",
+        "n_reponses": 320,
+        "themes": [
+          {
+            "theme": "pas assez souvent",
+            "n": 151,
+            "pct_repondants": 47.2,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 151
+              }
+            ]
+          },
+          {
+            "theme": "économie",
+            "n": 72,
+            "pct_repondants": 22.5,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 72
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 0
+              }
+            ]
+          },
+          {
+            "theme": "rapidité, ne plus payer",
+            "n": 40,
+            "pct_repondants": 12.5,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 40
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 0
+              }
+            ]
+          },
+          {
+            "theme": "refus de l'abonnement ou de l'engagement",
+            "n": 38,
+            "pct_repondants": 11.9,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 38
+              }
+            ]
+          },
+          {
+            "theme": "choix de la boisson (latte, filtre)",
+            "n": 17,
+            "pct_repondants": 5.3,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 17
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 0
+              }
+            ]
+          },
+          {
+            "theme": "enthousiasme",
+            "n": 2,
+            "pct_repondants": 0.6,
+            "par_profil": [
+              {
+                "profil": "Habitués (3 fois par semaine ou plus)",
+                "n": 0
+              },
+              {
+                "profil": "Occasionnels",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "entrevues": {
+    "n": 5,
+    "profils": [
+      {
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "n": 3,
+        "participants": ["P01", "P03", "P05"]
+      },
+      {
+        "profil": "Occasionnels",
+        "n": 2,
+        "participants": ["P02", "P04"]
+      }
+    ],
+    "hypotheses": [
+      {
+        "code": "H1",
+        "libelle": "Les habitués trouvent leur dépense de café assez élevée pour qu'un forfait les attire",
+        "emergente": false,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 2,
+          "nuance": 1,
+          "contredit": 2,
+          "non_abordé": 0
+        },
+        "statut": "partagée",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 2,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 2
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Fois vingt jours, c'est quatre-vingt-sept piastres. Ben là c'est sûr que je le prends."
+          },
+          {
+            "participant": "P02",
+            "profil": "Occasionnels",
+            "verdict": "contredit",
+            "texte": "En semaine je fais mon café à la maison, j'ai une machine."
+          },
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "nuance",
+            "texte": "Moi je prends juste du filtre, alors trente-cinq, c'est à peu près ce que je dépense déjà."
+          },
+          {
+            "participant": "P04",
+            "profil": "Occasionnels",
+            "verdict": "contredit",
+            "texte": "Pour moi, non. Et le vingt-cinq dollars, même chose, je viens trop peu."
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Je paye à peu près quatre-vingts piastres par mois en ce moment."
+          }
+        ]
+      },
+      {
+        "code": "H2",
+        "libelle": "Le concept se comprend sans explication",
+        "emergente": false,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 2,
+          "nuance": 2,
+          "contredit": 0,
+          "non_abordé": 1
+        },
+        "statut": "partagée",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 2,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Tu payes un montant fixe par mois et t'as ton café tous les jours, n'importe lequel, même les lattes."
+          },
+          {
+            "participant": "P02",
+            "profil": "Occasionnels",
+            "verdict": "nuance",
+            "texte": "un café par jour, c'est par jour ouvrable ou les sept jours ? Puis si j'en prends deux le même jour ? Il faudrait l'écrire."
+          },
+          {
+            "participant": "P04",
+            "profil": "Occasionnels",
+            "verdict": "nuance",
+            "texte": "Tu paies chaque mois et tu as droit à un café par jour. Je pense. C'est ça ?"
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Un forfait illimité, mais un café par jour."
+          }
+        ]
+      },
+      {
+        "code": "H3",
+        "libelle": "Le prix proposé paraît juste",
+        "emergente": false,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 2,
+          "nuance": 1,
+          "contredit": 1,
+          "non_abordé": 1
+        },
+        "statut": "partagée",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 2,
+            "contredit": 1
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Ben là c'est sûr que je le prends."
+          },
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "contredit",
+            "texte": "Il n'y a pas de gain pour moi."
+          },
+          {
+            "participant": "P04",
+            "profil": "Occasionnels",
+            "verdict": "nuance",
+            "texte": "Trente-cinq, pour quelqu'un qui vient tous les jours, c'est une aubaine. Pour moi, non."
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "À trente-cinq, c'est réglé."
+          }
+        ]
+      },
+      {
+        "code": "H4",
+        "libelle": "L'abonnement ferait venir plus souvent ou acheter autre chose (pas seulement payer moins)",
+        "emergente": false,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 1,
+          "nuance": 1,
+          "contredit": 1,
+          "non_abordé": 2
+        },
+        "statut": "partagée",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 1,
+            "contredit": 1
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "contredit",
+            "texte": "Mais je viens déjà presque tous les jours, alors pour moi c'est surtout une économie."
+          },
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "je prendrais mon muffin plus souvent, je pense, vu que le café est déjà réglé."
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "nuance",
+            "texte": "Je viendrais pareil, mais je convaincrais probablement [NOM] de s'abonner aussi."
+          }
+        ]
+      },
+      {
+        "code": "H5",
+        "libelle": "L'engagement mensuel n'est pas un frein majeur",
+        "emergente": false,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 0,
+          "nuance": 2,
+          "contredit": 1,
+          "non_abordé": 2
+        },
+        "statut": "partagée",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 0,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 1
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "nuance",
+            "texte": "L'engagement. Si c'est un an, non. Si je peux arrêter quand je veux, oui."
+          },
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "nuance",
+            "texte": "Mais si on me fait signer un contrat d'un an, je décroche."
+          },
+          {
+            "participant": "P04",
+            "profil": "Occasionnels",
+            "verdict": "contredit",
+            "texte": "Je n'aime pas ça, les abonnements, j'en ai déjà trop"
+          }
+        ]
+      },
+      {
+        "code": "T: La formule doit suivre la boisson habituelle",
+        "libelle": "La formule doit suivre la boisson habituelle",
+        "emergente": true,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 3,
+          "nuance": 0,
+          "contredit": 0,
+          "non_abordé": 0
+        },
+        "statut": "évoqué par 3 participant(s)",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 3,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Non, ça ne m'intéresse pas. Je bois des lattes."
+          },
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Vingt-cinq, je sauve une couple de piastres et surtout je n'ai plus à sortir ma carte."
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Non, je ne bois pas de filtre. C'est la trente-cinq ou rien."
+          }
+        ]
+      },
+      {
+        "code": "T: Valable aux deux succursales",
+        "libelle": "Valable aux deux succursales",
+        "emergente": true,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 2,
+          "nuance": 0,
+          "contredit": 0,
+          "non_abordé": 0
+        },
+        "statut": "évoqué par 2 participant(s)",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 2,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P01",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "j'aimerais que ça marche aux deux succursales"
+          },
+          {
+            "participant": "P05",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Ah, et que ça marche aux deux succursales."
+          }
+        ]
+      },
+      {
+        "code": "T: Une autre formule pour les clients occasionnels",
+        "libelle": "Une autre formule pour les clients occasionnels",
+        "emergente": true,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 2,
+          "nuance": 0,
+          "contredit": 0,
+          "non_abordé": 0
+        },
+        "statut": "évoqué par 2 participant(s)",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 0,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 2,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P02",
+            "profil": "Occasionnels",
+            "verdict": "appuie",
+            "texte": "Un abonnement brunch, genre. Je paie d'avance, j'ai ma boîte de six viennoiseries réservée chaque samedi."
+          },
+          {
+            "participant": "P04",
+            "profil": "Occasionnels",
+            "verdict": "appuie",
+            "texte": "Une carte de fidélité, tout simplement. Le dixième café gratuit."
+          }
+        ]
+      },
+      {
+        "code": "T: Ne plus payer à chaque visite",
+        "libelle": "Ne plus payer à chaque visite",
+        "emergente": true,
+        "n_participants": 5,
+        "comptes": {
+          "appuie": 1,
+          "nuance": 0,
+          "contredit": 0,
+          "non_abordé": 0
+        },
+        "statut": "évoqué par 1 participant(s)",
+        "par_profil": [
+          {
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "n": 3,
+            "appuie": 1,
+            "contredit": 0
+          },
+          {
+            "profil": "Occasionnels",
+            "n": 2,
+            "appuie": 0,
+            "contredit": 0
+          }
+        ],
+        "citations": [
+          {
+            "participant": "P03",
+            "profil": "Habitués (3 fois par semaine ou plus)",
+            "verdict": "appuie",
+            "texte": "Ne plus payer à chaque fois."
+          }
+        ]
+      }
+    ],
+    "matrice": [
+      {
+        "participant": "P01",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "verdicts": {
+          "H1": "appuie",
+          "H2": "appuie",
+          "H3": "appuie",
+          "H4": "contredit",
+          "H5": "nuance",
+          "T: La formule doit suivre la boisson habituelle": "appuie",
+          "T: Valable aux deux succursales": "appuie",
+          "T: Une autre formule pour les clients occasionnels": "non abordé",
+          "T: Ne plus payer à chaque visite": "non abordé"
+        }
+      },
+      {
+        "participant": "P02",
+        "profil": "Occasionnels",
+        "verdicts": {
+          "H1": "contredit",
+          "H2": "nuance",
+          "H3": "non abordé",
+          "H4": "non abordé",
+          "H5": "non abordé",
+          "T: La formule doit suivre la boisson habituelle": "non abordé",
+          "T: Valable aux deux succursales": "non abordé",
+          "T: Une autre formule pour les clients occasionnels": "appuie",
+          "T: Ne plus payer à chaque visite": "non abordé"
+        }
+      },
+      {
+        "participant": "P03",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "verdicts": {
+          "H1": "nuance",
+          "H2": "non abordé",
+          "H3": "contredit",
+          "H4": "appuie",
+          "H5": "nuance",
+          "T: La formule doit suivre la boisson habituelle": "appuie",
+          "T: Valable aux deux succursales": "non abordé",
+          "T: Une autre formule pour les clients occasionnels": "non abordé",
+          "T: Ne plus payer à chaque visite": "appuie"
+        }
+      },
+      {
+        "participant": "P04",
+        "profil": "Occasionnels",
+        "verdicts": {
+          "H1": "contredit",
+          "H2": "nuance",
+          "H3": "nuance",
+          "H4": "non abordé",
+          "H5": "contredit",
+          "T: La formule doit suivre la boisson habituelle": "non abordé",
+          "T: Valable aux deux succursales": "non abordé",
+          "T: Une autre formule pour les clients occasionnels": "appuie",
+          "T: Ne plus payer à chaque visite": "non abordé"
+        }
+      },
+      {
+        "participant": "P05",
+        "profil": "Habitués (3 fois par semaine ou plus)",
+        "verdicts": {
+          "H1": "appuie",
+          "H2": "appuie",
+          "H3": "appuie",
+          "H4": "nuance",
+          "H5": "non abordé",
+          "T: La formule doit suivre la boisson habituelle": "appuie",
+          "T: Valable aux deux succursales": "appuie",
+          "T: Une autre formule pour les clients occasionnels": "non abordé",
+          "T: Ne plus payer à chaque visite": "non abordé"
+        }
+      }
+    ],
+    "citations_verifiees": true
+  }
+}/*FIN_DATA*/;
+
+const T = TEXTE, D = DATA, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => x == null ? "–" : String(Math.round(x)).replace(".", ",") + " %";
+const dolr = x => x == null ? "–" : Math.round(x) + " $";
+const dol = x => x == null ? "–" : (Math.round(x * 100) / 100).toLocaleString("fr-CA", {maximumFractionDigits: 2}) + " $";
+const set = (id, v) => { if ($(id)) $(id).textContent = v ?? ""; };
+const hide = id => { if ($(id)) $(id).style.display = "none"; };
+const S = D.sondage, E = D.entrevues, M = D.meta || {};
+const VCOL = {A: "var(--va)", B: "var(--vb)"};
+const vlib = c => ((S && S.variantes || []).find(v => v.code === c) || {}).libelle || c;
+
+set("client", T.client); set("titre", T.titre); set("lede", T.lede); set("pied", T.date);
+set("dec_mot", (T.decision || {}).verdict); set("dec_phrase", (T.decision || {}).phrase);
+set("ret_chiffre", (T.a_retenir || {}).chiffre); set("ret_texte", (T.a_retenir || {}).texte);
+set("criteres_intro", T.criteres_intro); set("entrevues_intro", T.entrevues_intro); set("sondage_intro", T.sondage_intro);
+set("prix_intro", T.prix_intro); set("themes_intro", T.themes_intro);
+document.title = "Rapport · " + (T.client || "Tester une idée");
+
+// Indicateurs
+const k = [];
+if (E) k.push([E.n, "entrevues individuelles"]);
+if (S) k.push([S.n.toLocaleString("fr-CA"), "répondants au sondage"]);
+if (S && S.variantes) k.push([S.variantes.length, S.variantes.length > 1 ? "variantes comparées" : "concept testé"]);
+if (S && S.prix) { const p = S.prix.find(p => !p.masque && p.variante === (T.variante_retenue || p.variante)); if (p) k.push([`${Math.round(p.prix_min_acceptable)} à ${Math.round(p.prix_max_acceptable)} $`, "plage de prix acceptable, " + vlib(p.variante).toLowerCase()]); }
+$("kpis").innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+$("recos").innerHTML = (T.recos || []).map(r => `<div class="reco"><h3>${esc(r.titre)}</h3><p>${esc(r.texte)}</p></div>`).join("");
+
+// Critères
+(function () {
+  const c = M.criteres || {}, rows = [];
+  const ETAT = {lancer: ["ok", "lancer"], lancer_sous_reserve: ["ok", "lancer sous réserve"], ajuster: ["non", "à ajuster"],
+                abandonner: ["non", "abandonner"], non_publie: ["na", "trop peu de répondants"]};
+  if (S && S.decision) S.decision.forEach(d => {
+    const e = ETAT[d.niveau] || ["na", d.verdict];
+    rows.push([`Intention ferme (« certainement ») des ${d.profil.toLowerCase()}, ${vlib(d.variante).toLowerCase()}`,
+      `Lancer à ${c.certain_lancer} % ou plus ; sous réserve de ${c.certain_soft} à ${c.certain_lancer} % ; abandonner sous ${c.certain_abandon} % ; au moins ${c.n_min_decision} répondants`,
+      d.niveau === "non_publie" ? "trop peu de répondants" : `${pct(d.certain_pct)} (${pct(d.ic95[0])} à ${pct(d.ic95[1])}, n = ${d.n})${d.indicatif ? " · indicatif, moins de " + d.n_min_decision + " répondants" : ""}`,
+      d.indicatif && d.niveau !== "non_publie" ? ["na", e[1] + " (indicatif)"] : e]);
+  });
+  if (S && S.prix) S.prix.forEach(p => { if (p.masque) return;
+    rows.push([`Prix proposé, ${vlib(p.variante).toLowerCase()}`, "Dans la plage acceptable",
+      `${dol(p.prix_propose)} ; plage ${dolr(p.prix_min_acceptable)} à ${dolr(p.prix_max_acceptable)}`,
+      p.dans_la_plage ? ["ok", "atteint"] : ["non", "hors plage"]]); });
+  if (E && E.hypotheses) E.hypotheses.filter(h => !h.emergente).forEach(h => {
+    rows.push([`${h.code} · ${h.libelle}`, `Appuyée par ${c.entrevues_majorite} participants sur ${h.n_participants} ou plus`,
+      `${h.comptes.appuie} appuie, ${h.comptes.nuance} nuance, ${h.comptes.contredit} contredit`,
+      h.statut === "appuyée" ? ["ok", "appuyée"] : h.statut === "contredite" ? ["non", "contredite"] : ["na", h.statut]]); });
+  if (!rows.length) return hide("s_criteres");
+  $("criteres").innerHTML = `<tr><th>Critère</th><th>Seuil fixé au cadrage</th><th>Résultat</th><th>État</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="etat ${r[3][0]}">${esc(r[3][1])}</span></td></tr>`).join("");
+})();
+
+// Entrevues
+(function () {
+  if (!E || !E.hypotheses) return hide("s_entrevues");
+  const H = E.hypotheses, sym = {appuie: ["appuie", "✓"], nuance: ["nuance", "~"], contredit: ["contredit", "✗"]};
+  let ne = 0; H.forEach(h => { if (h.emergente) h.court = "★" + (++ne); else h.court = h.code; });
+  $("matrice").innerHTML = `<tr><th>Participant</th>${H.map(h => `<th title="${esc(h.libelle)}">${esc(h.court)}</th>`).join("")}</tr>` +
+    E.matrice.map(m => `<tr><td><b>${esc(m.participant)}</b><br><span style="font-size:13px;color:var(--mute)">${esc(m.profil)}</span></td>` +
+      H.map(h => { const v = m.verdicts[h.code], s = sym[v]; return `<td>${s ? `<span class="v ${s[0]}" title="${esc(v)}">${s[1]}</span>` : `<span class="v non" title="pas abordé">·</span>`}</td>`; }).join("") + "</tr>").join("");
+  const TH = T.hypotheses || {};
+  $("hyps").innerHTML = H.map(h => {
+    const t = TH[h.code] || {}, choix = t.citations || h.citations.slice(0, 2).map(c => c.participant);
+    const cits = choix.map(p => h.citations.find(c => c.participant === p)).filter(Boolean);
+    return `<div class="hyp"><div class="tag"><span>${h.emergente ? esc(h.court) + " · thème apparu en entrevue" : esc(h.code)}</span><b>${esc(h.statut)}</b></div>
+      <h3>${esc(h.libelle)}</h3>${t.synthese ? `<p>${esc(t.synthese)}</p>` : ""}
+      ${cits.map(c => `<blockquote>« ${esc(c.texte)} »<cite>${esc(c.participant)} · ${esc(c.profil)}</cite></blockquote>`).join("")}</div>`;
+  }).join("");
+})();
+
+// Sondage
+function barre(label, m, couleur, seuil, note) {
+  if (!m || m.pct == null) return `<div class="bar"><span>${esc(label)}</span><span class="masque">moins de ${M.n_min_groupe || 30} répondants : non publié</span><span></span></div>`;
+  return `<div class="bar"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${m.pct}%;background:${couleur}"></div>
+    <div class="ci" style="left:${m.ic95[0]}%;width:${m.ic95[1] - m.ic95[0]}%"></div>${seuil != null ? `<div class="seuil" style="left:${seuil}%" title="seuil pour lancer"></div>` : ""}</div>
+    <span class="val">${pct(m.pct)}<span>n = ${m.n}</span></span></div>${note ? `<div class="note" style="margin:-8px 0 0;font-size:13px">${note}</div>` : ""}`;
+}
+(function () {
+  if (!S) { ["s_sondage", "s_prix", "s_themes"].forEach(hide); return; }
+  $("leg_var").innerHTML = S.variantes.map(v => `<span><i style="background:${VCOL[v.code] || "var(--neu)"}"></i>${esc(v.code)} · ${esc(v.libelle)}</span>`).join("") +
+    `<span>trait : marge d'erreur (95 %)</span><span>tirets : seuil pour lancer (${(M.criteres || {}).certain_lancer} %)</span>`;
+  const get = (blk, code) => blk && blk.mesures ? blk.mesures.find(m => m.code === code) : null;
+  let h = "";
+  ["Ensemble"].concat(S.profils).forEach(p => {
+    h += `<div style="font-weight:600;margin-top:6px">${esc(p)}</div>`;
+    S.variantes.forEach(v => {
+      const blk = p === "Ensemble" ? S.par_variante.find(x => x.variante === v.code) : S.par_variante_profil.find(x => x.variante === v.code && x.profil === p);
+      const ok = blk && !blk.masque, t2 = ok ? get(blk, "intention_top2") : null;
+      h += barre(v.code, ok ? get(blk, "intention") : null, VCOL[v.code], (M.criteres || {}).certain_lancer,
+        ok ? `Estimation d'adoption : ${pct(blk.adoption_estimee)} · probablement + certainement : ${pct(t2 && t2.pct)}` : "");
+    });
+  });
+  $("b_profil").innerHTML = h;
+  let e = "";
+  (S.par_variante[0].mesures || []).filter(m => !m.code.startsWith("intention")).forEach(m0 => {
+    e += `<div style="font-weight:600;margin-top:6px">${esc(m0.libelle)}</div>`;
+    S.variantes.forEach(v => { const blk = S.par_variante.find(x => x.variante === v.code); e += barre(v.code, get(blk, m0.code), VCOL[v.code]); });
+  });
+  $("b_eval").innerHTML = e;
+  const cmp = (S.comparaison_variantes || []).filter(c => !c.masque);
+  set("n_compare", cmp.length ? "Écart d'intention ferme entre les variantes : " + cmp.map(c => `${c.groupe.toLowerCase()}, ${String(Math.abs(c.ecart_points)).replace(".", ",")} points en faveur de ${c.sens} (${c.significatif ? "écart significatif" : "écart non significatif"}, 95 %)`).join(" ; ") + "." : "");
+})();
+
+// Prix : courbes Van Westendorp
+(function () {
+  if (!S || !S.prix) return hide("s_prix");
+  const W = 520, Hh = 300, L = 44, R = 16, Tp = 18, B = 40;
+  $("prix").innerHTML = S.prix.map(p => {
+    if (p.masque) return `<div><h3>${esc(vlib(p.variante))}</h3><p class="masque">Moins de ${M.n_min_groupe || 30} réponses de prix valides : non publié.</p></div>`;
+    const c = p.courbes, xs = c.prix, x0 = xs[0], x1 = xs[xs.length - 1];
+    const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => Tp + (100 - v) / 100 * (Hh - Tp - B);
+    const line = (arr, col, dash) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6 4"' : ""} points="${arr.map((v, i) => X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`;
+    const ticks = []; const st = Math.max(5, Math.round((x1 - x0) / 6 / 5) * 5); for (let t = Math.ceil(x0 / st) * st; t <= x1; t += st) ticks.push(t);
+    return `<div><h3>${esc(p.variante)} · ${esc(vlib(p.variante))}</h3><p class="note" style="margin:4px 0 8px">Plage acceptable : <b style="color:var(--ink)">${dolr(p.prix_min_acceptable)} à ${dolr(p.prix_max_acceptable)}</b> · prix proposé : <b style="color:var(--ink)">${dol(p.prix_propose)}</b> (${p.dans_la_plage ? "dans la plage" : "hors plage"}) · n = ${p.n}</p>
+    <div class="chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Courbes de prix, ${esc(vlib(p.variante))}">
+      <rect x="${X(p.prix_min_acceptable)}" y="${Tp}" width="${X(p.prix_max_acceptable) - X(p.prix_min_acceptable)}" height="${Hh - Tp - B}" fill="var(--creme)"/>
+      ${[0, 25, 50, 75, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" font-size="11" fill="var(--mute)" text-anchor="end">${v} %</text>`).join("")}
+      ${ticks.map(t => `<text x="${X(t)}" y="${Hh - B + 16}" font-size="11" fill="var(--mute)" text-anchor="middle">${t} $</text>`).join("")}
+      ${line(c.trop_bas, "var(--ambre)", true)}${line(c.aubaine, "var(--ambre)")}${line(c.cher, "var(--marine)")}${line(c.trop_cher, "var(--marine)", true)}
+      ${p.prix_propose >= x0 && p.prix_propose <= x1 ? `<line x1="${X(p.prix_propose)}" x2="${X(p.prix_propose)}" y1="${Tp - 6}" y2="${Hh - B}" stroke="var(--ink)" stroke-width="2"/><text x="${X(p.prix_propose)}" y="${Tp - 9}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">prix proposé ${dol(p.prix_propose)}</text>` : ""}
+    </svg></div></div>`;
+  }).join("");
+})();
+
+// Thèmes des réponses ouvertes
+(function () {
+  if (!S || !S.themes || !S.themes.length) return hide("s_themes");
+  const ordre = T.themes_questions || S.themes.map(q => q.question);
+  $("themes").innerHTML = ordre.map(code => S.themes.find(q => q.question === code)).filter(Boolean).map(q =>
+    `<div><h3 style="margin-bottom:4px">${esc(q.libelle)}</h3><p class="note" style="margin:0 0 12px">${q.n_reponses} réponses ; une réponse peut toucher plus d'un thème.</p><div class="bars">` +
+    q.themes.filter(t => t.theme !== "autre").slice(0, 5).map(t => `<div class="bar"><span>${esc(t.theme)}</span><div class="track"><div class="fill" style="width:${t.pct_repondants}%;background:var(--marine)"></div></div><span class="val">${pct(t.pct_repondants)}<span>${t.n} rép.</span></span></div>`).join("") +
+    `</div></div>`).join("");
+})();
+
+// Méthode
+(function () {
+  const m = [];
+  if (E) m.push(`<p><b>Entrevues.</b> ${E.n} entrevues individuelles de 45 minutes en visioconférence, avec des clients volontaires (${(E.profils || []).map(p => p.n + " " + p.profil.toLowerCase()).join(", ")}). Transcriptions anonymisées avant l'analyse ; chaque citation a été vérifiée mot pour mot. Avec ${E.n} participants, les entrevues expliquent le « pourquoi » : elles ne mesurent pas des proportions.</p>`);
+  if (S) m.push(`<p><b>Sondage.</b> ${S.n} répondants retenus, invités par ${esc(T.client || "l'entreprise")} parmi ses clients. ${S.variantes.length > 1 ? "Chaque répondant a vu une seule variante, tirée au hasard. " : ""}Aucun pourcentage n'est publié pour un groupe de moins de ${M.n_min_groupe || 30} répondants. Marges d'erreur à 95 %.</p>`);
+  if (S) { const c = M.criteres || {}, w = S.ponderation_adoption || {certainement: .75, probablement: .25};
+    m.push(`<p><b>Intention d'achat.</b> Mesurée sur 5 points, de « certainement pas » à « certainement ». Seul « certainement » compte pour la décision : « probablement » engage peu. Les décisions s'appuient sur au moins ${c.n_min_decision || 50} répondants du profil cible par variante. L'estimation d'adoption additionne ${Math.round(w.certainement * 100)} % des « certainement » et ${Math.round(w.probablement * 100)} % des « probablement » : c'est un ordre de grandeur, pas une prévision de ventes. L'intention déclarée surestime l'achat réel, surtout chez des clients qui ont choisi de répondre.</p>`); }
+  m.push(`<p><b>Décision.</b> Les hypothèses et les seuils de décision ont été fixés avec ${esc(T.client || "l'entreprise")} avant la collecte, pour éviter de lire les résultats après coup selon ce qu'on espérait.</p>`);
+  if (T.limites) m.push(`<p><b>Limites.</b> ${esc(T.limites)}</p>`);
+  m.push(`<p><b>Confidentialité.</b> Aucun nom ni coordonnée n'a été transmis à l'outil d'analyse. Les enregistrements sont détruits à la fin du mandat.</p>`);
+  $("methode").innerHTML = m.join("");
+})();
+</script>
+</body>
+</html>
