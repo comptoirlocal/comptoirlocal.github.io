@@ -42,6 +42,30 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .hero p{font-size:21px;color:var(--gris);max-width:660px}
 .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .actions span{color:var(--gris)}
+/* services : cartes qui remontent dans le haut de page */
+header.vedette .hero{padding-bottom:180px}
+#services{padding-top:0;background:linear-gradient(var(--creme) 0 130px,var(--blanc) 130px)}
+#services .wrap{margin-top:-130px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lien-forfaits{font-weight:600}
+#services .carte{padding:0;border:0;border-top:5px solid var(--ambre);box-shadow:0 10px 30px rgba(27,46,75,.14);gap:0}
+#services .haut{background:var(--marine);color:var(--blanc);padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+#services .haut .num{color:var(--ambre)}
+#services .haut .prix{margin:0;padding:0;border:0;color:#D6DCE6;font-weight:400;font-size:16px}
+#services .haut .prix b{color:var(--blanc);font-weight:700}
+#services .corps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+#services .corps .btn{margin-top:auto;text-align:center;font-size:16px;padding:12px 18px}
+/* exemple : un paquet de pages par forfait */
+.pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.pq{display:flex;flex-direction:column;gap:10px}
+.deck{position:relative;aspect-ratio:16/9;margin:10px 14px 18px 0}
+.deck figure{position:absolute;inset:0;margin:0;background:var(--blanc);border:1px solid var(--ligne);box-shadow:0 8px 26px rgba(27,46,75,.16);transition:transform .2s}
+.deck figure:first-child{transform:translate(14px,-10px) rotate(2.5deg)}
+.pq:hover .deck figure:first-child{transform:translate(22px,-14px) rotate(4deg)}
+.deck img{display:block;width:100%;height:auto}
+.pq ul{margin:0;padding-left:20px;color:var(--gris);font-size:16px}
+.pq a{font-weight:600}
+@media (prefers-reduced-motion:reduce){.deck figure{transition:none}}
 /* sections */
 section{padding:88px 0}
 .tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
@@ -54,24 +78,25 @@ section{padding:88px 0}
 .carte li{margin:4px 0}
 .prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
 .creme{background:var(--creme)}
-/* étapes */
-.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:e;list-style:none;padding:0;margin:0}
-.etapes li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:3px solid var(--marine)}
-.etapes li::before{counter-increment:e;content:counter(e);font-family:var(--titre);font-size:34px;font-weight:700;color:var(--marine);line-height:1}
-.etapes strong{font-size:19px}
-.etapes span{color:var(--gris)}
+/* méthode : frise verticale */
+.frise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.frise .tete{margin:0}
+.prixfixe{background:var(--creme);border-left:4px solid var(--ambre);padding:14px 18px;font-size:16px;color:var(--encre)!important}
+.fl{list-style:none;margin:0;padding:0;position:relative;counter-reset:f}
+.fl::before{content:"";position:absolute;left:17px;top:18px;bottom:40px;width:2px;background:var(--neutre)}
+.fl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative;counter-increment:f}
+.fl li:last-child{padding-bottom:0}
+.fl li::before{content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--marine);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;position:relative}
+.fl li:last-child::before{background:var(--ambre);color:var(--encre)}
+.fl div{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;padding-top:6px}
+.fl div span{flex-basis:100%}
+#methode{padding:64px 0}
+.fl em{font-style:normal;font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.fl strong{font-size:18px}
+.fl span{color:var(--gris);font-size:16px}
+@media (max-width:800px){.frise{grid-template-columns:1fr;gap:28px}}
 /* exemple */
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
-.retenir{background:var(--marine);color:var(--blanc);padding:34px;display:flex;flex-direction:column;gap:14px}
-.retenir .lab{font-size:13px;font-weight:700;letter-spacing:.1em}
-.retenir .chiffre{font-family:var(--titre);font-size:88px;font-weight:700;line-height:1;color:var(--ambre)}
-.retenir .phrase{font-size:22px;font-weight:600;line-height:1.35}
-.retenir .reco{color:#D6DCE6;font-size:17px}
-.barres{display:flex;flex-direction:column;gap:14px}
-.barre{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center;font-size:16px}
-.barre .fond{height:22px;background:var(--creme)} .barre .val{height:22px;background:var(--neutre)}
-.barre.fort{font-weight:700} .barre.fort .val{background:var(--marine)}
-.barre b,.barre span:last-child{text-align:right}
 .note{font-size:14px;color:var(--gris)}
 /* IA */
 .ia{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
@@ -80,11 +105,18 @@ section{padding:88px 0}
 .ia .avec{background:var(--marine);color:var(--blanc)}
 .ia .avec .sur{color:var(--ambre)}
 .ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
-/* engagements */
-.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
-.engag div{display:flex;flex-direction:column;gap:8px}
-.engag strong{font-size:19px}
-.engag span{color:var(--gris)}
+/* engagements : chemin des données */
+.flux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.flux li{position:relative;padding:24px 34px 24px 44px;margin-left:-14px;background:var(--creme);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.flux li:first-child{margin-left:0;padding-left:26px;background:var(--marine);color:var(--blanc);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.flux .ou{font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.flux li:first-child .ou{color:var(--ambre)} .flux li:first-child .d{color:#D6DCE6}
+.flux strong{font-family:var(--titre);font-size:21px;line-height:1.2}
+.flux .d{font-size:16px;color:var(--gris)}
+.flux .tag{margin-top:6px;align-self:flex-start;font-size:13px;font-weight:700;background:var(--ambre);color:var(--encre);padding:3px 10px;border-radius:20px}
+.plus{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ligne);font-size:16px;align-items:baseline}
+.plus .pol{margin-left:auto;font-size:15px}
+@media (max-width:860px){.flux{grid-template-columns:1fr;gap:6px}.flux li,.flux li:first-child{clip-path:none;margin:0;padding:22px}.plus .pol{margin-left:0}}
 .bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
 .bio div{display:flex;flex-direction:column;gap:10px}
@@ -100,12 +132,12 @@ section{padding:88px 0}
 .contact ol.questions{color:var(--blanc);margin:0 0 24px;padding-left:1.4em;line-height:1.7;max-width:720px}
 footer{padding:28px 0;font-size:15px;color:var(--gris)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:600px){ body{font-size:17px} section{padding:64px 0} .barre{grid-template-columns:120px 1fr 44px;font-size:15px} .retenir .chiffre{font-size:68px} }
+@media (max-width:600px){ body{font-size:17px} section{padding:64px 0} }
 </style>
 </head>
 <body>
 
-<header>
+<header class="vedette">
   <div class="wrap">
     <nav aria-label="Navigation principale">
       <a class="logo" href="#"><i></i><span>Comptoir Local</span></a>
@@ -123,6 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Sondages, entrevues, analyse de vos ventes et données publiques, pour les PME du Québec. Un processus clair et un rapport qui va droit à l'essentiel.</p>
       <div class="actions">
         <a class="btn" href="#contact">Décrire votre projet</a>
+        <a class="lien-forfaits" href="#services">Voir les 3 forfaits ↓</a>
         <span>bonjour@comptoirlocal.ca</span>
       </div>
     </div>
@@ -132,44 +165,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section id="services">
   <div class="wrap">
-    <div class="tete">
-      <span class="sur">Services</span>
-      <h2>Trois façons de vous aider</h2>
-      <p>Des forfaits au contenu défini, pour savoir dès le départ ce que vous recevez, quand et à quel prix.</p>
-    </div>
+    <h2 class="vh">Trois façons de vous aider</h2>
     <div class="grille3">
       <article class="carte">
-        <span class="num">01</span>
-        <h3>Comprendre ses clients</h3>
+        <div class="haut"><span class="num">01</span><h3>Comprendre ses clients</h3><p class="prix">Prix fixe, à partir de <b>2&nbsp;900&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Qui sont vos clients, ce qu'ils achètent, quand ils reviennent et qui vous perdez.</p>
         <ul>
           <li>Analyse de vos ventes et de votre base clients</li>
           <li>Portrait du marché autour de vous (recensement)</li>
           <li>En option : un sondage pour dresser des profils de clients</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 2&nbsp;900&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">02</span>
-        <h3>Mesurer la satisfaction</h3>
+        <div class="haut"><span class="num">02</span><h3>Mesurer la satisfaction</h3><p class="prix">Prix fixe, à partir de <b>3&nbsp;600&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Un sondage bien construit, un score clair et les irritants à régler en premier.</p>
         <ul>
           <li>Questionnaire, collecte et analyse</li>
           <li>Indicateurs de satisfaction et de recommandation</li>
           <li>Ensuite, si vous le souhaitez : la même mesure une fois par an, pour voir ce qui a changé (2&nbsp;400&nbsp;$ par mesure, sans engagement pour les années suivantes)</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 3&nbsp;600&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">03</span>
-        <h3>Tester une idée</h3>
+        <div class="haut"><span class="num">03</span><h3>Tester une idée</h3><p class="prix">Prix fixe, à partir de <b>4&nbsp;400&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Valider un produit, un service ou un changement avant d'investir.</p>
         <ul>
           <li>Six entrevues individuelles avec vos clients, en visioconférence</li>
           <li>Une recommandation : aller plus loin, ajuster d'abord, ou ne pas aller plus loin en l'état</li>
           <li>Ou, si vous pouvez écrire à assez de clients : un sondage jugé selon une règle de décision fixée d'avance, suivi de cinq entrevues pour comprendre le pourquoi (5&nbsp;900&nbsp;$)</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 4&nbsp;400&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
     </div>
   </div>
@@ -182,41 +214,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Un rapport qui se lit en dix minutes</h2>
       <p>L'essentiel d'abord, puis les détails. Chaque constat est accompagné d'une recommandation concrète.</p>
     </div>
-    <div class="deux">
-      <div class="retenir">
-        <span class="lab">À RETENIR</span>
-        <span class="chiffre">57 %</span>
-        <p class="phrase">des commentaires sur ce qu'il faudrait améliorer portent sur l'attente.</p>
-        <p class="reco">Recommandation : une deuxième caisse de 11&nbsp;h&nbsp;30 à 13&nbsp;h&nbsp;30, ou la précommande des sandwichs.</p>
-      </div>
-      <div class="barres" role="img" aria-label="Graphique : attente et rapidité 57 %, prix et fidélité 15 %, places assises 13 %, choix de produits 11 %, stationnement 3 %">
-        <h3>L'attente domine les commentaires</h3>
-        <p class="note">Part des commentaires d'amélioration qui portent sur chaque thème (n = 157)</p>
-        <div class="barre fort"><span>Attente et rapidité</span><div class="fond"><div class="val" style="width:95%"></div></div><span>57 %</span></div>
-        <div class="barre"><span>Prix et fidélité</span><div class="fond"><div class="val" style="width:25%"></div></div><span>15 %</span></div>
-        <div class="barre"><span>Places assises</span><div class="fond"><div class="val" style="width:22%"></div></div><span>13 %</span></div>
-        <div class="barre"><span>Choix de produits</span><div class="fond"><div class="val" style="width:18%"></div></div><span>11 %</span></div>
-        <div class="barre"><span>Stationnement</span><div class="fond"><div class="val" style="width:5%"></div></div><span>3 %</span></div>
-        <p class="note">Exemple fictif : Café Boréal, café-boulangerie à deux succursales.</p>
-      </div>
+    <div class="pqs">
+      <article class="pq">
+        <div class="deck"><figure><img src="images/rapports/comprendre_2.jpg" alt="Quand ils viennent, heure par heure" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/comprendre_1.jpg" alt="Vos clients en six groupes, et ce que chacun rapporte" width="1280" height="720" loading="lazy"></figure></div>
+        <h3>Comprendre ses clients</h3>
+        <ul><li>Vos clients en six groupes, et ce que chacun rapporte</li><li>Quand ils viennent, heure par heure</li></ul>
+        <a href="exemples/rapport-comprendre.html">Voir le rapport complet →</a>
+      </article>
+      <article class="pq">
+        <div class="deck"><figure><img src="images/rapports/satisfaction_2.jpg" alt="Où la satisfaction décroche, par succursale et moment de la journée" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/satisfaction_1.jpg" alt="Les forces, les irritants et le score de recommandation" width="1280" height="720" loading="lazy"></figure></div>
+        <h3>Mesurer la satisfaction</h3>
+        <ul><li>Les forces, les irritants et le score de recommandation</li><li>Où la satisfaction décroche, par succursale et moment de la journée</li></ul>
+        <a href="exemples/rapport-satisfaction.html">Voir le rapport complet →</a>
+      </article>
+      <article class="pq">
+        <div class="deck"><figure><img src="images/rapports/tester_4.jpg" alt="Le prix que vos clients jugent acceptable" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/tester_0.jpg" alt="Trois gestes recommandés, dans l'ordre" width="1280" height="720" loading="lazy"></figure></div>
+        <h3>Tester une idée</h3>
+        <ul><li>Trois gestes recommandés, dans l'ordre</li><li>Le prix que vos clients jugent acceptable</li></ul>
+        <a href="exemples/rapport-tester.html">Voir le rapport complet →</a>
+      </article>
     </div>
+    <p class="note" style="margin-top:24px">Exemples fictifs tirés de nos rapports de démonstration : Café Boréal, café-boulangerie à deux succursales.</p>
   </div>
 </section>
 
 <section id="methode">
-  <div class="wrap">
+  <div class="wrap frise">
     <div class="tete">
       <span class="sur">Méthode</span>
       <h2>Un processus clair, du premier appel au rapport</h2>
+      <p>Cinq étapes, sans surprise : vous savez à chaque moment ce qui s'en vient et ce que ça coûte.</p>
+      <p class="prixfixe"><strong>Prix fixe</strong>, annoncé dans la proposition avant de commencer. Le délai dépend du forfait et de la collecte.</p>
     </div>
-    <ol class="etapes">
-      <li><strong>Un courriel</strong><span>Quelques lignes <a href="#contact">à bonjour@comptoirlocal.ca</a> sur votre besoin et la décision à prendre.</span></li>
-      <li><strong>Un appel de 30 minutes</strong><span>Gratuit et sans engagement, pour préciser le projet.</span></li>
-      <li><strong>Une proposition d'une page</strong><span>Sous 48 heures : contenu, échéancier et prix fixe.</span></li>
-      <li><strong>Collecte et analyse</strong><span>Vous envoyez à vos clients le lien du sondage ou l'invitation aux entrevues ; nous faisons le reste.</span></li>
-      <li><strong>Rapport et présentation</strong><span>Les constats, les recommandations et une rencontre pour en discuter.</span></li>
+    <ol class="fl">
+      <li><div><strong>Un courriel</strong><em>Pour commencer</em><span>Quelques lignes <a href="#contact">à bonjour@comptoirlocal.ca</a> sur votre besoin et la décision à prendre.</span></div></li>
+      <li><div><strong>Un appel</strong><em>30 minutes, gratuit</em><span>Sans engagement, pour préciser le projet.</span></div></li>
+      <li><div><strong>Une proposition d'une page</strong><em>Sous 48 heures</em><span>Contenu, échéancier et prix fixe.</span></div></li>
+      <li><div><strong>Collecte et analyse</strong><em>Selon le forfait</em><span>Vous envoyez à vos clients le lien du sondage ou l'invitation aux entrevues ; nous faisons le reste.</span></div></li>
+      <li><div><strong>Rapport et présentation</strong><em>À la fin</em><span>Les constats, les recommandations et une rencontre pour en discuter.</span></div></li>
     </ol>
-    <p class="note" style="margin-top:28px">Le délai dépend du forfait et de la collecte ; il est fixé dans la proposition.</p>
   </div>
 </section>
 
@@ -252,13 +288,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="sur">Nos engagements</span>
       <h2>Vos clients restent vos clients</h2>
     </div>
-    <div class="engag">
-      <div><strong>Vous envoyez les invitations</strong><span>Le lien du sondage ou de l'invitation aux entrevues part de chez vous : nous ne recevons pas votre liste d'envoi. Seuls les clients qui s'inscrivent à une entrevue nous donnent leur nom et leur courriel, pour la planifier. Vous ne recevez pas la liste des participants.</span></div>
-      <div><strong>Aucune coordonnée dans vos fichiers</strong><span>Pour l'analyse de vos ventes, vous préparez vos fichiers avec un outil fourni, qui retire sur votre ordinateur les noms, courriels, téléphones et adresses. Nous recevons des numéros de clients : ces fichiers sont pseudonymisés, pas anonymes.</span></div>
-      <div><strong>Personne n'est reconnaissable</strong><span>Les résultats d'un sondage portent sur des groupes d'au moins 30 personnes. Les entrevues sont rapportées sans nom, et les citations ne permettent pas de reconnaître la personne. Vous ne recevez jamais une liste de clients ni les réponses une à une.</span></div>
-      <div><strong>Prix fixe</strong><span>Le prix de la proposition ne change pas sans votre accord écrit.</span></div>
-      <div><strong>En français et en anglais</strong><span>Les deux langues sont incluses dans chaque forfait, sans frais : questionnaire, invitations et entrevues dans la langue de vos clients, et rapport dans la langue de votre choix.</span></div>
-    </div>
+    <ol class="flux">
+      <li><span class="ou">Chez vous</span><strong>Votre liste de clients</strong><span class="d">Vous envoyez vous-même les invitations. Un outil retire les noms, courriels et téléphones de vos fichiers, sur votre ordinateur.</span><span class="tag">Ne quitte jamais votre commerce</span></li>
+      <li><span class="ou">Chez nous</span><strong>Des réponses sans coordonnées</strong><span class="d">Nous recevons des réponses et des numéros de clients, jamais votre liste. Seuls ceux qui s'inscrivent à une entrevue nous laissent leur nom, pour la planifier.</span><span class="tag">Aucune liste de clients</span></li>
+      <li><span class="ou">Dans le rapport</span><strong>Des groupes, pas des personnes</strong><span class="d">Au moins 30 personnes par groupe, citations sans nom. Vous ne recevez jamais les réponses une à une.</span><span class="tag">Personne n'est reconnaissable</span></li>
+    </ol>
+    <div class="plus"><p><strong>Prix fixe</strong> : il ne change pas sans votre accord écrit</p><p><strong>En français et en anglais</strong> : les deux langues incluses dans chaque forfait</p><p class="pol"><a href="confidentialite.html">Tous les détails dans notre politique de confidentialité</a></p></div>
   </div>
 </section>
 
@@ -267,17 +302,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="tete" style="margin-bottom:0">
       <span class="sur">À propos</span>
       <h2>Une recherche à la mesure des PME</h2>
-      <p>Comptoir Local met les méthodes des grandes équipes de recherche à la portée des commerces et des PME du Québec, avec un processus simple et un prix fixe annoncé avant de commencer.</p>
+      <p>Comptoir Local met des méthodes de recherche éprouvées à la portée des commerces et des PME du Québec, avec un processus simple et un prix fixe annoncé avant de commencer.</p>
     </div>
     <div class="bio">
       <!-- PHOTO : <img class="photo" src="guillaume.jpg" alt="Guillaume Bergerot"> -->
       <div>
         <strong>Guillaume Bergerot</strong>
         <span class="note">Fondateur · M. Sc. HEC Montréal, marketing et comportement du consommateur</span>
-        <p>Je travaille en recherche utilisateur et consommateur depuis plus de 10 ans : sondages à grande échelle (plusieurs dizaines de milliers de réponses), entrevues, groupes de discussion et autres méthodes qualitatives.</p>
-        <p>En fondant Comptoir Local, j'ai voulu mettre ces méthodes, celles que j'ai pratiquées comme celles que j'ai vues à l'œuvre, au service des petites et moyennes entreprises d'ici, à un coût qui leur convient.</p>
-        <p>Des commerces en bonne santé, ce sont des quartiers vivants et attrayants. Ma contribution : vous aider à prendre des décisions plus éclairées, en comprenant ce que vos clients aiment, ce qui les dérange et ce qui les ferait revenir.</p>
-        <p>Vous pouvez continuer à faire ce que vous savez faire de mieux. Je m'occupe de cette partie-là.</p>
+        <p>Je travaille en recherche utilisateur et consommateur depuis plus de 10 ans : sondages, entrevues, groupes de discussion.</p>
+        <p>J'ai fondé Comptoir Local pour mettre ces méthodes au service des PME d'ici, à un coût qui leur convient.</p>
+        <p>J'aime les commerces de quartier et je veux qu'ils restent en santé. Je vous aide à savoir ce que vos clients aiment, ce qui les dérange et ce qui les ferait revenir.</p>
+        <p>Vous connaissez votre commerce mieux que personne. Mon travail, c'est de vous apporter ce que vos clients ne vous disent pas toujours.</p>
       </div>
     </div>
   </div>
