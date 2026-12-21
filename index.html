@@ -66,16 +66,27 @@ header.vedette .hero{padding-bottom:180px}
 #services .corps .option{margin:12px 26px 0}
 #services .corps .btn{margin:20px 26px 26px;align-self:end}
 #services .corps .btn{text-align:center;font-size:16px;padding:12px 18px}
-/* exemple : un paquet de pages par forfait */
-.pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.pq{display:flex;flex-direction:column;gap:10px}
-.deck{position:relative;aspect-ratio:16/9;margin:10px 14px 18px 0}
-.deck figure{position:absolute;inset:0;margin:0;background:var(--blanc);border:1px solid var(--ligne);box-shadow:0 8px 26px rgba(27,46,75,.16);transition:transform .2s}
-.deck figure:first-child{transform:translate(14px,-10px) rotate(2.5deg)}
-.pq:hover .deck figure:first-child{transform:translate(22px,-14px) rotate(4deg)}
-.deck img{display:block;width:100%;height:auto}
-.pq ul{margin:0;padding-left:20px;color:var(--gris);font-size:16px}
-.pq a{font-weight:600}
+/* exemple : carrousel, une page au centre */
+#exemple{overflow-x:clip}
+.scene{position:relative;aspect-ratio:16/9;width:min(74%,760px);margin:8px auto 0}
+.scene figure{position:absolute;inset:0;margin:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s,filter .55s;cursor:pointer;background:var(--blanc);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(27,46,75,.22)}
+.scene img{display:block;width:100%;height:auto}
+.scene figure[data-pos="0"]{z-index:3;cursor:default}
+.scene figure[data-pos="-1"]{transform:translateX(-72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
+.scene figure[data-pos="1"]{transform:translateX(72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
+.scene figure.cache{opacity:0;pointer-events:none;transform:scale(.6);z-index:1}
+.legende{text-align:center;margin:22px 0 0;min-height:56px}
+.legende .tag{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte)}
+.legende b{display:block;font-family:var(--titre);font-size:22px;font-weight:600}
+.points{display:flex;justify-content:center;gap:10px;margin-top:16px;align-items:center}
+.points .pt{width:10px;height:10px;border-radius:5px;border:0;background:#C9CED6;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.points .pt[aria-current="true"]{width:34px;background:var(--marine)}
+.scn-fl{width:46px;height:46px;margin:0 14px;border-radius:50%;border:1.5px solid var(--marine);background:var(--blanc);color:var(--marine);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.scn-fl:hover{background:var(--marine);color:var(--blanc)}
+.scn-fl svg{width:18px;height:18px}
+.points button:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+@media (max-width:600px){.scene{width:86%}.scn-fl{margin:0 6px;width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.scene figure{transition:none}}
 @media (prefers-reduced-motion:reduce){.deck figure{transition:none}}
 /* sections */
 section{padding:88px 0}
@@ -208,26 +219,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Un rapport qui se lit en dix minutes</h2>
       <p>L'essentiel d'abord, puis les détails. Chaque constat est accompagné d'une recommandation concrète.</p>
     </div>
-    <div class="pqs">
-      <article class="pq">
-        <div class="deck"><figure><img src="images/rapports/comprendre_2.jpg" alt="Quand ils viennent, heure par heure" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/comprendre_1.jpg" alt="Vos clients en six groupes, et ce que chacun rapporte" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Comprendre ses clients</h3>
-        <ul><li>Vos clients en six groupes, et ce que chacun rapporte</li><li>Quand ils viennent, heure par heure</li></ul>
-        <a href="exemples/rapport-comprendre.html">Voir le rapport complet →</a>
-      </article>
-      <article class="pq">
-        <div class="deck"><figure><img src="images/rapports/satisfaction_2.jpg" alt="Où la satisfaction décroche, par succursale et moment de la journée" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/satisfaction_1.jpg" alt="Les forces, les irritants et le score de recommandation" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Mesurer la satisfaction</h3>
-        <ul><li>Les forces, les irritants et le score de recommandation</li><li>Où la satisfaction décroche, par succursale et moment de la journée</li></ul>
-        <a href="exemples/rapport-satisfaction.html">Voir le rapport complet →</a>
-      </article>
-      <article class="pq">
-        <div class="deck"><figure><img src="images/rapports/tester_4.jpg" alt="Le prix que vos clients jugent acceptable" width="1280" height="720" loading="lazy"></figure><figure><img src="images/rapports/tester_0.jpg" alt="Trois gestes recommandés, dans l'ordre" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Tester une idée</h3>
-        <ul><li>Trois gestes recommandés, dans l'ordre</li><li>Le prix que vos clients jugent acceptable</li></ul>
-        <a href="exemples/rapport-tester.html">Voir le rapport complet →</a>
-      </article>
+    <div class="scene" id="scene" role="region" aria-roledescription="carrousel" aria-label="Exemples de pages de rapport">
+      <figure data-k="0" data-f="Comprendre ses clients" data-t="Vos clients en six groupes"><img src="images/rapports/comprendre_1.jpg" alt="Vos clients en six groupes" width="1280" height="720"></figure>
+      <figure data-k="1" data-f="Comprendre ses clients" data-t="Quand ils viennent, heure par heure"><img src="images/rapports/comprendre_2.jpg" alt="Quand ils viennent, heure par heure" width="1280" height="720"></figure>
+      <figure data-k="2" data-f="Mesurer la satisfaction" data-t="Les forces et les irritants"><img src="images/rapports/satisfaction_1.jpg" alt="Les forces et les irritants" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="3" data-f="Mesurer la satisfaction" data-t="Où la satisfaction décroche"><img src="images/rapports/satisfaction_2.jpg" alt="Où la satisfaction décroche" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="4" data-f="Tester une idée" data-t="Le prix jugé acceptable"><img src="images/rapports/tester_4.jpg" alt="Le prix jugé acceptable" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="5" data-f="Tester une idée" data-t="Trois gestes recommandés, dans l'ordre"><img src="images/rapports/tester_0.jpg" alt="Trois gestes recommandés, dans l'ordre" width="1280" height="720" loading="lazy"></figure>
     </div>
+    <p class="legende" id="legende" aria-live="polite"><span class="tag">Comprendre ses clients</span><b>Vos clients en six groupes</b></p>
+    <div class="points" id="points"><button type="button" class="scn-fl prec" aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pt" aria-label="Page 1"></button><button type="button" class="pt" aria-label="Page 2"></button><button type="button" class="pt" aria-label="Page 3"></button><button type="button" class="pt" aria-label="Page 4"></button><button type="button" class="pt" aria-label="Page 5"></button><button type="button" class="pt" aria-label="Page 6"></button><button type="button" class="scn-fl suiv" aria-label="Page suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <p class="note" style="margin-top:24px">Exemples fictifs tirés de nos rapports de démonstration : Café Boréal, café-boulangerie à deux succursales.</p>
   </div>
 </section>
@@ -313,5 +314,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="confidentialite.html">Politique de confidentialité</a>
   </div>
 </footer>
+<script>
+(function(){
+var sc=document.getElementById('scene');if(!sc)return;
+var figs=[].slice.call(sc.querySelectorAll('figure')),N=figs.length,c=0,t=null,
+leg=document.getElementById('legende'),pts=[].slice.call(document.querySelectorAll('#points .pt')),
+calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function aller(k){c=(k+N)%N;figs.forEach(function(f,j){var p=(j-c+N)%N;if(p>N/2)p-=N;f.dataset.pos=p;f.classList.toggle('cache',Math.abs(p)>1);f.setAttribute('aria-hidden',p!==0)});
+ leg.innerHTML='<span class="tag">'+figs[c].dataset.f+'</span><b>'+figs[c].dataset.t+'</b>';
+ pts.forEach(function(b,j){b.setAttribute('aria-current',j===c)})}
+function man(){sc.dataset.manuel=1;stop()}
+function stop(){clearInterval(t);t=null}
+function auto(){stop();if(!calme)t=setInterval(function(){aller(c+1)},5000)}
+sc.addEventListener('click',function(e){var f=e.target.closest('figure');if(f){aller(+f.dataset.k);man()}});
+document.querySelector('#points .prec').onclick=function(){aller(c-1);man()};
+document.querySelector('#points .suiv').onclick=function(){aller(c+1);man()};
+pts.forEach(function(b,j){b.onclick=function(){aller(j);man()}});
+sc.addEventListener('mouseenter',stop);sc.addEventListener('mouseleave',function(){if(t===null&&!sc.dataset.manuel)auto()});
+var x0=null;sc.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+sc.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){aller(c+(dx<0?1:-1));man()}x0=null});
+aller(0);auto();
+})();
+</script>
 </body>
 </html>
