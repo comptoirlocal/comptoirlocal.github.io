@@ -66,16 +66,27 @@ header.vedette .hero{padding-bottom:180px}
 #services .corps .option{margin:12px 26px 0}
 #services .corps .btn{margin:20px 26px 26px;align-self:end}
 #services .corps .btn{text-align:center;font-size:16px;padding:12px 18px}
-/* exemple : un paquet de pages par forfait */
-.pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.pq{display:flex;flex-direction:column;gap:10px}
-.deck{position:relative;aspect-ratio:16/9;margin:10px 14px 18px 0}
-.deck figure{position:absolute;inset:0;margin:0;background:var(--blanc);border:1px solid var(--ligne);box-shadow:0 8px 26px rgba(27,46,75,.16);transition:transform .2s}
-.deck figure:first-child{transform:translate(14px,-10px) rotate(2.5deg)}
-.pq:hover .deck figure:first-child{transform:translate(22px,-14px) rotate(4deg)}
-.deck img{display:block;width:100%;height:auto}
-.pq ul{margin:0;padding-left:20px;color:var(--gris);font-size:16px}
-.pq a{font-weight:600}
+/* exemple : carrousel, une page au centre */
+#exemple{overflow-x:clip}
+.scene{position:relative;aspect-ratio:16/9;width:min(74%,760px);margin:8px auto 0}
+.scene figure{position:absolute;inset:0;margin:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s,filter .55s;cursor:pointer;background:var(--blanc);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(27,46,75,.22)}
+.scene img{display:block;width:100%;height:auto}
+.scene figure[data-pos="0"]{z-index:3;cursor:default}
+.scene figure[data-pos="-1"]{transform:translateX(-72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
+.scene figure[data-pos="1"]{transform:translateX(72%) scale(.78);opacity:.55;filter:saturate(.6);z-index:2}
+.scene figure.cache{opacity:0;pointer-events:none;transform:scale(.6);z-index:1}
+.legende{text-align:center;margin:22px 0 0;min-height:56px}
+.legende .tag{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambre-texte)}
+.legende b{display:block;font-family:var(--titre);font-size:22px;font-weight:600}
+.points{display:flex;justify-content:center;gap:10px;margin-top:16px;align-items:center}
+.points .pt{width:10px;height:10px;border-radius:5px;border:0;background:#C9CED6;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.points .pt[aria-current="true"]{width:34px;background:var(--marine)}
+.scn-fl{width:46px;height:46px;margin:0 14px;border-radius:50%;border:1.5px solid var(--marine);background:var(--blanc);color:var(--marine);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.scn-fl:hover{background:var(--marine);color:var(--blanc)}
+.scn-fl svg{width:18px;height:18px}
+.points button:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+@media (max-width:600px){.scene{width:86%}.scn-fl{margin:0 6px;width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.scene figure{transition:none}}
 @media (prefers-reduced-motion:reduce){.deck figure{transition:none}}
 /* sections */
 section{padding:88px 0}
@@ -109,13 +120,6 @@ section{padding:88px 0}
 /* exemple */
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
 .note{font-size:14px;color:var(--gris)}
-/* IA */
-.ia{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ia > div{padding:30px;display:flex;flex-direction:column;gap:12px}
-.ia .seul{border:1px solid var(--ligne);background:var(--blanc)}
-.ia .avec{background:var(--marine);color:var(--blanc)}
-.ia .avec .sur{color:var(--ambre)}
-.ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
 /* engagements : chemin des données */
 .flux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .flux li{position:relative;padding:24px 34px 24px 44px;margin-left:-14px;background:var(--creme);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
@@ -215,26 +219,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>A report you can read in ten minutes</h2>
       <p>The key points first, then the details. Every finding comes with a concrete recommendation.</p>
     </div>
-    <div class="pqs">
-      <article class="pq">
-        <div class="deck"><figure><img src="../images/rapports/comprendre_2.jpg" alt="When they come, hour by hour" width="1280" height="720" loading="lazy"></figure><figure><img src="../images/rapports/comprendre_1.jpg" alt="Your customers in six groups, and what each one brings in" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Understand your customers</h3>
-        <ul><li>Your customers in six groups, and what each one brings in</li><li>When they come, hour by hour</li></ul>
-        <a href="../exemples/rapport-comprendre.html">See the full report (in French) →</a>
-      </article>
-      <article class="pq">
-        <div class="deck"><figure><img src="../images/rapports/satisfaction_2.jpg" alt="Where satisfaction drops, by location and time of day" width="1280" height="720" loading="lazy"></figure><figure><img src="../images/rapports/satisfaction_1.jpg" alt="Strengths, pain points and recommendation score" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Measure satisfaction</h3>
-        <ul><li>Strengths, pain points and recommendation score</li><li>Where satisfaction drops, by location and time of day</li></ul>
-        <a href="../exemples/rapport-satisfaction.html">See the full report (in French) →</a>
-      </article>
-      <article class="pq">
-        <div class="deck"><figure><img src="../images/rapports/tester_4.jpg" alt="The price your customers find acceptable" width="1280" height="720" loading="lazy"></figure><figure><img src="../images/rapports/tester_0.jpg" alt="Three recommended actions, in order" width="1280" height="720" loading="lazy"></figure></div>
-        <h3>Test an idea</h3>
-        <ul><li>Three recommended actions, in order</li><li>The price your customers find acceptable</li></ul>
-        <a href="../exemples/rapport-tester.html">See the full report (in French) →</a>
-      </article>
+    <div class="scene" id="scene" role="region" aria-roledescription="carrousel" aria-label="Sample report pages">
+      <figure data-k="0" data-f="Understand your customers" data-t="Your customers in six groups"><img src="../images/rapports/comprendre_1.jpg" alt="Your customers in six groups" width="1280" height="720"></figure>
+      <figure data-k="1" data-f="Understand your customers" data-t="When they come, hour by hour"><img src="../images/rapports/comprendre_2.jpg" alt="When they come, hour by hour" width="1280" height="720"></figure>
+      <figure data-k="2" data-f="Measure satisfaction" data-t="Strengths and pain points"><img src="../images/rapports/satisfaction_1.jpg" alt="Strengths and pain points" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="3" data-f="Measure satisfaction" data-t="Where satisfaction drops"><img src="../images/rapports/satisfaction_2.jpg" alt="Where satisfaction drops" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="4" data-f="Test an idea" data-t="The price customers find acceptable"><img src="../images/rapports/tester_4.jpg" alt="The price customers find acceptable" width="1280" height="720" loading="lazy"></figure>
+      <figure data-k="5" data-f="Test an idea" data-t="Three recommended actions, in order"><img src="../images/rapports/tester_0.jpg" alt="Three recommended actions, in order" width="1280" height="720" loading="lazy"></figure>
     </div>
+    <p class="legende" id="legende" aria-live="polite"><span class="tag">Understand your customers</span><b>Your customers in six groups</b></p>
+    <div class="points" id="points"><button type="button" class="scn-fl prec" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pt" aria-label="Page 1"></button><button type="button" class="pt" aria-label="Page 2"></button><button type="button" class="pt" aria-label="Page 3"></button><button type="button" class="pt" aria-label="Page 4"></button><button type="button" class="pt" aria-label="Page 5"></button><button type="button" class="pt" aria-label="Page 6"></button><button type="button" class="scn-fl suiv" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <p class="note" style="margin-top:24px">Fictional examples from our demo reports (in French): Café Boréal, a bakery-café with two locations.</p>
   </div>
 </section>
@@ -254,32 +248,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li><div><strong>Data collection and analysis</strong><em>Depends on the package</em><span>You send your customers the survey link or the interview invitation; we do the rest.</span></div></li>
       <li><div><strong>Report and presentation</strong><em>At the end</em><span>Findings, recommendations and a meeting to discuss them.</span></div></li>
     </ol>
-  </div>
-</section>
-
-<section class="creme" id="ia">
-  <div class="wrap">
-    <div class="tete">
-      <span class="sur">Why a specialist</span>
-      <h2>AI writes a good first draft. A specialist turns it into a decision.</h2>
-      <p>We use AI to work faster and cost you less. But framing, method and interpretation remain expert work.</p>
-    </div>
-    <div class="ia">
-      <div class="seul">
-        <span class="sur">On your own with an AI assistant</span>
-        <ul>
-          <li>A generic questionnaire that asks questions “just in case”</li>
-          <li>Results that are hard to interpret, with no thresholds or comparisons</li>
-        </ul>
-      </div>
-      <div class="avec">
-        <span class="sur">With Comptoir Local</span>
-        <ul>
-          <li>Every question serves the decision you need to make</li>
-          <li>Checked results, with groups large enough to be reliable</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -346,5 +314,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="privacy.html">Privacy policy</a>
   </div>
 </footer>
+<script>
+(function(){
+var sc=document.getElementById('scene');if(!sc)return;
+var figs=[].slice.call(sc.querySelectorAll('figure')),N=figs.length,c=0,t=null,
+leg=document.getElementById('legende'),pts=[].slice.call(document.querySelectorAll('#points .pt')),
+calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function aller(k){c=(k+N)%N;figs.forEach(function(f,j){var p=(j-c+N)%N;if(p>N/2)p-=N;f.dataset.pos=p;f.classList.toggle('cache',Math.abs(p)>1);f.setAttribute('aria-hidden',p!==0)});
+ leg.innerHTML='<span class="tag">'+figs[c].dataset.f+'</span><b>'+figs[c].dataset.t+'</b>';
+ pts.forEach(function(b,j){b.setAttribute('aria-current',j===c)})}
+function man(){sc.dataset.manuel=1;stop()}
+function stop(){clearInterval(t);t=null}
+function auto(){stop();if(!calme)t=setInterval(function(){aller(c+1)},5000)}
+sc.addEventListener('click',function(e){var f=e.target.closest('figure');if(f){aller(+f.dataset.k);man()}});
+document.querySelector('#points .prec').onclick=function(){aller(c-1);man()};
+document.querySelector('#points .suiv').onclick=function(){aller(c+1);man()};
+pts.forEach(function(b,j){b.onclick=function(){aller(j);man()}});
+sc.addEventListener('mouseenter',stop);sc.addEventListener('mouseleave',function(){if(t===null&&!sc.dataset.manuel)auto()});
+var x0=null;sc.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+sc.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){aller(c+(dx<0?1:-1));man()}x0=null});
+aller(0);auto();
+})();
+</script>
 </body>
 </html>
