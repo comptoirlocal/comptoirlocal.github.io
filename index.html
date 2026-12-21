@@ -42,6 +42,19 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .hero p{font-size:21px;color:var(--gris);max-width:660px}
 .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .actions span{color:var(--gris)}
+/* services : cartes qui remontent dans le haut de page */
+header.vedette .hero{padding-bottom:180px}
+#services{padding-top:0;background:linear-gradient(var(--creme) 0 130px,var(--blanc) 130px)}
+#services .wrap{margin-top:-130px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lien-forfaits{font-weight:600}
+#services .carte{padding:0;border:0;border-top:5px solid var(--ambre);box-shadow:0 10px 30px rgba(27,46,75,.14);gap:0}
+#services .haut{background:var(--marine);color:var(--blanc);padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+#services .haut .num{color:var(--ambre)}
+#services .haut .prix{margin:0;padding:0;border:0;color:#D6DCE6;font-weight:400;font-size:16px}
+#services .haut .prix b{color:var(--blanc);font-weight:700}
+#services .corps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+#services .corps .btn{margin-top:auto;text-align:center;font-size:16px;padding:12px 18px}
 /* sections */
 section{padding:88px 0}
 .tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
@@ -116,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
-<header>
+<header class="vedette">
   <div class="wrap">
     <nav aria-label="Navigation principale">
       <a class="logo" href="#"><i></i><span>Comptoir Local</span></a>
@@ -134,6 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Sondages, entrevues, analyse de vos ventes et données publiques, pour les PME du Québec. Un processus clair et un rapport qui va droit à l'essentiel.</p>
       <div class="actions">
         <a class="btn" href="#contact">Décrire votre projet</a>
+        <a class="lien-forfaits" href="#services">Voir les 3 forfaits ↓</a>
         <span>bonjour@comptoirlocal.ca</span>
       </div>
     </div>
@@ -143,44 +157,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section id="services">
   <div class="wrap">
-    <div class="tete">
-      <span class="sur">Services</span>
-      <h2>Trois façons de vous aider</h2>
-      <p>Des forfaits au contenu défini, pour savoir dès le départ ce que vous recevez, quand et à quel prix.</p>
-    </div>
+    <h2 class="vh">Trois façons de vous aider</h2>
     <div class="grille3">
       <article class="carte">
-        <span class="num">01</span>
-        <h3>Comprendre ses clients</h3>
+        <div class="haut"><span class="num">01</span><h3>Comprendre ses clients</h3><p class="prix">Prix fixe, à partir de <b>2&nbsp;900&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Qui sont vos clients, ce qu'ils achètent, quand ils reviennent et qui vous perdez.</p>
         <ul>
           <li>Analyse de vos ventes et de votre base clients</li>
           <li>Portrait du marché autour de vous (recensement)</li>
           <li>En option : un sondage pour dresser des profils de clients</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 2&nbsp;900&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">02</span>
-        <h3>Mesurer la satisfaction</h3>
+        <div class="haut"><span class="num">02</span><h3>Mesurer la satisfaction</h3><p class="prix">Prix fixe, à partir de <b>3&nbsp;600&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Un sondage bien construit, un score clair et les irritants à régler en premier.</p>
         <ul>
           <li>Questionnaire, collecte et analyse</li>
           <li>Indicateurs de satisfaction et de recommandation</li>
           <li>Ensuite, si vous le souhaitez : la même mesure une fois par an, pour voir ce qui a changé (2&nbsp;400&nbsp;$ par mesure, sans engagement pour les années suivantes)</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 3&nbsp;600&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">03</span>
-        <h3>Tester une idée</h3>
+        <div class="haut"><span class="num">03</span><h3>Tester une idée</h3><p class="prix">Prix fixe, à partir de <b>4&nbsp;400&nbsp;$</b></p></div>
+        <div class="corps">
         <p>Valider un produit, un service ou un changement avant d'investir.</p>
         <ul>
           <li>Six entrevues individuelles avec vos clients, en visioconférence</li>
           <li>Une recommandation : aller plus loin, ajuster d'abord, ou ne pas aller plus loin en l'état</li>
           <li>Ou, si vous pouvez écrire à assez de clients : un sondage jugé selon une règle de décision fixée d'avance, suivi de cinq entrevues pour comprendre le pourquoi (5&nbsp;900&nbsp;$)</li>
         </ul>
-        <p class="prix">Prix fixe, à partir de 4&nbsp;400&nbsp;$</p>
+        <a class="btn" href="#contact">Discuter de ce forfait</a>
+        </div>
       </article>
     </div>
   </div>

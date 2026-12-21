@@ -42,6 +42,19 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .hero p{font-size:21px;color:var(--gris);max-width:660px}
 .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .actions span{color:var(--gris)}
+/* services : cartes qui remontent dans le haut de page */
+header.vedette .hero{padding-bottom:180px}
+#services{padding-top:0;background:linear-gradient(var(--creme) 0 130px,var(--blanc) 130px)}
+#services .wrap{margin-top:-130px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lien-forfaits{font-weight:600}
+#services .carte{padding:0;border:0;border-top:5px solid var(--ambre);box-shadow:0 10px 30px rgba(27,46,75,.14);gap:0}
+#services .haut{background:var(--marine);color:var(--blanc);padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+#services .haut .num{color:var(--ambre)}
+#services .haut .prix{margin:0;padding:0;border:0;color:#D6DCE6;font-weight:400;font-size:16px}
+#services .haut .prix b{color:var(--blanc);font-weight:700}
+#services .corps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+#services .corps .btn{margin-top:auto;text-align:center;font-size:16px;padding:12px 18px}
 /* sections */
 section{padding:88px 0}
 .tete{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:760px}
@@ -116,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 
-<header>
+<header class="vedette">
   <div class="wrap">
     <nav aria-label="Main navigation">
       <a class="logo" href="./"><i></i><span>Comptoir Local</span></a>
@@ -134,6 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Surveys, interviews, sales analysis and public data for Quebec small businesses. A clear process and a report that gets straight to the point.</p>
       <div class="actions">
         <a class="btn" href="#contact">Tell us about your project</a>
+        <a class="lien-forfaits" href="#services">See the 3 packages ↓</a>
         <span>bonjour@comptoirlocal.ca</span>
       </div>
     </div>
@@ -143,44 +157,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main>
 <section id="services">
   <div class="wrap">
-    <div class="tete">
-      <span class="sur">Services</span>
-      <h2>Three ways we can help</h2>
-      <p>Packages with a defined scope, so you know from the start what you get, when, and at what price.</p>
-    </div>
+    <h2 class="vh">Three ways we can help</h2>
     <div class="grille3">
       <article class="carte">
-        <span class="num">01</span>
-        <h3>Understand your customers</h3>
+        <div class="haut"><span class="num">01</span><h3>Understand your customers</h3><p class="prix">Fixed price, from <b>$2,900 CAD</b></p></div>
+        <div class="corps">
         <p>Who your customers are, what they buy, when they come back and who you are losing.</p>
         <ul>
           <li>Analysis of your sales and customer records</li>
           <li>Profile of the market around you (census data)</li>
           <li>Optional: a survey to build customer profiles</li>
         </ul>
-        <p class="prix">Fixed price, from $2,900 CAD</p>
+        <a class="btn" href="#contact">Discuss this package</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">02</span>
-        <h3>Measure satisfaction</h3>
+        <div class="haut"><span class="num">02</span><h3>Measure satisfaction</h3><p class="prix">Fixed price, from <b>$3,600 CAD</b></p></div>
+        <div class="corps">
         <p>A well-built survey, a clear score and the pain points to fix first.</p>
         <ul>
           <li>Questionnaire, data collection and analysis</li>
           <li>Satisfaction and recommendation scores</li>
           <li>Afterwards, if you wish: the same survey once a year, to see what has changed ($2,400 CAD per survey, no commitment for the following years)</li>
         </ul>
-        <p class="prix">Fixed price, from $3,600 CAD</p>
+        <a class="btn" href="#contact">Discuss this package</a>
+        </div>
       </article>
       <article class="carte">
-        <span class="num">03</span>
-        <h3>Test an idea</h3>
+        <div class="haut"><span class="num">03</span><h3>Test an idea</h3><p class="prix">Fixed price, from <b>$4,400 CAD</b></p></div>
+        <div class="corps">
         <p>Validate a product, a service or a change before you invest.</p>
         <ul>
           <li>Six one-on-one video interviews with your customers</li>
           <li>A recommendation: go further, adjust first, or don’t go further as it stands</li>
           <li>Or, if you can reach enough customers: a survey judged against a decision rule set in advance, followed by five interviews to understand why ($5,900 CAD)</li>
         </ul>
-        <p class="prix">Fixed price, from $4,400 CAD</p>
+        <a class="btn" href="#contact">Discuss this package</a>
+        </div>
       </article>
     </div>
   </div>
