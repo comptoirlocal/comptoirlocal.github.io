@@ -64,14 +64,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .sortie{margin:-7px 16px 0;clip-path:inset(0 -60px -80px -60px)}
 .ombre{filter:drop-shadow(0 16px 22px rgba(4,10,22,.45));animation:impression 1.5s steps(15,end) .35s both}
 @keyframes impression{from{transform:translateY(-101%)}to{transform:none}}
-.papier{background:linear-gradient(rgba(11,22,38,.2),rgba(11,22,38,0) 16px),var(--papier);color:var(--encre);font-family:var(--caisse);font-size:13.5px;line-height:1.5;padding:30px 22px 34px;
+.papier{background:linear-gradient(rgba(11,22,38,.2),rgba(11,22,38,0) 16px),var(--papier);color:var(--encre);font-family:var(--caisse);font-size:13.5px;line-height:1.42;padding:22px 22px 26px;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
 .papier p{text-align:center}
 .t-nom{font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
-.t-trait{border:0;border-top:1.5px dashed #9AA3AF;margin:14px 0}
-.t-rub{font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.t-trait{border:0;border-top:1.5px dashed #9AA3AF;margin:10px 0}
+.t-rub{font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .papier dl{margin:0}
-.papier dl div{display:flex;align-items:baseline;gap:6px;padding:2px 6px;margin:0 -6px}
+.papier dl div{display:flex;align-items:baseline;gap:6px;padding:1px 6px;margin:0 -6px}
 .papier dt{flex:1;white-space:nowrap;overflow:hidden}
 .papier dt::after{content:" . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";color:#9AA3AF}
 .papier dd{margin:0;font-weight:700;white-space:nowrap}
@@ -242,13 +242,12 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
         <div class="fente"></div>
         <div class="sortie"><div class="ombre"><div class="papier">
           <p class="t-nom">Café Boréal</p>
-          <p>Sondage de satisfaction<br>229 réponses</p>
+          <p>Sondage, 229 réponses</p>
           <hr class="t-trait">
           <p class="t-rub">Clients satisfaits</p>
           <dl>
             <div><dt>Qualité des produits</dt><dd>96&nbsp;%</dd></div>
             <div><dt>Accueil du personnel</dt><dd>94&nbsp;%</dd></div>
-            <div><dt>Propreté des lieux</dt><dd>77&nbsp;%</dd></div>
             <div><dt>Rapport qualité-prix</dt><dd>55&nbsp;%</dd></div>
             <div class="surligne"><dt>Rapidité du service</dt><dd>52&nbsp;%</dd></div>
           </dl>
@@ -256,7 +255,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
           <p class="t-rub">À régler en premier</p>
           <p class="t-geste">Le service du midi. Essayer une caisse de plus pendant un mois, puis mesurer à nouveau.</p>
           <hr class="t-trait">
-          <p class="t-fin">* * * Exemple fictif * * *<br>tiré d'un rapport de démonstration</p>
+          <p class="t-fin">* * * Exemple fictif * * *</p>
         </div></div></div>
       </figure>
     </div>
