@@ -104,11 +104,18 @@ section{padding:88px 0}
 .ia .avec{background:var(--marine);color:var(--blanc)}
 .ia .avec .sur{color:var(--ambre)}
 .ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
-/* engagements */
-.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
-.engag div{display:flex;flex-direction:column;gap:8px}
-.engag strong{font-size:19px}
-.engag span{color:var(--gris)}
+/* engagements : chemin des données */
+.flux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.flux li{position:relative;padding:24px 34px 24px 44px;margin-left:-14px;background:var(--creme);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.flux li:first-child{margin-left:0;padding-left:26px;background:var(--marine);color:var(--blanc);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.flux .ou{font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.flux li:first-child .ou{color:var(--ambre)} .flux li:first-child .d{color:#D6DCE6}
+.flux strong{font-family:var(--titre);font-size:21px;line-height:1.2}
+.flux .d{font-size:16px;color:var(--gris)}
+.flux .tag{margin-top:6px;align-self:flex-start;font-size:13px;font-weight:700;background:var(--ambre);color:var(--encre);padding:3px 10px;border-radius:20px}
+.plus{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ligne);font-size:16px;align-items:baseline}
+.plus .pol{margin-left:auto;font-size:15px}
+@media (max-width:860px){.flux{grid-template-columns:1fr;gap:6px}.flux li,.flux li:first-child{clip-path:none;margin:0;padding:22px}.plus .pol{margin-left:0}}
 .bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
 .bio div{display:flex;flex-direction:column;gap:10px}
@@ -277,13 +284,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="sur">Nos engagements</span>
       <h2>Vos clients restent vos clients</h2>
     </div>
-    <div class="engag">
-      <div><strong>Vous envoyez les invitations</strong><span>Le lien du sondage ou de l'invitation aux entrevues part de chez vous : nous ne recevons pas votre liste d'envoi. Seuls les clients qui s'inscrivent à une entrevue nous donnent leur nom et leur courriel, pour la planifier. Vous ne recevez pas la liste des participants.</span></div>
-      <div><strong>Aucune coordonnée dans vos fichiers</strong><span>Pour l'analyse de vos ventes, vous préparez vos fichiers avec un outil fourni, qui retire sur votre ordinateur les noms, courriels, téléphones et adresses. Nous recevons des numéros de clients : ces fichiers sont pseudonymisés, pas anonymes.</span></div>
-      <div><strong>Personne n'est reconnaissable</strong><span>Les résultats d'un sondage portent sur des groupes d'au moins 30 personnes. Les entrevues sont rapportées sans nom, et les citations ne permettent pas de reconnaître la personne. Vous ne recevez jamais une liste de clients ni les réponses une à une.</span></div>
-      <div><strong>Prix fixe</strong><span>Le prix de la proposition ne change pas sans votre accord écrit.</span></div>
-      <div><strong>En français et en anglais</strong><span>Les deux langues sont incluses dans chaque forfait, sans frais : questionnaire, invitations et entrevues dans la langue de vos clients, et rapport dans la langue de votre choix.</span></div>
-    </div>
+    <ol class="flux">
+      <li><span class="ou">Chez vous</span><strong>Votre liste de clients</strong><span class="d">Vous envoyez vous-même les invitations. Un outil retire les noms, courriels et téléphones de vos fichiers, sur votre ordinateur.</span><span class="tag">Ne quitte jamais votre commerce</span></li>
+      <li><span class="ou">Chez nous</span><strong>Des réponses sans coordonnées</strong><span class="d">Nous recevons des réponses et des numéros de clients, jamais votre liste. Seuls ceux qui s'inscrivent à une entrevue nous laissent leur nom, pour la planifier.</span><span class="tag">Aucune liste de clients</span></li>
+      <li><span class="ou">Dans le rapport</span><strong>Des groupes, pas des personnes</strong><span class="d">Au moins 30 personnes par groupe, citations sans nom. Vous ne recevez jamais les réponses une à une.</span><span class="tag">Personne n'est reconnaissable</span></li>
+    </ol>
+    <div class="plus"><p><strong>Prix fixe</strong> : il ne change pas sans votre accord écrit</p><p><strong>En français et en anglais</strong> : les deux langues incluses dans chaque forfait</p><p class="pol"><a href="confidentialite.html">Tous les détails dans notre politique de confidentialité</a></p></div>
   </div>
 </section>
 

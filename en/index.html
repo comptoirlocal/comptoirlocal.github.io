@@ -104,11 +104,18 @@ section{padding:88px 0}
 .ia .avec{background:var(--marine);color:var(--blanc)}
 .ia .avec .sur{color:var(--ambre)}
 .ia ul{margin:0;padding-left:20px} .ia li{margin:6px 0}
-/* engagements */
-.engag{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
-.engag div{display:flex;flex-direction:column;gap:8px}
-.engag strong{font-size:19px}
-.engag span{color:var(--gris)}
+/* engagements : chemin des données */
+.flux{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.flux li{position:relative;padding:24px 34px 24px 44px;margin-left:-14px;background:var(--creme);display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.flux li:first-child{margin-left:0;padding-left:26px;background:var(--marine);color:var(--blanc);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.flux .ou{font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.flux li:first-child .ou{color:var(--ambre)} .flux li:first-child .d{color:#D6DCE6}
+.flux strong{font-family:var(--titre);font-size:21px;line-height:1.2}
+.flux .d{font-size:16px;color:var(--gris)}
+.flux .tag{margin-top:6px;align-self:flex-start;font-size:13px;font-weight:700;background:var(--ambre);color:var(--encre);padding:3px 10px;border-radius:20px}
+.plus{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ligne);font-size:16px;align-items:baseline}
+.plus .pol{margin-left:auto;font-size:15px}
+@media (max-width:860px){.flux{grid-template-columns:1fr;gap:6px}.flux li,.flux li:first-child{clip-path:none;margin:0;padding:22px}.plus .pol{margin-left:0}}
 .bio{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .photo{width:160px;aspect-ratio:1;background:var(--neutre);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;text-align:center}
 .bio div{display:flex;flex-direction:column;gap:10px}
@@ -277,13 +284,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="sur">Our commitments</span>
       <h2>Your customers stay your customers</h2>
     </div>
-    <div class="engag">
-      <div><strong>You send the invitations</strong><span>The survey link or interview invitation goes out from you: we don’t receive your mailing list. Only customers who sign up for an interview give us their name and email, to schedule it; you don’t receive the list of participants.</span></div>
-      <div><strong>No contact details in your files</strong><span>For the analysis of your sales, you prepare your files with a tool we provide, which removes names, emails, phone numbers and addresses on your own computer. We receive customer numbers: these files are pseudonymized, not anonymous.</span></div>
-      <div><strong>No one can be identified</strong><span>Survey results cover groups of at least 30 people. Interviews are reported without names, and quotes don’t allow anyone to be identified. You never receive a customer list or answers one by one.</span></div>
-      <div><strong>Fixed price</strong><span>The proposal price never changes without your written approval.</span></div>
-      <div><strong>In French and English</strong><span>Both languages are included in every package at no extra cost: questionnaire, invitations and interviews in your customers' language, and the report in the language of your choice.</span></div>
-    </div>
+    <ol class="flux">
+      <li><span class="ou">With you</span><strong>Your customer list</strong><span class="d">You send the invitations yourself. A tool removes names, emails and phone numbers from your files, on your own computer.</span><span class="tag">Never leaves your business</span></li>
+      <li><span class="ou">With us</span><strong>Answers without contact details</strong><span class="d">We receive answers and customer numbers, never your list. Only people who sign up for an interview give us their name, so we can schedule it.</span><span class="tag">No customer list</span></li>
+      <li><span class="ou">In the report</span><strong>Groups, not individuals</strong><span class="d">At least 30 people per group, quotes without names. You never receive answers one by one.</span><span class="tag">No one can be identified</span></li>
+    </ol>
+    <div class="plus"><p><strong>Fixed price</strong>: it never changes without your written approval</p><p><strong>In French and English</strong>: both languages included in every package</p><p class="pol"><a href="privacy.html">All the details in our privacy policy</a></p></div>
   </div>
 </section>
 
