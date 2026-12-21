@@ -54,12 +54,23 @@ section{padding:88px 0}
 .carte li{margin:4px 0}
 .prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
 .creme{background:var(--creme)}
-/* étapes */
-.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:e;list-style:none;padding:0;margin:0}
-.etapes li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:3px solid var(--marine)}
-.etapes li::before{counter-increment:e;content:counter(e);font-family:var(--titre);font-size:34px;font-weight:700;color:var(--marine);line-height:1}
-.etapes strong{font-size:19px}
-.etapes span{color:var(--gris)}
+/* méthode : frise verticale */
+.frise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.frise .tete{margin:0}
+.prixfixe{background:var(--creme);border-left:4px solid var(--ambre);padding:14px 18px;font-size:16px;color:var(--encre)!important}
+.fl{list-style:none;margin:0;padding:0;position:relative;counter-reset:f}
+.fl::before{content:"";position:absolute;left:17px;top:18px;bottom:40px;width:2px;background:var(--neutre)}
+.fl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative;counter-increment:f}
+.fl li:last-child{padding-bottom:0}
+.fl li::before{content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--marine);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;position:relative}
+.fl li:last-child::before{background:var(--ambre);color:var(--encre)}
+.fl div{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;padding-top:6px}
+.fl div span{flex-basis:100%}
+#methode{padding:64px 0}
+.fl em{font-style:normal;font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.fl strong{font-size:18px}
+.fl span{color:var(--gris);font-size:16px}
+@media (max-width:800px){.frise{grid-template-columns:1fr;gap:28px}}
 /* exemple */
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
 .retenir{background:var(--marine);color:var(--blanc);padding:34px;display:flex;flex-direction:column;gap:14px}
@@ -204,19 +215,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <section id="methode">
-  <div class="wrap">
+  <div class="wrap frise">
     <div class="tete">
       <span class="sur">Méthode</span>
       <h2>Un processus clair, du premier appel au rapport</h2>
+      <p>Cinq étapes, sans surprise : vous savez à chaque moment ce qui s'en vient et ce que ça coûte.</p>
+      <p class="prixfixe"><strong>Prix fixe</strong>, annoncé dans la proposition avant de commencer. Le délai dépend du forfait et de la collecte.</p>
     </div>
-    <ol class="etapes">
-      <li><strong>Un courriel</strong><span>Quelques lignes <a href="#contact">à bonjour@comptoirlocal.ca</a> sur votre besoin et la décision à prendre.</span></li>
-      <li><strong>Un appel de 30 minutes</strong><span>Gratuit et sans engagement, pour préciser le projet.</span></li>
-      <li><strong>Une proposition d'une page</strong><span>Sous 48 heures : contenu, échéancier et prix fixe.</span></li>
-      <li><strong>Collecte et analyse</strong><span>Vous envoyez à vos clients le lien du sondage ou l'invitation aux entrevues ; nous faisons le reste.</span></li>
-      <li><strong>Rapport et présentation</strong><span>Les constats, les recommandations et une rencontre pour en discuter.</span></li>
+    <ol class="fl">
+      <li><div><strong>Un courriel</strong><em>Pour commencer</em><span>Quelques lignes <a href="#contact">à bonjour@comptoirlocal.ca</a> sur votre besoin et la décision à prendre.</span></div></li>
+      <li><div><strong>Un appel</strong><em>30 minutes, gratuit</em><span>Sans engagement, pour préciser le projet.</span></div></li>
+      <li><div><strong>Une proposition d'une page</strong><em>Sous 48 heures</em><span>Contenu, échéancier et prix fixe.</span></div></li>
+      <li><div><strong>Collecte et analyse</strong><em>Selon le forfait</em><span>Vous envoyez à vos clients le lien du sondage ou l'invitation aux entrevues ; nous faisons le reste.</span></div></li>
+      <li><div><strong>Rapport et présentation</strong><em>À la fin</em><span>Les constats, les recommandations et une rencontre pour en discuter.</span></div></li>
     </ol>
-    <p class="note" style="margin-top:28px">Le délai dépend du forfait et de la collecte ; il est fixé dans la proposition.</p>
   </div>
 </section>
 

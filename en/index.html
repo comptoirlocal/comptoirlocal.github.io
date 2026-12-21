@@ -54,12 +54,23 @@ section{padding:88px 0}
 .carte li{margin:4px 0}
 .prix{margin-top:auto;padding-top:14px;border-top:1px solid var(--ligne);font-weight:700}
 .creme{background:var(--creme)}
-/* étapes */
-.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:e;list-style:none;padding:0;margin:0}
-.etapes li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:3px solid var(--marine)}
-.etapes li::before{counter-increment:e;content:counter(e);font-family:var(--titre);font-size:34px;font-weight:700;color:var(--marine);line-height:1}
-.etapes strong{font-size:19px}
-.etapes span{color:var(--gris)}
+/* méthode : frise verticale */
+.frise{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.frise .tete{margin:0}
+.prixfixe{background:var(--creme);border-left:4px solid var(--ambre);padding:14px 18px;font-size:16px;color:var(--encre)!important}
+.fl{list-style:none;margin:0;padding:0;position:relative;counter-reset:f}
+.fl::before{content:"";position:absolute;left:17px;top:18px;bottom:40px;width:2px;background:var(--neutre)}
+.fl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative;counter-increment:f}
+.fl li:last-child{padding-bottom:0}
+.fl li::before{content:counter(f);width:36px;height:36px;border-radius:50%;background:var(--marine);color:var(--blanc);font-family:var(--titre);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;position:relative}
+.fl li:last-child::before{background:var(--ambre);color:var(--encre)}
+.fl div{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;padding-top:6px}
+.fl div span{flex-basis:100%}
+#methode{padding:64px 0}
+.fl em{font-style:normal;font-size:14px;font-weight:700;color:var(--ambre-texte)}
+.fl strong{font-size:18px}
+.fl span{color:var(--gris);font-size:16px}
+@media (max-width:800px){.frise{grid-template-columns:1fr;gap:28px}}
 /* exemple */
 .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:start}
 .retenir{background:var(--marine);color:var(--blanc);padding:34px;display:flex;flex-direction:column;gap:14px}
@@ -204,19 +215,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <section id="methode">
-  <div class="wrap">
+  <div class="wrap frise">
     <div class="tete">
       <span class="sur">Method</span>
       <h2>A clear process, from first call to final report</h2>
+      <p>Five steps, no surprises: at every point you know what comes next and what it costs.</p>
+      <p class="prixfixe"><strong>Fixed price</strong>, set in the proposal before we start. Turnaround depends on the package and on data collection.</p>
     </div>
-    <ol class="etapes">
-      <li><strong>An email</strong><span>A few lines <a href="#contact">to bonjour@comptoirlocal.ca</a> about your need and the decision you face.</span></li>
-      <li><strong>A 30-minute call</strong><span>Free and with no commitment, to clarify the project.</span></li>
-      <li><strong>A one-page proposal</strong><span>Within 48 hours: scope, timeline and fixed price.</span></li>
-      <li><strong>Data collection and analysis</strong><span>You send your customers the survey link or the interview invitation; we do the rest.</span></li>
-      <li><strong>Report and presentation</strong><span>Findings, recommendations and a meeting to discuss them.</span></li>
+    <ol class="fl">
+      <li><div><strong>An email</strong><em>To start</em><span>A few lines <a href="#contact">to bonjour@comptoirlocal.ca</a> about your need and the decision you face.</span></div></li>
+      <li><div><strong>A call</strong><em>30 minutes, free</em><span>No commitment, to clarify the project.</span></div></li>
+      <li><div><strong>A one-page proposal</strong><em>Within 48 hours</em><span>Scope, timeline and fixed price.</span></div></li>
+      <li><div><strong>Data collection and analysis</strong><em>Depends on the package</em><span>You send your customers the survey link or the interview invitation; we do the rest.</span></div></li>
+      <li><div><strong>Report and presentation</strong><em>At the end</em><span>Findings, recommendations and a meeting to discuss them.</span></div></li>
     </ol>
-    <p class="note" style="margin-top:28px">Turnaround depends on the package and on data collection; it is set in the proposal.</p>
   </div>
 </section>
 
